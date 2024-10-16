@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.net.URL;
 
-public class ExitAction extends AbstractAction{
+public class ExitAction extends AbstractRoomAction{
     public ExitAction(){
         //bitno
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
@@ -15,22 +15,7 @@ public class ExitAction extends AbstractAction{
         putValue(SHORT_DESCRIPTION, "Exit");
     }
 
-    //deo koda za ucitavanje ikonice...
-    private Icon loadIcon(String path){
-        Icon icon = null;
-        URL ImageURL = getClass().getResource(path);
-        if(ImageURL != null)
-        {
-            Image img = new ImageIcon(ImageURL).getImage();
-            Image newImg = img.getScaledInstance(30, 30, Image.SCALE_DEFAULT);
-            icon = new ImageIcon(newImg);
-        }
-        else
-        {
-            System.err.println("File " + "images/exit.png" + " not found");
-        }
-        return icon;
-    }
+
 
     @Override
     public void actionPerformed(ActionEvent e) {

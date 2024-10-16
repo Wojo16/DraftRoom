@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing;
 
+import raf.draft.dsw.controller.AboutUsAction;
 import raf.draft.dsw.controller.ExitAction;
 
 import javax.swing.*;
@@ -10,7 +11,9 @@ public class MyMenuBar extends JMenuBar {
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F);
         ExitAction ea = new ExitAction();
+        AboutUsAction aua = new AboutUsAction();
         fileMenu.add(ea);
+        fileMenu.add(aua);
         add(fileMenu);
     }
 }

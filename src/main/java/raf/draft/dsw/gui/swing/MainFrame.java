@@ -5,8 +5,8 @@ import java.awt.*;
 
 public class MainFrame extends JFrame {
     //buduca polja za sve komponente view-a na glavnom prozoru
-
-    public MainFrame(){
+    private static MainFrame instance;
+    private MainFrame(){
         initialize();
     }
 
@@ -25,5 +25,12 @@ public class MainFrame extends JFrame {
 
         MyToolBar toolBar = new MyToolBar();
         add(toolBar, BorderLayout.NORTH);
+    }
+
+    public static MainFrame getInstance() {
+        if (instance == null) {
+            instance = new MainFrame();
+        }
+        return instance;
     }
 }

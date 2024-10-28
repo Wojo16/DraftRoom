@@ -52,8 +52,8 @@ public class AboutUsView extends JFrame
         image2 = new ImageIcon(getClass().getClassLoader().getResource("images/VojaSlika.jpg"));
         Image imageScaled2 = image2.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
         image2 = new ImageIcon(imageScaled2);
-        JLabel imageLabel1 = new JLabel(image1,JLabel.CENTER);
-        JLabel imageLabel2 = new JLabel(image2, JLabel.CENTER);
+        imageLabel1 = new JLabel(image1,JLabel.CENTER);
+        imageLabel2 = new JLabel(image2, JLabel.CENTER);
 
         p1.setLayout(new BoxLayout(p1,BoxLayout.Y_AXIS));
         p2.setLayout(new BoxLayout(p2,BoxLayout.Y_AXIS));

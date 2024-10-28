@@ -1,8 +1,8 @@
 package raf.draft.dsw.gui.swing;
 
-import raf.draft.dsw.controller.AboutUsAction;
-import raf.draft.dsw.controller.ActionManager;
-import raf.draft.dsw.controller.ExitAction;
+import raf.draft.dsw.controller.actions.AboutUsAction;
+import raf.draft.dsw.controller.actions.ActionManager;
+import raf.draft.dsw.controller.actions.ExitAction;
 
 import javax.swing.*;
 

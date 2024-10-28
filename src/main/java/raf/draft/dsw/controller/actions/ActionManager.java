@@ -1,4 +1,4 @@
-package raf.draft.dsw.controller;
+package raf.draft.dsw.controller.actions;
 
 public class ActionManager {
     private ExitAction exitAction = new ExitAction();

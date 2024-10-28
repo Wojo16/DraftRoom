@@ -1,6 +1,6 @@
 package raf.draft.dsw.gui.swing;
 
-import raf.draft.dsw.controller.ActionManager;
+import raf.draft.dsw.controller.actions.ActionManager;
 
 import javax.swing.*;
 import java.awt.*;

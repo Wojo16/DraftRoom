@@ -1,4 +1,4 @@
-package raf.draft.dsw.controller;
+package raf.draft.dsw.controller.actions;
 
 import raf.draft.dsw.gui.swing.AboutUsView;
 
@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
-public class AboutUsAction extends AbstractRoomAction{
+public class AboutUsAction extends AbstractRoomAction {
     public AboutUsAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
         putValue(SMALL_ICON, loadIcon("/images/aboutus.png"));

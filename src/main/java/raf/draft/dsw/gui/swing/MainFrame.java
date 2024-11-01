@@ -1,11 +1,18 @@
 package raf.draft.dsw.gui.swing;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
+import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
+import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.model.messages.Message;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class MainFrame extends JFrame {
+@Setter
+@Getter
+public class MainFrame extends JFrame implements ISubscriber {
     //buduca polja za sve komponente view-a na glavnom prozoru
     private static MainFrame instance;
     private ActionManager actionManager = new ActionManager();
@@ -38,11 +45,12 @@ public class MainFrame extends JFrame {
         return instance;
     }
 
-    public ActionManager getActionManager() {
-        return actionManager;
+    @Override
+    public void update(Message message) {
+        showMessageDalog(message);
     }
 
-    public void setActionManager(ActionManager actionManager) {
-        this.actionManager = actionManager;
+    private void showMessageDalog(Message message) {
+        JOptionPane.showMessageDialog(this, message.toString(), message.getMessageType(), JOptionPane.ERROR_MESSAGE);
     }
 }

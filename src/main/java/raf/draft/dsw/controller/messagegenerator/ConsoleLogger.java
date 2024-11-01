@@ -1,4 +1,20 @@
 package raf.draft.dsw.controller.messagegenerator;
 
-public class ConsoleLogger {
+import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.model.messages.Message;
+
+import java.sql.SQLOutput;
+
+public class ConsoleLogger implements Logger
+{
+
+    @Override
+    public void log(Message message) {
+        System.out.println(message.toString());
+    }
+
+    @Override
+    public void update(Message message) {
+      log(message);
+    }
 }

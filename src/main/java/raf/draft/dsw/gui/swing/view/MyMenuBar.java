@@ -13,6 +13,7 @@ public class MyMenuBar extends JMenuBar {
         fileMenu.add(actionManager.getNewProjectAction());
         fileMenu.add(actionManager.getNewBuildingAction());
         fileMenu.add(actionManager.getNewRoomAction());
+        fileMenu.add(actionManager.getRemoveAction());
         fileMenu.add(actionManager.getAboutUsAction());
         fileMenu.add(actionManager.getExitAction());
         add(fileMenu);

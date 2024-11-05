@@ -59,6 +59,16 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     @Override
+    public void removeChild(DraftTreeItem remove) {
+
+        if(remove.getParent() != null){
+            remove.removeFromParent();
+        }else return;
+        treeView.expandPath(treeView.getSelectionPath());
+        SwingUtilities.updateComponentTreeUI(treeView);
+    }
+
+    @Override
     public DraftTreeItem getSelectedNode() {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
     }

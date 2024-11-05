@@ -18,19 +18,21 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
         super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, hasFocus);
         URL imageURL = null;
         if(((DraftTreeItem)value).getDraftNode() instanceof ProjectExplorer){
-            imageURL = getClass().getResource("/images/tdiagram.gif");
+            imageURL = getClass().getResource("/images/folder.png");
         } else if (((DraftTreeItem)value).getDraftNode()instanceof Project) {
-            imageURL = getClass().getResource("/images/tproject.gif");
+            imageURL = getClass().getResource("/images/project.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Building) {
-            imageURL = getClass().getResource("/images/tproject.gif");
+            imageURL = getClass().getResource("/images/museum.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Room) {
-            imageURL = getClass().getResource("/images/tproject.gif");
+            imageURL = getClass().getResource("/images/interior-design.png");
         }
-        Icon icon = null;
+        ImageIcon icon = null;
         if(imageURL != null){
             icon = new ImageIcon(imageURL);
         }
-        setIcon(icon);
+        Image scaledImage = icon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+        ImageIcon scaledIcon = new ImageIcon(scaledImage);
+        setIcon(scaledIcon);
       return this;
     }
 

@@ -11,6 +11,7 @@ public class ActionManager {
     private NewProjectAction newProjectAction = new NewProjectAction();
     private NewBuildingAction newBuildingAction = new NewBuildingAction();
     private NewRoomAction newRoomAction = new NewRoomAction();
+    private RemoveAction removeAction = new RemoveAction();
 
     public ActionManager() {
         exitAction = new ExitAction();

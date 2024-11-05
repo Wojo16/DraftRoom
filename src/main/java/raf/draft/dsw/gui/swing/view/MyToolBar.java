@@ -12,13 +12,11 @@ public class MyToolBar extends JToolBar {
         super(HORIZONTAL);
         setFloatable(false);
 
-        ExitAction ea = new ExitAction();
-        AboutUsAction aba = new AboutUsAction();
-        NewProjectAction npa = new NewProjectAction();
         add(actionManager.getNewProjectAction());
         add(actionManager.getNewBuildingAction());
         add(actionManager.getNewRoomAction());
-        add(actionManager.getExitAction());
+        add(actionManager.getRemoveAction());
         add(actionManager.getAboutUsAction());
+        add(actionManager.getExitAction());
     }
 }

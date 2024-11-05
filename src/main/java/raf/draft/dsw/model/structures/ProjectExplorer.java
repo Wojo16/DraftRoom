@@ -7,13 +7,18 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import java.util.List;
 
 public class ProjectExplorer extends DraftNodeComposite {
-    public ProjectExplorer(String ime, List<DraftNode> children) {
-        super(ime, children);
+    public ProjectExplorer(String ime) {
+        super(ime, null);
     }
 
     @Override
     public void addChild(DraftNode child) {
-        super.addChild(child);
+        if (child != null &&  child instanceof Project){
+            Project project = (Project) child;
+            if (!this.getChildren().contains(project)){
+                this.getChildren().add(project);
+            }
+        }
     }
 
     @Override

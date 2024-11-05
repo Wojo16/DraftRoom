@@ -8,8 +8,13 @@ import lombok.Setter;
 public class ActionManager {
     private ExitAction exitAction = new ExitAction();
     private AboutUsAction aboutUsAction = new AboutUsAction();
+    private NewProjectAction newProjectAction = new NewProjectAction();
+    private NewBuildingAction newBuildingAction = new NewBuildingAction();
+    private NewRoomAction newRoomAction = new NewRoomAction();
 
     public ActionManager() {
+        exitAction = new ExitAction();
+        aboutUsAction = new AboutUsAction();
     }
 
 }

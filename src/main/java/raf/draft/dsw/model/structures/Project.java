@@ -1,47 +1,43 @@
 package raf.draft.dsw.model.structures;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.w3c.dom.Node;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.util.List;
-
+@Getter
+@Setter
 public class Project extends DraftNodeComposite {
     private String ime;
     private String autor;
     private String putanja;
 
-    public Project(String ime, List<DraftNode> children) {
-        super(ime, children);
-    }
-
-    public String getIme() {
-        return ime;
-    }
-
-    public void setIme(String ime) {
+    public Project(String ime, DraftNode parent) {
+        super(ime, parent);
         this.ime = ime;
     }
 
-    public String getAutor() {
-        return autor;
+    public Project(String ime, DraftNode parent, List<DraftNode> children) {
+        super(ime, parent, children);
     }
 
-    public void setAutor(String autor) {
-        this.autor = autor;
-    }
 
-    public String getPutanja() {
-        return putanja;
-    }
-
-    public void setPutanja(String putanja) {
-        this.putanja = putanja;
-    }
 
     @Override
     public void addChild(DraftNode child) {
-        super.addChild(child);
+        if (child instanceof Building){
+            Building building = (Building) child;
+            if (!this.getChildren().contains(building)){
+                this.getChildren().add(building);
+            }
+        }else if(child instanceof Room){
+            Room room = (Room) child;
+            if (!this.getChildren().contains(room)){
+                this.getChildren().add(room);
+            }
+        }
     }
 
     @Override

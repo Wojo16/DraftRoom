@@ -1,6 +1,6 @@
 package raf.draft.dsw.controller.actions;
 
-import raf.draft.dsw.gui.swing.AboutUsView;
+import raf.draft.dsw.gui.swing.view.AboutUsView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

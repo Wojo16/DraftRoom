@@ -1,4 +1,4 @@
-package raf.draft.dsw.gui.swing;
+package raf.draft.dsw.gui.swing.view;
 
 import javax.swing.JTextPane;
 import javax.swing.*;
@@ -46,7 +46,7 @@ public class AboutUsView extends JFrame
         t2.setFont(new Font("Arial", Font.PLAIN, 18));
         t2.setOpaque(false);
 
-        image1 = new ImageIcon(getClass().getClassLoader().getResource("images/NikolaVSlika.jpg"));
+        image1 = new ImageIcon(getClass().getClassLoader().getResource("images/NikolaVSlika.jpeg"));
         Image imageScaled = image1.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
         image1 = new ImageIcon(imageScaled);
         image2 = new ImageIcon(getClass().getClassLoader().getResource("images/VojaSlika.jpg"));

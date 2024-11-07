@@ -18,6 +18,10 @@ public class NewProjectAction extends AbstractRoomAction {
     public void actionPerformed(ActionEvent e) {
         setAsLastExecuted();
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+        if(selected == null) {
+            System.out.println("Seletujte Gde Zelite Dodati");
+            return;
+        }
         MainFrame.getInstance().getDraftTree().addChild(selected);
 
     }

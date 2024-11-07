@@ -7,9 +7,7 @@ import javax.swing.tree.DefaultTreeCellEditor;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreeCellEditor;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.util.EventObject;
 
 public class DraftTreeCellEditor extends DefaultTreeCellEditor implements ActionListener {
@@ -23,17 +21,21 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
         clickedOn = value;
         edit = new JTextField(value.toString());
         edit.addActionListener(this);
+
         return edit;
     }
     public boolean isCellEditable(EventObject anEvent) {
         if (anEvent instanceof MouseEvent) {
-            return true;
+            if(((MouseEvent)anEvent).getClickCount()==3)return true;
         }
         return false;
     }
+
     public void actionPerformed(ActionEvent e) {
-        if(!(clickedOn instanceof DraftTreeItem))
+
+        if(!(clickedOn instanceof DraftTreeItem)){
             return;
+        }
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
         clicked.setName(e.getActionCommand());
     }

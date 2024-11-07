@@ -24,7 +24,7 @@ public abstract class AbstractRoomAction extends AbstractAction {
         if(ImageURL != null)
         {
             Image img = new ImageIcon(ImageURL).getImage();
-            Image newImg = img.getScaledInstance(30, 30, Image.SCALE_DEFAULT);
+            Image newImg = img.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
             icon = new ImageIcon(newImg);
         }
         else

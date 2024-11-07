@@ -14,6 +14,6 @@ public class DraftTreeSelectionListener implements TreeSelectionListener {
         DraftTreeItem treeItemSelected = (DraftTreeItem)path.getLastPathComponent();
         System.out.println("Salekovan cvor:" + treeItemSelected.getDraftNode().getIme());
         System.out.println("getPath:" + e.getPath());
-
     }
+
 }

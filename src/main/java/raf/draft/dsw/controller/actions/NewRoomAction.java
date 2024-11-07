@@ -2,6 +2,7 @@ package raf.draft.dsw.controller.actions;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -20,6 +21,13 @@ public class NewRoomAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent e) {
         setAsLastExecuted();
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+        if(selected == null) {
+            System.out.println("Seletujte Gde Zelite Dodati");
+            return;
+        }
+        if(selected.getDraftNode() instanceof ProjectExplorer) {  MainFrame.getInstance().getMessageGenerator().generateError("PROJECTEXPLORER_WRONG_ADD");
+
+            return;}
         MainFrame.getInstance().getDraftTree().addChild(selected);
     }
 }

@@ -1,7 +1,9 @@
 package raf.draft.dsw.controller.actions;
 
+import com.sun.tools.javac.Main;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -18,9 +20,15 @@ public class RemoveAction extends AbstractRoomAction{
     }
     @Override
     public void actionPerformed(ActionEvent e) {
+
         setAsLastExecuted();
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+        if((selected.getDraftNode() instanceof ProjectExplorer)){
+            MainFrame.getInstance().getMessageGenerator().generateError("NODE_CANNOT_BE_DELETED");
+        }
+
         MainFrame.getInstance().getDraftTree().removeChild(selected);
+
 
     }
 }

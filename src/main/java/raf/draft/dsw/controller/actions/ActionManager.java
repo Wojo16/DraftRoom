@@ -6,16 +6,26 @@ import lombok.Setter;
 @Setter
 @Getter
 public class ActionManager {
-    private ExitAction exitAction = new ExitAction();
-    private AboutUsAction aboutUsAction = new AboutUsAction();
-    private NewProjectAction newProjectAction = new NewProjectAction();
-    private NewBuildingAction newBuildingAction = new NewBuildingAction();
-    private NewRoomAction newRoomAction = new NewRoomAction();
-    private RemoveAction removeAction = new RemoveAction();
+    private ExitAction exitAction;
+    private AboutUsAction aboutUsAction;
+    private NewProjectAction newProjectAction;
+    private NewBuildingAction newBuildingAction;
+    private NewRoomAction newRoomAction;
+    private RemoveAction removeAction;
+    private AutorAction autorAction ;
+    private ChangePath changePathAction;
+    private NameAction nameAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
         aboutUsAction = new AboutUsAction();
+        newProjectAction = new NewProjectAction();
+        newBuildingAction = new NewBuildingAction();
+        newRoomAction = new NewRoomAction();
+        removeAction = new RemoveAction();
+        autorAction = new AutorAction();
+        changePathAction = new ChangePath();
+         nameAction = new NameAction();
     }
 
 }

@@ -8,7 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MessageGenerator implements IPublisher {
-    private List<ISubscriber> subscribers = new ArrayList<>();
+    private  List<ISubscriber> subscribers;
+
+    public MessageGenerator() {
+        subscribers = new ArrayList<>();
+    }
+
     public void generateError(String errorCode) {
         String content;
         switch (errorCode) {
@@ -28,13 +33,17 @@ public class MessageGenerator implements IPublisher {
             case "UNAUTHORIZED_ACCESS":
                 content = "Nemate pravo pristupa ovom resursu.";
                 break;
-
+            case "PROJECTEXPLORER_WRONG_ADD":
+                content= "Project Explorer ne moze da ima Building ili Room";
+                break;
             default:
                 content = "Nepoznata greška.";
+
         }
 
         Message message = new Message(content, "GREŠKA");
         notifySubscribers(message);
+        System.out.println(errorCode);
     }
 
 
@@ -51,7 +60,9 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(Message message) {
+        if(subscribers.isEmpty()) System.out.println("prazan");
         for (ISubscriber subscriber : subscribers) {
+            System.out.println(subscriber.toString());
             subscriber.update(message);
         }
     }

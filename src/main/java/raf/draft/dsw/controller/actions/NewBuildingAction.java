@@ -1,8 +1,12 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.structures.Building;
+import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
+import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -23,12 +27,22 @@ public class NewBuildingAction extends AbstractRoomAction{
 
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
         if(selected == null) {
-            System.out.println("Seletujte Gde Zelite Dodati");
+            ApplicationFramework.getInstance().getMessageGenerator().generateError("SELECTNODE");
             return;
         }
-        if(selected.getDraftNode() instanceof ProjectExplorer) {  MainFrame.getInstance().getMessageGenerator().generateError("PROJECTEXPLORER_WRONG_ADD");
+        if(selected.getDraftNode() instanceof Building) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateError("CANTADDBUILDINGINBUILDING");
 
-        return;}
+            return;
+        }
+        if(selected.getDraftNode() instanceof Room) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateError("ROOMISLEAF");
+
+            return;
+        }
+        if(selected.getDraftNode() instanceof ProjectExplorer) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateError("PROJECTEXPLORER_WRONG_ADD");
+            return;}
         MainFrame.getInstance().getDraftTree().addChild(selected);
     }
 }

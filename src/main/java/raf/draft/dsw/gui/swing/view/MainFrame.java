@@ -3,14 +3,12 @@ package raf.draft.dsw.gui.swing.view;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
-import raf.draft.dsw.controller.messagegenerator.ConsoleLogger;
-import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TabPublisher;
+import raf.draft.dsw.model.structures.TabPublisher;
 import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.model.structures.Room;
 
@@ -29,8 +27,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     private ActionManager actionManager ;
     private DraftTree draftTree;
     private JTabbedPane tabbedPane ;
-    private MessageGenerator messageGenerator;
-    private TabPublisher tabPublisher;
     private ProjectView projectView;
     private Toolkit kit;
     private MyToolBar toolBar;
@@ -43,6 +39,7 @@ public class MainFrame extends JFrame implements ISubscriber {
     }
 
     private void additems() {
+        ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
         Dimension screenSize = kit.getScreenSize();
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
@@ -63,6 +60,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         split.setOneTouchExpandable(true);
 
         tabbedPane = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.WRAP_TAB_LAYOUT);
+        tabbedPane.setSize(screenWidth/2, screenHeight/2);
         desktop.add(tabbedPane, BorderLayout.CENTER);
         tabbedPane.setTabPlacement(JTabbedPane.TOP);
         getContentPane().add(projectView,BorderLayout.EAST);
@@ -75,8 +73,9 @@ public class MainFrame extends JFrame implements ISubscriber {
                 if (e.getClickCount() == 2) {
                     DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
                     if(selected.getDraftNode() instanceof Room){
-                        MainFrame.getInstance().getTabbedPane().addTab((selected.getDraftNode().getIme()),((Room) selected.getDraftNode()).getPanelRoom());
-
+                        getTabbedPane().addTab((selected.getDraftNode().getIme()),((Room) selected.getDraftNode()).getPanelRoom());
+                        ((Room) selected.getDraftNode()).setIndexTab(getTabbedPane().indexOfTab(selected.getDraftNode().getIme()));
+                        getTabbedPane().setBackgroundAt(((Room) selected.getDraftNode()).getIndexTab(),((Room) selected.getDraftNode()).getColor());
                     }
                 }
 
@@ -87,8 +86,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     private void initialize(){
         actionManager = new ActionManager();
         draftTree = new DraftTreeImplementation();
-        messageGenerator = new MessageGenerator();
-        tabPublisher = new TabPublisher();
         kit = Toolkit.getDefaultToolkit();
         menu = new MyMenuBar(actionManager);
         toolBar = new MyToolBar(actionManager);
@@ -106,8 +103,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     @Override
     public void update(Message message) {
-        System.out.println("doslo je dovde");
-            JOptionPane optionPane = new JOptionPane(message.getSadrzaj()+ message.getTimestamp());
+            JOptionPane optionPane = new JOptionPane(message.toString());
             JDialog dialog = optionPane.createDialog(null, message.getMessageType());
             dialog.setVisible(true);
 

@@ -3,10 +3,14 @@ package raf.draft.dsw.model.structures;
 import com.sun.tools.javac.Main;
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.tree.DraftTree;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
 import raf.draft.dsw.gui.swing.tree.treeobserver.TreePublisher;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.nodes.Leaf;
 
 import javax.swing.*;
@@ -19,20 +23,29 @@ import java.awt.event.ActionListener;
 public class Room extends Leaf implements TreeObserver {
     JPanel panelRoom;
     Icon icon ;
-    public Room(String ime) {
-        super(ime);
-
+    Color color ;
+    int indexTab ;
+    public Room(String ime,DraftNode parent) {
+        super(ime,parent);
 
 
         panelRoom = new JPanel();
-        panelRoom.setBackground(Color.GRAY);
-        panelRoom.setPreferredSize(new Dimension(800, 600));
+        System.out.println(parent);
+        if(parent instanceof Building){
+            color = ((Building) parent).getColor();
+        }else color = Color.WHITE;
 
-        Image img = new ImageIcon("/images/addroom.png").getImage();
+
+
+        Image img = new ImageIcon("/images/interior-design.png").getImage();
         Image newImg = img.getScaledInstance(30, 30, Image.SCALE_DEFAULT);
         icon = new ImageIcon(newImg);
         MainFrame.getInstance().getTabbedPane().addTab(ime,icon,panelRoom);
-        MainFrame.getInstance().getTabPublisher().addObserver(this);
+        ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
+
+        indexTab = MainFrame.getInstance().getTabbedPane().indexOfTab(getIme());
+        MainFrame.getInstance().getTabbedPane().setBackgroundAt(indexTab,color);
+        panelRoom.setPreferredSize(new Dimension(800, 600));
 
 
     }
@@ -43,12 +56,15 @@ public class Room extends Leaf implements TreeObserver {
     }
 
     @Override
-    public void update(String message) {
-        System.out.println("Tab '" + this.getIme() + "' received update: " + message);
-        if (message.equals("Node deleted")) {
-            MainFrame.getInstance().getTabbedPane().remove(this.panelRoom);
-        } else if (message.equals("Node changed")) {
-            // Logika za ažuriranje taba
+    public void update(String message,DraftNode node) {
+        if(this.equals(node)){
+            System.out.println("Tab '" + this.getIme() + "' received update: " + message);
+            if (message.equals("Node deleted")) {
+                MainFrame.getInstance().getTabbedPane().remove(this.panelRoom);
+            }
+
+
         }
+
     }
 }

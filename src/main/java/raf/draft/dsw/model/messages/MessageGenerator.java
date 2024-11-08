@@ -1,8 +1,7 @@
-package raf.draft.dsw.controller.messagegenerator;
+package raf.draft.dsw.model.messages;
 
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
-import raf.draft.dsw.model.messages.Message;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,34 +15,69 @@ public class MessageGenerator implements IPublisher {
 
     public void generateError(String errorCode) {
         String content;
+        String type = "";
         switch (errorCode) {
             case "NODE_CANNOT_BE_DELETED":
                 content = "ProjectExplorer ne može biti obrisan.";
+                type= "GRESKA";
                 break;
             case "NAME_CANNOT_BE_EMPTY":
                 content = "Ime ne može biti prazno.";
+                type= "GRESKA";
                 break;
 
                 case "FILE_NOT_FOUND":
                 content = "Datoteka nije pronađena.";
+                    type= "GRESKA";
                 break;
             case "SAVE_FAILED":
                 content = "Neuspeh pri čuvanju.";
+                type= "GRESKA";
                 break;
             case "UNAUTHORIZED_ACCESS":
                 content = "Nemate pravo pristupa ovom resursu.";
+                type= "GRESKA";
                 break;
             case "PROJECTEXPLORER_WRONG_ADD":
                 content= "Project Explorer ne moze da ima Building ili Room";
+                type= "GRESKA";
+                break;
+            case "CANTADDPROJECTINPROJECT":
+                content= "Ne mozete dodati projekat u projekat";
+                type= "GRESKA";
+                break;
+            case "CANTADDBUILDINGINBUILDING":
+                content= "Ne mozete dodati building u building";
+                type= "GRESKA";
+                break;
+                case "CANTADDROOMINROOM":
+                content= "Ne mozete dodati sobu u sobu";
+                    type= "GRESKA";
+                break;
+            case "BUILDING_WRONG_ADD":
+                content= "Building ne moze da ima Projekat";
+                break;
+            case "ROOMISLEAF":
+                content= "Room ne moze imati decu";
+                type= "GRESKA";
+                break;
+
+            case "SELECTNODE":
+                content= "Selektujte cvor";
+                type= "GRESKA";
+                break;
+            case "AUTOR_ONLY_FOR_PROJECT":
+                content= "Autor moze biti dodat samo za projekat";
+                type= "GRESKA";
                 break;
             default:
                 content = "Nepoznata greška.";
+                type= "GRESKA";
 
         }
 
-        Message message = new Message(content, "GREŠKA");
+        Message message = new Message(content, type);
         notifySubscribers(message);
-        System.out.println(errorCode);
     }
 
 
@@ -60,9 +94,7 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(Message message) {
-        if(subscribers.isEmpty()) System.out.println("prazan");
         for (ISubscriber subscriber : subscribers) {
-            System.out.println(subscriber.toString());
             subscriber.update(message);
         }
     }

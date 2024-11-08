@@ -1,6 +1,8 @@
 package raf.draft.dsw.gui.swing.tree.controller;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellEditor;
@@ -38,5 +40,6 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
         }
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
         clicked.setName(e.getActionCommand());
+        ApplicationFramework.getInstance().getTabPublisher().NameIsChanged(clicked.getDraftNode());
     }
 }

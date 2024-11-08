@@ -8,7 +8,6 @@ import lombok.ToString;
 @Setter
 public abstract class  DraftNode {
     private String ime;
-    @ToString.Exclude
     private DraftNode parent;
 
     public DraftNode(String ime) {

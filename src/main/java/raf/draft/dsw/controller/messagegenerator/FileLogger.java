@@ -9,12 +9,10 @@ import java.io.IOException;
 public class FileLogger implements Logger{
    private static final String filepath = "src/main/resources/log.txt";
     @Override
-    public void log(Message message) {
-        BufferedWriter bw = null;
-        try {
-            bw = new BufferedWriter(new FileWriter(filepath, true));
-            bw.write(message.toString());
-            bw.newLine();
+    public void log(Message message){
+        try (FileWriter fw = new FileWriter(filepath,true);){
+            fw.write(message.toString());
+            fw.write("\n");
         } catch (IOException e) {
             System.err.println("Greška prilikom pisanja u fajl: " + e.getMessage());
         }

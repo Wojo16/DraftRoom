@@ -1,12 +1,23 @@
 package raf.draft.dsw.gui.swing.view;
 
+import lombok.Getter;
+import lombok.Setter;
+import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
+import raf.draft.dsw.gui.swing.tree.treeobserver.TreePublisher;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.Building;
+import raf.draft.dsw.model.structures.Project;
+import raf.draft.dsw.model.structures.Room;
+
 import javax.swing.*;
 import java.awt.*;
-
-public class ProjectView extends JPanel {
+@Getter
+@Setter
+public class ProjectView extends JPanel implements TreeObserver {
     JLabel lProjekat;
     JLabel lBuilding;
     JLabel lAutor;
+    JLabel lSelectovaniCvor;
     public ProjectView() {
         initialize();
         addelements();
@@ -16,6 +27,7 @@ public class ProjectView extends JPanel {
         lProjekat= new JLabel("Trenutni Projekat: ");
         lBuilding = new JLabel("Trenutni Building: /");
         lAutor= new JLabel("Autor: ");
+        lSelectovaniCvor = new JLabel("Selectovani Cvor: ");
 
     }
     private void addelements() {
@@ -23,5 +35,38 @@ public class ProjectView extends JPanel {
         this.add(lProjekat);
         this.add(lBuilding);
         this.add(lAutor);
+        this.add(lSelectovaniCvor);
+    }
+
+    @Override
+    public void update(String message,DraftNode draftNode) {
+        JPanel jp  = (JPanel) MainFrame.getInstance().getTabbedPane().getSelectedComponent();
+        if (message.equals("Selected Node")||message.equals("Name Changed")){
+            if(draftNode instanceof Room){
+            if(draftNode.getParent() instanceof Building){
+                lBuilding.setText("Trenutni building: "+draftNode.getParent().getIme());
+                lProjekat.setText("Trenutni projekat "+draftNode.getParent().getParent().getIme());
+                lAutor.setText("Autor: "+((Project)draftNode.getParent().getParent()).getAutor());
+                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+            }else{
+                lBuilding.setText("Trenutni building: /");
+                lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
+                lAutor.setText("Autor:"+((Project)draftNode.getParent()).getAutor());
+                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+            }
+            } else if (draftNode instanceof Project) {
+                lBuilding.setText("Trenutni building: /");
+                lProjekat.setText("Trenutni projekat "+draftNode.getIme());
+                lAutor.setText("Autor: "+((Project)draftNode).getAutor());
+                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+
+            } else if (draftNode instanceof Building) {
+                lBuilding.setText("Trenutni building: "+draftNode.getIme());
+                lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
+                lAutor.setText("Autor: "+((Project)draftNode.getParent()).getAutor());
+                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+
+            }
+        }
     }
 }

@@ -3,7 +3,7 @@ package raf.draft.dsw.gui.swing.tree;
 import raf.draft.dsw.controller.actions.AbstractRoomAction;
 import raf.draft.dsw.controller.actions.NewBuildingAction;
 import raf.draft.dsw.controller.actions.NewRoomAction;
-import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
 import raf.draft.dsw.gui.swing.view.MainFrame;
@@ -16,9 +16,7 @@ import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
-import javax.swing.tree.TreeNode;
-import java.util.Objects;
-import java.util.Random;
+import java.awt.desktop.AppForegroundListener;
 
 public class DraftTreeImplementation implements DraftTree{
     private DraftTreeView treeView;
@@ -36,10 +34,10 @@ public class DraftTreeImplementation implements DraftTree{
 
 
             else if(AbstractRoomAction.getLastExecutedAction() instanceof NewRoomAction){
-                return new Room("Room"+ brRoom++);
+                return new Room("Room"+ brRoom++,parent);
             }
         } else if(parent instanceof Building) {
-            return new Room("Room" + brRoom++);
+            return new Room("Room" + brRoom++,parent);
         }
         return null;
     }
@@ -69,13 +67,17 @@ public class DraftTreeImplementation implements DraftTree{
     if(remove.getParent() != null){
         for(int i = 0; i < remove.getChildCount(); i++){
             DraftTreeItem childAt = (DraftTreeItem) remove.getChildAt(i);
-            MainFrame.getInstance().getTabPublisher().TabIsRemoved(childAt.getDraftNode());
+            for (int j = 0;j < remove.getChildAt(i).getChildCount();j++){
+                DraftTreeItem childAta = (DraftTreeItem) remove.getChildAt(i).getChildAt(j);
+                ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(childAta.getDraftNode());
+            }
+            ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(childAt.getDraftNode());
         }
             remove.removeFromParent();
         }else return;
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
-        MainFrame.getInstance().getTabPublisher().TabIsRemoved(remove.getDraftNode());
+        ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(remove.getDraftNode());
     }
 
 

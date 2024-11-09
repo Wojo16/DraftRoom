@@ -2,6 +2,7 @@ package raf.draft.dsw.model.repository;
 
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
+import raf.draft.dsw.model.nodes.DraftNodeFactory;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 public class DraftRoomExplorerImplementation implements DraftRoomRepository{
@@ -18,6 +19,10 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository{
 
     @Override
     public void addChild(DraftNodeComposite parent, DraftNode child) {
-        //uraditi ovo
+    }
+
+    @Override
+    public DraftNode createNode(String type, String name, DraftNode parent) {
+        return DraftNodeFactory.getDraftNode(type, name,parent);
     }
 }

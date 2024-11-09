@@ -29,11 +29,6 @@ public class TabPublisher implements TreePublisher {
             observer.update(message,draftNode);
         }
     }
-    public void TabIsRemoved(DraftNode draftNode) {
-
-        notifyObservers("Node deleted",draftNode);
-    }
-
     public void PathIsChanged(DraftNode draftNode) {
         notifyObservers("Path Changed",draftNode);
     }

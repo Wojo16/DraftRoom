@@ -53,3 +53,22 @@
 [GRESKA][08.11.2024 19:24] Ne mozete dodati projekat u projekat
 [][08.11.2024 19:38] Building ne moze da ima Projekat
 [GRESKA][08.11.2024 19:38] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 20:11] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 23:30] Ne mozete dodati building u building
+[][08.11.2024 23:30] Building ne moze da ima Projekat
+[GRESKA][08.11.2024 23:30] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:30] Ne mozete dodati building u building
+[GRESKA][08.11.2024 23:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:47] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:48] Ne mozete dodati building u building
+[GRESKA][08.11.2024 23:59] Ne mozete dodati sobu u sobu
+[GRESKA][09.11.2024 00:06] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:06] Room ne moze imati decu
+[GRESKA][09.11.2024 00:13] Ne mozete dodati sobu u sobu
+[GRESKA][09.11.2024 00:21] Ne mozete dodati building u building
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:33] Ne mozete dodati projekat u projekat
+[GRESKA][09.11.2024 00:53] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:53] Project Explorer ne moze da ima Building ili Room

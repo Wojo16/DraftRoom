@@ -27,8 +27,9 @@ public class RemoveAction extends AbstractRoomAction{
         if((selected.getDraftNode() instanceof ProjectExplorer)){
             ApplicationFramework.getInstance().getMessageGenerator().generateError("NODE_CANNOT_BE_DELETED");
         }
-
+        MainFrame.getInstance().getTabbedPane().removeAll();
         MainFrame.getInstance().getDraftTree().removeChild(selected);
+        ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node",selected.getDraftNode());
 
 
     }

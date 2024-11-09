@@ -71,7 +71,11 @@ public class MainFrame extends JFrame implements ISubscriber {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2) {
+
                     DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
+                    if(selected == null){
+                        return;
+                    }
                     if(selected.getDraftNode() instanceof Room){
                         getTabbedPane().addTab((selected.getDraftNode().getIme()),((Room) selected.getDraftNode()).getPanelRoom());
                         ((Room) selected.getDraftNode()).setIndexTab(getTabbedPane().indexOfTab(selected.getDraftNode().getIme()));

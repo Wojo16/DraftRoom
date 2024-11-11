@@ -2,10 +2,7 @@ package raf.draft.dsw.model.structures;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.w3c.dom.Node;
 import raf.draft.dsw.core.ApplicationFramework;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
-import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 

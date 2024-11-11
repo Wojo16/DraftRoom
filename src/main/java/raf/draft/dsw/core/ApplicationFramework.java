@@ -7,7 +7,7 @@ import raf.draft.dsw.controller.messagegenerator.LoggerFactory;
 import raf.draft.dsw.model.messages.MessageGenerator;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.repository.DraftRoomRepository;
-import raf.draft.dsw.model.structures.TabPublisher;
+import raf.draft.dsw.model.messages.TabPublisher;
 
 @Getter
 @Setter

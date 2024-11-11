@@ -1,10 +1,8 @@
 package raf.draft.dsw.model.structures;
 
-import com.sun.tools.javac.Main;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.core.ApplicationFramework;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.Leaf;

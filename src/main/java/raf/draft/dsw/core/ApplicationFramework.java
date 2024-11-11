@@ -22,7 +22,7 @@ public class ApplicationFramework {
 
     }
     public void initialize(DraftRoomRepository draftRoomRepository){
-       tabPublisher = new TabPublisher();
+        tabPublisher = new TabPublisher();
         messageGenerator = new MessageGenerator();
         Logger consoleLogger = LoggerFactory.createLogger("CONSOLE");
         Logger fileLogger = LoggerFactory.createLogger("FILE");

@@ -25,22 +25,30 @@ public class DraftTreeImplementation implements DraftTree{
     private int brBuilding = 1;
     private int brRoom = 1;
     private DraftNode createChild(DraftNode parent){
-        if(parent instanceof ProjectExplorer) {
-          return new Project("Project" + brProject++, parent);
+        String type="";
+        String naziv="";
+        if(parent == null)return null;
+        else if(parent instanceof ProjectExplorer) {
+          type="Project";
+          naziv = "Project"+brProject++;
         }
         else if (parent instanceof Project) {
-            if(AbstractRoomAction.getLastExecutedAction() instanceof NewBuildingAction)
-            return new Building("Building"+ brBuilding++, parent);
-
-
+            if(AbstractRoomAction.getLastExecutedAction() instanceof NewBuildingAction) {
+                type = "Building";
+                naziv = "Building"+brBuilding++;
+            }
             else if(AbstractRoomAction.getLastExecutedAction() instanceof NewRoomAction){
-                return new Room("Room"+ brRoom++,parent);
+                naziv = "Room"+brRoom++;
+                type="Room";
             }
         } else if(parent instanceof Building) {
-            return new Room("Room" + brRoom++,parent);
+            naziv = "Room"+brRoom++;
+            type="Room";
         }
-        return null;
+        return ApplicationFramework.getInstance().getDraftRoomRepository().createNode(type,naziv,parent);
     }
+
+
     @Override
     public DraftTreeView generateTree(ProjectExplorer projectExplorer) {
         DraftTreeItem root = new DraftTreeItem(projectExplorer);
@@ -62,22 +70,21 @@ public class DraftTreeImplementation implements DraftTree{
 
     @Override
     public void removeChild(DraftTreeItem remove) {
-
-
     if(remove.getParent() != null){
         for(int i = 0; i < remove.getChildCount(); i++){
-            DraftTreeItem childAt = (DraftTreeItem) remove.getChildAt(i);
             for (int j = 0;j < remove.getChildAt(i).getChildCount();j++){
                 DraftTreeItem childAta = (DraftTreeItem) remove.getChildAt(i).getChildAt(j);
-                ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(childAta.getDraftNode());
+                ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAta.getDraftNode());
             }
-            ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(childAt.getDraftNode());
+            DraftTreeItem childAt = (DraftTreeItem) remove.getChildAt(i);
+            ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAt.getDraftNode());
         }
             remove.removeFromParent();
         }else return;
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
-        ApplicationFramework.getInstance().getTabPublisher().TabIsRemoved(remove.getDraftNode());
+        ApplicationFramework.getInstance().getTabPublisher().removeObserver(remove.getDraftNode());
+
     }
 
 

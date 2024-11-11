@@ -1,0 +1,78 @@
+[GREŠKA][07.11.2024 20:56] ProjectExplorer ne može biti obrisan.[GREŠKA][07.11.2024 20:56] ProjectExplorer ne može biti obrisan.[GREŠKA][07.11.2024 20:56] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][07.11.2024 21:24] Selektujte cvor
+[GREŠKA][07.11.2024 21:30] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][07.11.2024 21:42] Ne mozete dodati projekat u projekat
+[GREŠKA][07.11.2024 21:46] Selektujte cvor
+[GREŠKA][07.11.2024 21:48] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][07.11.2024 21:48] ProjectExplorer ne može biti obrisan.
+[GREŠKA][07.11.2024 21:59] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][07.11.2024 21:59] Ne mozete dodati projekat u projekat
+[GREŠKA][07.11.2024 22:15] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 16:12] Selektujte cvor
+[GREŠKA][08.11.2024 16:13] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:05] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:05] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati building u building
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati sobu u sobu
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati sobu u sobu
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati sobu u sobu
+[GREŠKA][08.11.2024 17:08] Ne mozete dodati building u building
+[GREŠKA][08.11.2024 17:09] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][08.11.2024 17:09] Ne mozete dodati building u building
+[GREŠKA][08.11.2024 17:09] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:13] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:13] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:13] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:13] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:14] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:15] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:16] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:17] Room ne moze imati decu
+[GREŠKA][08.11.2024 17:17] Room ne moze imati decu
+[GREŠKA][08.11.2024 17:17] Ne mozete dodati sobu u sobu
+[GREŠKA][08.11.2024 17:17] Ne mozete dodati building u building
+[GREŠKA][08.11.2024 17:19] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:19] Ne mozete dodati building u building
+[GREŠKA][08.11.2024 17:19] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:23] Project Explorer ne moze da ima Building ili Room
+[GREŠKA][08.11.2024 17:23] Room ne moze imati decu
+[GREŠKA][08.11.2024 17:23] Room ne moze imati decu
+[GREŠKA][08.11.2024 17:23] Ne mozete dodati sobu u sobu
+[GREŠKA][08.11.2024 17:27] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:27] Ne mozete dodati projekat u projekat
+[GREŠKA][08.11.2024 17:29] Building ne moze da ima Projekat
+[GREŠKA][08.11.2024 17:30] Room ne moze imati decu
+[GRESKA][08.11.2024 17:34] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 17:35] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 17:35] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 18:17] Ne mozete dodati sobu u sobu
+[GRESKA][08.11.2024 18:24] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 18:24] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 18:24] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 19:24] Ne mozete dodati projekat u projekat
+[][08.11.2024 19:38] Building ne moze da ima Projekat
+[GRESKA][08.11.2024 19:38] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 20:11] Autor moze biti dodat samo za projekat
+[GRESKA][08.11.2024 23:30] Ne mozete dodati building u building
+[][08.11.2024 23:30] Building ne moze da ima Projekat
+[GRESKA][08.11.2024 23:30] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:30] Ne mozete dodati building u building
+[GRESKA][08.11.2024 23:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:47] Project Explorer ne moze da ima Building ili Room
+[GRESKA][08.11.2024 23:48] Ne mozete dodati building u building
+[GRESKA][08.11.2024 23:59] Ne mozete dodati sobu u sobu
+[GRESKA][09.11.2024 00:06] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:06] Room ne moze imati decu
+[GRESKA][09.11.2024 00:13] Ne mozete dodati sobu u sobu
+[GRESKA][09.11.2024 00:21] Ne mozete dodati building u building
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:31] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:33] Ne mozete dodati projekat u projekat
+[GRESKA][09.11.2024 00:53] Project Explorer ne moze da ima Building ili Room
+[GRESKA][09.11.2024 00:53] Project Explorer ne moze da ima Building ili Room
+[GRESKA][11.11.2024 19:01] Ne mozete dodati sobu u sobu
+[GRESKA][11.11.2024 19:02] Ne mozete dodati projekat u projekat
+[GRESKA][11.11.2024 19:17] Project Explorer ne moze da ima Building ili Room
+[GRESKA][11.11.2024 19:23] Ne mozete dodati projekat u projekat

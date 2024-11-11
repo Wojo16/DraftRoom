@@ -15,7 +15,7 @@ import java.awt.event.KeyEvent;
 public class NewRoomAction extends AbstractRoomAction{
     public NewRoomAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
-                KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+                KeyEvent.VK_E, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/addroom.png"));
         putValue(NAME, "New Room");
         putValue(SHORT_DESCRIPTION, "New Room");
@@ -37,7 +37,7 @@ public class NewRoomAction extends AbstractRoomAction{
 
             return;
         }
-
         MainFrame.getInstance().getDraftTree().addChild(selected);
+        ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node", selected.getDraftNode());
     }
 }

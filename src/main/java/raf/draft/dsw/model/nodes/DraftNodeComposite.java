@@ -24,7 +24,6 @@ public abstract class DraftNodeComposite extends DraftNode{
 
  public void addChild(DraftNode child) {
   children.add(child);
-
  }
  public void removeChild(DraftNode child) {
   children.remove(child);

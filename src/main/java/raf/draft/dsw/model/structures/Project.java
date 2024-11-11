@@ -12,15 +12,21 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import java.util.List;
 @Getter
 @Setter
-public class Project extends DraftNodeComposite implements TreeObserver {
+public class Project extends DraftNodeComposite {
     private String ime;
     private String autor;
     private String putanja;
+
+    public void setAutor(String autor) {
+        this.autor = autor;
+        ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Autor Change", this);
+    }
 
     public Project(String ime, DraftNode parent) {
         super(ime, parent);
         this.ime = ime;
         this.autor = "/";
+        this.putanja = "/";
         ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
     }
 
@@ -57,13 +63,6 @@ public class Project extends DraftNodeComposite implements TreeObserver {
 
     @Override
     public void update(String message,DraftNode draftNode) {
-        if(this.equals(draftNode)){
-            System.out.println("Tab '" + this.getIme() + "' selektovan: " + message);
-            if (message.equals("Node deleted")) {
 
-            } else if (message.equals("Selected Node")){
-
-            };
-        }
     }
 }

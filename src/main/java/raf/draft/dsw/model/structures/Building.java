@@ -16,7 +16,7 @@ import java.util.Random;
 
 @Getter
 @Setter
-public class Building extends DraftNodeComposite implements TreeObserver {
+public class Building extends DraftNodeComposite {
     private String ime;
     private String putanja;
     private Color color;
@@ -50,9 +50,6 @@ public class Building extends DraftNodeComposite implements TreeObserver {
 
     @Override
     public void update(String message,DraftNode draftNode) {
-        if(draftNode.equals(this)){
-
-        }
 
     }
 }

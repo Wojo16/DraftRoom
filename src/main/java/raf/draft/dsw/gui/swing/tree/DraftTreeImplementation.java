@@ -30,7 +30,7 @@ public class DraftTreeImplementation implements DraftTree{
         if(parent == null)return null;
         else if(parent instanceof ProjectExplorer) {
           type="Project";
-          naziv = "Project"+brBuilding++;
+          naziv = "Project"+brProject++;
         }
         else if (parent instanceof Project) {
             if(AbstractRoomAction.getLastExecutedAction() instanceof NewBuildingAction) {
@@ -38,11 +38,11 @@ public class DraftTreeImplementation implements DraftTree{
                 naziv = "Building"+brBuilding++;
             }
             else if(AbstractRoomAction.getLastExecutedAction() instanceof NewRoomAction){
-                naziv = "Room"+brBuilding++;
+                naziv = "Room"+brRoom++;
                 type="Room";
             }
         } else if(parent instanceof Building) {
-            naziv = "Room"+brBuilding++;
+            naziv = "Room"+brRoom++;
             type="Room";
         }
         return ApplicationFramework.getInstance().getDraftRoomRepository().createNode(type,naziv,parent);

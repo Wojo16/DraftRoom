@@ -2,8 +2,7 @@ package raf.draft.dsw.gui.swing.view;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TreePublisher;
+import raf.draft.dsw.controller.observer.treeobserver.TreeObserver;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
@@ -11,7 +10,7 @@ import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.awt.*;
+
 @Getter
 @Setter
 public class ProjectView extends JPanel implements TreeObserver {

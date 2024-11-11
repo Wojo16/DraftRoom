@@ -2,8 +2,7 @@ package raf.draft.dsw.model.nodes;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
-import raf.draft.dsw.gui.swing.tree.treeobserver.TreeObserver;
+import raf.draft.dsw.controller.observer.treeobserver.TreeObserver;
 
 @Getter
 @Setter

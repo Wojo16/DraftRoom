@@ -1,9 +1,6 @@
-package raf.draft.dsw.gui.swing.tree.treeobserver;
+package raf.draft.dsw.controller.observer.treeobserver;
 
 import raf.draft.dsw.model.nodes.DraftNode;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public interface TreePublisher {
     void addObserver(TreeObserver observer);     // Dodaje observera

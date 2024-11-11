@@ -8,7 +8,6 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.structures.TabPublisher;
 import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.model.structures.Room;
 

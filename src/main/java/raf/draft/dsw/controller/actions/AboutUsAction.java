@@ -8,7 +8,7 @@ import java.awt.event.KeyEvent;
 
 public class AboutUsAction extends AbstractRoomAction {
     public AboutUsAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/group.png"));
         putValue(NAME, "About Us");
         putValue(SHORT_DESCRIPTION, "About Us");

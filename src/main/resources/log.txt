@@ -74,3 +74,5 @@
 [GRESKA][09.11.2024 00:53] Project Explorer ne moze da ima Building ili Room
 [GRESKA][11.11.2024 19:01] Ne mozete dodati sobu u sobu
 [GRESKA][11.11.2024 19:02] Ne mozete dodati projekat u projekat
+[GRESKA][11.11.2024 19:17] Project Explorer ne moze da ima Building ili Room
+[GRESKA][11.11.2024 19:23] Ne mozete dodati projekat u projekat

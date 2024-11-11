@@ -10,6 +10,7 @@ import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 @Getter
 @Setter
@@ -18,6 +19,7 @@ public class ProjectView extends JPanel implements TreeObserver {
     JLabel lBuilding;
     JLabel lAutor;
     JLabel lSelectovaniCvor;
+    JLabel lPutanja;
     Project selectedProject;
     public ProjectView() {
         initialize();
@@ -28,6 +30,7 @@ public class ProjectView extends JPanel implements TreeObserver {
         lProjekat= new JLabel("Trenutni Projekat: ");
         lBuilding = new JLabel("Trenutni Building: /");
         lAutor= new JLabel("Autor: ");
+        lPutanja = new JLabel("Putanja: " );
         lSelectovaniCvor = new JLabel("Selectovani Cvor: ");
 
     }
@@ -36,7 +39,9 @@ public class ProjectView extends JPanel implements TreeObserver {
         this.add(lProjekat);
         this.add(lBuilding);
         this.add(lAutor);
+        this.add(lPutanja);
         this.add(lSelectovaniCvor);
+        this.setBorder(new EmptyBorder(5,10,0,10));
     }
 
     @Override
@@ -49,12 +54,14 @@ public class ProjectView extends JPanel implements TreeObserver {
                 selectedProject = (Project) draftNode.getParent().getParent();
                 lAutor.setText("Autor: "+((Project)draftNode.getParent().getParent()).getAutor());
                 lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent().getParent()).getPutanja());
             }else{
                 lBuilding.setText("Trenutni building: /");
                 lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
                 selectedProject = (Project) draftNode.getParent();
                 lAutor.setText("Autor:"+((Project)draftNode.getParent()).getAutor());
                 lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent()).getPutanja());
             }
             } else if (draftNode instanceof Project) {
                 lBuilding.setText("Trenutni building: /");
@@ -62,6 +69,7 @@ public class ProjectView extends JPanel implements TreeObserver {
                 selectedProject = (Project) draftNode;
                 lAutor.setText("Autor: "+((Project)draftNode).getAutor());
                 lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+                lPutanja.setText("Putanja:" + ((Project) draftNode).getPutanja());
 
             } else if (draftNode instanceof Building) {
                 lBuilding.setText("Trenutni building: "+draftNode.getIme());
@@ -69,6 +77,7 @@ public class ProjectView extends JPanel implements TreeObserver {
                 lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
                 lAutor.setText("Autor: "+((Project)draftNode.getParent()).getAutor());
                 lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
+                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent()).getPutanja());
 
             }
             if(!selectedProject.equals(selectedPromena)){

@@ -26,6 +26,7 @@ public class Project extends DraftNodeComposite {
         super(ime, parent);
         this.ime = ime;
         this.autor = "/";
+        this.putanja = "/";
         ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
     }
 

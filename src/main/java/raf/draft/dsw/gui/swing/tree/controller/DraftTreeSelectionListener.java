@@ -19,13 +19,13 @@ public class DraftTreeSelectionListener implements TreeSelectionListener {
         TreePath path = e.getPath();
         DraftTreeItem treeItemSelected = (DraftTreeItem)path.getLastPathComponent();
         if(treeItemSelected.getDraftNode() instanceof Project){
-            ApplicationFramework.getInstance().getTabPublisher().selectedProjectForProjectView(treeItemSelected.getDraftNode());
+            //ApplicationFramework.getInstance().getTabPublisher().selectedProjectForProjectView(treeItemSelected.getDraftNode());
         }else if(treeItemSelected.getDraftNode() instanceof Building){
 
-            ApplicationFramework.getInstance().getTabPublisher().selectedBuildingForProjectView(treeItemSelected.getDraftNode());
+            //ApplicationFramework.getInstance().getTabPublisher().selectedBuildingForProjectView(treeItemSelected.getDraftNode());
         }else if(treeItemSelected.getDraftNode() instanceof Room){
 
-            ApplicationFramework.getInstance().getTabPublisher().selectedRoomForProjectView(treeItemSelected.getDraftNode());
+            //ApplicationFramework.getInstance().getTabPublisher().selectedRoomForProjectView(treeItemSelected.getDraftNode());
         }
         System.out.println("Salekovan cvor:" + treeItemSelected.getDraftNode().getIme());
         System.out.println("getPath:" + e.getPath());

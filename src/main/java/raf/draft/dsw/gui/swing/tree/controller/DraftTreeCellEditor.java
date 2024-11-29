@@ -40,6 +40,6 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
         }
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
         clicked.setName(e.getActionCommand());
-        ApplicationFramework.getInstance().getTabPublisher().NameIsChanged(clicked.getDraftNode());
+        //ApplicationFramework.getInstance().getTabPublisher().NameIsChanged(clicked.getDraftNode());
     }
 }

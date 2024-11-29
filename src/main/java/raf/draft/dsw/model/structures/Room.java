@@ -2,7 +2,6 @@ package raf.draft.dsw.model.structures;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.Leaf;
@@ -32,7 +31,7 @@ public class Room extends Leaf  {
         Image newImg = img.getScaledInstance(30, 30, Image.SCALE_DEFAULT);
         icon = new ImageIcon(newImg);
         //MainFrame.getInstance().getTabbedPane().addTab(ime,icon,panelRoom);
-        ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
+        //ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
 
 
         panelRoom.setPreferredSize(new Dimension(800, 600));

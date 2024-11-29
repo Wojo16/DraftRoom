@@ -38,6 +38,6 @@ public class NewRoomAction extends AbstractRoomAction{
             return;
         }
         MainFrame.getInstance().getDraftTree().addChild(selected);
-        ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node", selected.getDraftNode());
+        //ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node", selected.getDraftNode());
     }
 }

@@ -35,4 +35,6 @@ public abstract class DraftNodeComposite extends DraftNode{
    node.display();
   }
  }
+
+    public abstract void update(String message, DraftNode draftNode);
 }

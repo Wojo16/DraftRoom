@@ -74,16 +74,16 @@ public class DraftTreeImplementation implements DraftTree{
         for(int i = 0; i < remove.getChildCount(); i++){
             for (int j = 0;j < remove.getChildAt(i).getChildCount();j++){
                 DraftTreeItem childAta = (DraftTreeItem) remove.getChildAt(i).getChildAt(j);
-                ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAta.getDraftNode());
+                //ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAta.getDraftNode());
             }
             DraftTreeItem childAt = (DraftTreeItem) remove.getChildAt(i);
-            ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAt.getDraftNode());
+            //ApplicationFramework.getInstance().getTabPublisher().removeObserver(childAt.getDraftNode());
         }
             remove.removeFromParent();
         }else return;
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
-        ApplicationFramework.getInstance().getTabPublisher().removeObserver(remove.getDraftNode());
+        //ApplicationFramework.getInstance().getTabPublisher().removeObserver(remove.getDraftNode());
 
     }
 

@@ -1,9 +1,9 @@
 package raf.draft.dsw.model.nodes;
 
-import raf.draft.dsw.controller.observer.treeobserver.TreeObserver;
-
-public abstract class Leaf extends DraftNode implements TreeObserver {
+public abstract class Leaf extends DraftNode{
     public Leaf(String ime,DraftNode parent) {
         super(ime,parent);
     }
+
+    public abstract void update(String message, DraftNode node);
 }

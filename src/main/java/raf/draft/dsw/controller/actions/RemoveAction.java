@@ -29,7 +29,7 @@ public class RemoveAction extends AbstractRoomAction{
         }
         MainFrame.getInstance().getTabbedPane().removeAll();
         MainFrame.getInstance().getDraftTree().removeChild(selected);
-        ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node",selected.getDraftNode());
+        //ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node",selected.getDraftNode());
 
 
     }

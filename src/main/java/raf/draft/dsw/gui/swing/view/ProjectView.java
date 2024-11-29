@@ -2,18 +2,20 @@ package raf.draft.dsw.gui.swing.view;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.controller.observer.treeobserver.TreeObserver;
+import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.model.events.EventModel;
+import raf.draft.dsw.model.events.EventType;
+import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
-import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 @Getter
 @Setter
-public class ProjectView extends JPanel implements TreeObserver {
+public class ProjectView extends JPanel implements ISubscriber {
+    private Project project;
     JLabel lProjekat;
     JLabel lBuilding;
     JLabel lAutor;
@@ -43,46 +45,54 @@ public class ProjectView extends JPanel implements TreeObserver {
         this.setBorder(new EmptyBorder(5,10,0,10));
     }
 
+    public void updateProject(Project newProject){
+        if(this.project != null)
+            this.project.removeSubscriber(this);
+        this.project = newProject;
+        if(this.project != null)
+            this.project.registerSubscriber(this);
+    }
+
+    public void refresh(){
+        updateProjectLabel();
+        updateProjectAuthorLabel();
+    }
+
+    private void updateProjectLabel(){
+        String projectName = project != null ? project.getIme() : "/";
+        lProjekat.setText("Project: " + projectName);
+    }
+
+    private void updateProjectAuthorLabel(){
+        String projectAuthor = project != null ? project.getAutor() : "/";
+        lAutor.setText("Author: " + projectAuthor);
+    }
+
+
     @Override
-    public void update(String message,DraftNode draftNode) {
-         Project selectedPromena = selectedProject;
-            if(draftNode instanceof Room){
-            if(draftNode.getParent() instanceof Building){
-                lBuilding.setText("Trenutni building: "+draftNode.getParent().getIme());
-                lProjekat.setText("Trenutni projekat "+draftNode.getParent().getParent().getIme());
-                selectedProject = (Project) draftNode.getParent().getParent();
-                lAutor.setText("Autor: "+((Project)draftNode.getParent().getParent()).getAutor());
-                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
-                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent().getParent()).getPutanja());
-            }else{
-                lBuilding.setText("Trenutni building: /");
-                lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
-                selectedProject = (Project) draftNode.getParent();
-                lAutor.setText("Autor:"+((Project)draftNode.getParent()).getAutor());
-                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
-                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent()).getPutanja());
+    public void update(String message, DraftNode draftNode) {
+
+    }
+
+    @Override
+    public void update(Message message) {
+
+    }
+
+    @Override
+    public void update(Object value) {
+        if(value instanceof EventModel event) {
+            if (event.getType() == EventType.PROJECT_SET) {
+                if (event.getValue() instanceof Project newProject)
+                    updateProject(newProject);
+                else if(event.getValue() == null)
+                    updateProject(null);
+                refresh();
             }
-            } else if (draftNode instanceof Project) {
-                lBuilding.setText("Trenutni building: /");
-                lProjekat.setText("Trenutni projekat "+draftNode.getIme());
-                selectedProject = (Project) draftNode;
-                lAutor.setText("Autor: "+((Project)draftNode).getAutor());
-                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
-                lPutanja.setText("Putanja:" + ((Project) draftNode).getPutanja());
-
-            } else if (draftNode instanceof Building) {
-                lBuilding.setText("Trenutni building: "+draftNode.getIme());
-                selectedProject = (Project) draftNode.getParent();
-                lProjekat.setText("Trenutni projekat: "+draftNode.getParent().getIme());
-                lAutor.setText("Autor: "+((Project)draftNode.getParent()).getAutor());
-                lSelectovaniCvor.setText("Selectovani cvor: "+ draftNode.getIme());
-                lPutanja.setText("Putanja: "+ ((Project) draftNode.getParent()).getPutanja());
-
-            }
-            if(!selectedProject.equals(selectedPromena)){
-                MainFrame.getInstance().getTabbedPane().removeAll();
-
-            }
-
+            else if(event.getType() == EventType.PROJECT_NAME)
+                updateProjectLabel();
+            else if (event.getType() == EventType.PROJECT_AUTHOR)
+                updateProjectAuthorLabel();
+        }
     }
 }

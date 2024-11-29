@@ -8,7 +8,9 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.TabPaneModel;
 import raf.draft.dsw.model.messages.Message;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
@@ -31,6 +33,8 @@ public class MainFrame extends JFrame implements ISubscriber {
     private MyToolBar toolBar;
     private JTree projectExplorer ;
     private JPanel desktop;
+    private TabPaneModel tabPaneModel;
+    private TabPane tabPane;
     private MainFrame(ActionManager actionManager){
         initialize();
         additems();
@@ -57,37 +61,15 @@ public class MainFrame extends JFrame implements ISubscriber {
         getContentPane().add(split,BorderLayout.CENTER);
         split.setDividerLocation(250);
         split.setOneTouchExpandable(true);
-
-        tabbedPane = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.WRAP_TAB_LAYOUT);
-        tabbedPane.setSize(screenWidth/2, screenHeight/2);
-        desktop.add(tabbedPane, BorderLayout.CENTER);
-        tabbedPane.setTabPlacement(JTabbedPane.TOP);
+        tabPane.setPreferredSize(new Dimension(screenWidth/2, screenHeight/2));
+        desktop.add(tabPane, BorderLayout.CENTER);
         getContentPane().add(projectView,BorderLayout.EAST);
-
-
-
-        projectExplorer.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 2) {
-
-                    DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
-                    if(selected == null){
-                        return;
-                    }
-                    if(selected.getDraftNode() instanceof Room){
-                        getTabbedPane().addTab((selected.getDraftNode().getIme()),((Room) selected.getDraftNode()).getPanelRoom());
-                        ((Room) selected.getDraftNode()).setIndexTab(getTabbedPane().indexOfTab(selected.getDraftNode().getIme()));
-                        getTabbedPane().setBackgroundAt(((Room) selected.getDraftNode()).getIndexTab(),((Room) selected.getDraftNode()).getColor());
-                    }
-                }
-
-            }
-        });
     }
 
     private void initialize(){
         actionManager = new ActionManager();
+        tabPaneModel = new TabPaneModel();
+        tabPane = new TabPane(tabPaneModel);
         draftTree = new DraftTreeImplementation();
         kit = Toolkit.getDefaultToolkit();
         menu = new MyMenuBar(actionManager);
@@ -105,6 +87,11 @@ public class MainFrame extends JFrame implements ISubscriber {
     }
 
     @Override
+    public void update(String message, DraftNode draftNode) {
+
+    }
+
+    @Override
     public void update(Message message) {
             JOptionPane optionPane = new JOptionPane(message.toString());
             JDialog dialog = optionPane.createDialog(null, message.getMessageType());
@@ -114,5 +101,10 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     private void showMessageDalog(Message message) {
         JOptionPane.showMessageDialog(this, message.toString(), message.getMessageType(), JOptionPane.ERROR_MESSAGE);
+    }
+
+    @Override
+    public void update(Object value) {
+
     }
 }

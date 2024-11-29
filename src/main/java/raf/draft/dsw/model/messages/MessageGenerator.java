@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MessageGenerator implements IPublisher {
-    private  List<ISubscriber> subscribers;
+    private final List<ISubscriber> subscribers;
 
     public MessageGenerator() {
         subscribers = new ArrayList<>();
@@ -80,22 +80,22 @@ public class MessageGenerator implements IPublisher {
         notifySubscribers(message);
     }
 
-
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {
        subscribers.add(Isubscriber);
 
     }
-
     @Override
     public void removeSubscriber(ISubscriber Isubscriber) {
        subscribers.remove(Isubscriber);
     }
 
     @Override
-    public void notifySubscribers(Message message) {
-        for (ISubscriber subscriber : subscribers) {
-            subscriber.update(message);
+    public void notifySubscribers(Object value) {
+        if(value instanceof Message message) {
+            for (ISubscriber subscriber : subscribers) {
+                subscriber.update(message);
+            }
         }
     }
 }

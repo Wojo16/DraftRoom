@@ -1,6 +1,8 @@
 package raf.draft.dsw.gui.swing.view;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.model.events.EventModel;
+import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;

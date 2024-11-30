@@ -2,6 +2,7 @@ package raf.draft.dsw.controller.messagegenerator;
 
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.messages.Message;
 
 import java.util.ArrayList;
@@ -50,9 +51,9 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(Object value) {
-        if(value instanceof Message message) {
+        if(value instanceof Message) {
             for (ISubscriber subscriber : subscribers) {
-                subscriber.update(message);
+                subscriber.update(value);
             }
         }
     }

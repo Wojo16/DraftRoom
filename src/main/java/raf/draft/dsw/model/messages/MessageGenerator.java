@@ -92,9 +92,9 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(Object value) {
-        if(value instanceof Message message) {
+        if(value instanceof Message) {
             for (ISubscriber subscriber : subscribers) {
-                subscriber.update(message);
+                subscriber.update(((Message) value).getSadrzaj());
             }
         }
     }

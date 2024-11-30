@@ -70,16 +70,6 @@ public class ProjectView extends JPanel implements ISubscriber {
 
 
     @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
-
-    @Override
-    public void update(Message message) {
-
-    }
-
-    @Override
     public void update(Object value) {
         if(value instanceof EventModel event) {
             if (event.getType() == EventType.PROJECT_SET) {

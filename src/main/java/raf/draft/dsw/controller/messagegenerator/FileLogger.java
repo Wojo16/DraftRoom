@@ -10,27 +10,18 @@ import java.io.IOException;
 public class FileLogger implements Logger{
    private static final String filepath = "src/main/resources/log.txt";
     @Override
-    public void log(Message message){
+    public void log(Object value){
         try (FileWriter fw = new FileWriter(filepath,true);){
-            fw.write(message.toString());
+            fw.write(value.toString());
             fw.write("\n");
         } catch (IOException e) {
             System.err.println("Greška prilikom pisanja u fajl: " + e.getMessage());
         }
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
-
-    @Override
-    public void update(Message message) {
-        log(message);
-    }
 
     @Override
     public void update(Object value) {
-
+        log(value);
     }
 }

@@ -42,7 +42,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     }
 
     private void additems() {
-        ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
         Dimension screenSize = kit.getScreenSize();
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
@@ -86,25 +85,9 @@ public class MainFrame extends JFrame implements ISubscriber {
         return instance;
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
-
-    @Override
-    public void update(Message message) {
-            JOptionPane optionPane = new JOptionPane(message.toString());
-            JDialog dialog = optionPane.createDialog(null, message.getMessageType());
-            dialog.setVisible(true);
-
-    }
-
-    private void showMessageDalog(Message message) {
-        JOptionPane.showMessageDialog(this, message.toString(), message.getMessageType(), JOptionPane.ERROR_MESSAGE);
-    }
 
     @Override
     public void update(Object value) {
-
+        JOptionPane.showMessageDialog(this, value.toString(),"GRESKA", JOptionPane.ERROR_MESSAGE);
     }
 }

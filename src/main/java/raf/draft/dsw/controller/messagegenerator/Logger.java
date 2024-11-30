@@ -6,5 +6,5 @@ import raf.draft.dsw.model.messages.Message;
 import java.io.IOException;
 
 public interface Logger extends ISubscriber {
-    public void log(Message message) throws IOException;
+    public void log(Object value) throws IOException;
 }

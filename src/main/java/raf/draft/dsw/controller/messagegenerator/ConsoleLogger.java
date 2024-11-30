@@ -10,22 +10,14 @@ public class ConsoleLogger implements Logger
 {
 
     @Override
-    public void log(Message message) {
-        System.out.println(message.toString());
+    public void log(Object value) {
+        System.out.println(value.toString());
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
 
-    }
-
-    @Override
-    public void update(Message message) {
-      log(message);
-    }
 
     @Override
     public void update(Object value) {
-
+         log(value);
     }
 }

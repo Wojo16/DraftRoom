@@ -44,19 +44,4 @@ public class Room extends Leaf  {
 
     }
 
-    @Override
-    public void update(String message,DraftNode node) {
-            //System.out.println("Tab '" + this.getIme() + "' received update: " + message);
-            if (message.equals("Selected Node")) {
-                if(MainFrame.getInstance().getProjectView().getSelectedProject().equals(this.getParent())||MainFrame.getInstance().getProjectView().getSelectedProject().equals(this.getParent().getParent())){
-                    MainFrame.getInstance().getTabbedPane().addTab(this.getIme(),icon,panelRoom);
-                    indexTab = MainFrame.getInstance().getTabbedPane().indexOfTab(getIme());
-                    MainFrame.getInstance().getTabbedPane().setBackgroundAt(indexTab,color);
-                }
-            }
-
-
-
-
-    }
 }

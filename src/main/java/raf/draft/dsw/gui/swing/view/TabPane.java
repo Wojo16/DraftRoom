@@ -5,6 +5,8 @@ import lombok.Setter;
 import raf.draft.dsw.controller.listeners.TabPaneChangeListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.model.TabPaneModel;
+import raf.draft.dsw.model.events.EventModel;
+import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.model.nodes.DraftNode;
 
@@ -32,19 +34,13 @@ public class TabPane extends JTabbedPane implements ISubscriber {
     }
 
 
-
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
-
-    @Override
-    public void update(Message message) {
-
-    }
-
     @Override
     public void update(Object value) {
-
+        if(value instanceof EventModel)
+        {
+            EventType evenType=((EventModel) value).getType();
+            if(evenType== EventType.PROJECT_SET || evenType== EventType.TAB_ADD ||evenType== EventType.TAB_DELETE)
+                refresh();
+        }
     }
 }

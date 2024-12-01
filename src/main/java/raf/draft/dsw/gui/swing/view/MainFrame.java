@@ -7,38 +7,30 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
-import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.TabPaneModel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 @Setter
 @Getter
 public class MainFrame extends JFrame implements ISubscriber {
-    //buduca polja za sve komponente view-a na glavnom prozoru
-
     private MyMenuBar menu;
     private static MainFrame instance;
     private ActionManager actionManager ;
     private DraftTree draftTree;
-    private JTabbedPane tabbedPane ;
     private ProjectView projectView;
     private Toolkit kit;
     private MyToolBar toolBar;
     private JTree projectExplorer ;
     private JPanel desktop;
-    private MainFrame(ActionManager actionManager){
-        initialize();
-        additems();
-        this.actionManager = actionManager;
+    private TabPaneModel tabPaneModel;
+    private TabPane tabPane;
+    private RoomView roomView;
+    private MainFrame(){
     }
 
     private void additems() {
-        ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
         Dimension screenSize = kit.getScreenSize();
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
@@ -57,37 +49,20 @@ public class MainFrame extends JFrame implements ISubscriber {
         getContentPane().add(split,BorderLayout.CENTER);
         split.setDividerLocation(250);
         split.setOneTouchExpandable(true);
-
-        tabbedPane = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.WRAP_TAB_LAYOUT);
-        tabbedPane.setSize(screenWidth/2, screenHeight/2);
-        desktop.add(tabbedPane, BorderLayout.CENTER);
-        tabbedPane.setTabPlacement(JTabbedPane.TOP);
-        getContentPane().add(projectView,BorderLayout.EAST);
-
-
-
-        projectExplorer.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 2) {
-
-                    DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
-                    if(selected == null){
-                        return;
-                    }
-                    if(selected.getDraftNode() instanceof Room){
-                        getTabbedPane().addTab((selected.getDraftNode().getIme()),((Room) selected.getDraftNode()).getPanelRoom());
-                        ((Room) selected.getDraftNode()).setIndexTab(getTabbedPane().indexOfTab(selected.getDraftNode().getIme()));
-                        getTabbedPane().setBackgroundAt(((Room) selected.getDraftNode()).getIndexTab(),((Room) selected.getDraftNode()).getColor());
-                    }
-                }
-
-            }
-        });
+        tabPane.setPreferredSize(new Dimension(screenWidth/2, screenHeight/2));
+        desktop.add(tabPane, BorderLayout.CENTER);
+        JPanel sidePanels = new JPanel();
+        sidePanels.setLayout(new BoxLayout(sidePanels, BoxLayout.Y_AXIS));
+        sidePanels.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidePanels.add(projectView);
+        sidePanels.add(roomView);
+        desktop.add(sidePanels,BorderLayout.EAST);
     }
 
-    private void initialize(){
-        actionManager = new ActionManager();
+    private void initialize(){    actionManager = new ActionManager();
+
+        tabPaneModel = new TabPaneModel();
+        tabPane = new TabPane(tabPaneModel);
         draftTree = new DraftTreeImplementation();
         kit = Toolkit.getDefaultToolkit();
         menu = new MyMenuBar(actionManager);
@@ -95,24 +70,23 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
         projectView = new ProjectView();
         desktop =new JPanel();
+        roomView= new RoomView();
+        ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
+
     }
 
     public static MainFrame getInstance() {
         if (instance == null) {
-            instance = new MainFrame(new ActionManager());
+            instance = new MainFrame();
+            instance.initialize();
+            instance.additems();
         }
         return instance;
     }
 
+
     @Override
-    public void update(Message message) {
-            JOptionPane optionPane = new JOptionPane(message.toString());
-            JDialog dialog = optionPane.createDialog(null, message.getMessageType());
-            dialog.setVisible(true);
-
-    }
-
-    private void showMessageDalog(Message message) {
-        JOptionPane.showMessageDialog(this, message.toString(), message.getMessageType(), JOptionPane.ERROR_MESSAGE);
+    public void update(Object value) {
+        JOptionPane.showMessageDialog(this, value.toString(),"GRESKA", JOptionPane.ERROR_MESSAGE);
     }
 }

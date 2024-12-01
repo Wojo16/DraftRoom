@@ -1,0 +1,90 @@
+package raf.draft.dsw.model;
+
+import lombok.Getter;
+import lombok.Setter;
+import raf.draft.dsw.controller.observer.IPublisher;
+import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.gui.swing.view.Tab;
+import raf.draft.dsw.model.events.EventModel;
+import raf.draft.dsw.model.events.EventType;
+import raf.draft.dsw.model.structures.Project;
+import raf.draft.dsw.model.structures.Room;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@Setter
+public class TabPaneModel implements IPublisher {
+    private List<ISubscriber> subscribers;
+    private Project project;
+    private List<Tab> openedTabs;
+    private Tab activeTab;
+
+
+    public TabPaneModel(){
+        subscribers = new ArrayList<>();
+        openedTabs = new ArrayList<>();
+        project = null;
+        activeTab = null;
+    }
+
+    public void setProject(Project project) {
+        this.project = project;
+        notifySubscribers(project);
+        openedTabs.clear();
+        if(project != null)
+            for(Room room : project.getAllRooms()){
+                Tab newTab = new Tab(room);
+                openedTabs.add(newTab);
+            }
+        setActiveTab(null);
+        notifySubscribers(new EventModel(EventType.PROJECT_SET, project));
+    }
+
+    public void removeTabByRoom(Room room) {
+        for(Tab tab : openedTabs){
+            if(!tab.getRoom().equals(room)) continue;
+            openedTabs.remove(tab);
+            notifySubscribers(new EventModel(EventType.TAB_DELETE, tab));
+            break;
+        }
+    }
+
+    public void addTab(Room room) {
+        Tab newTab = new Tab(room);
+        openedTabs.add(newTab);
+        notifySubscribers(new EventModel(EventType.TAB_ADD, newTab));
+    }
+
+    public void renameTabByRoom(Room room, String newName) {
+        for(Tab tab : openedTabs){
+            if(!tab.getRoom().equals(room)) continue;
+            if(tab.getName().equals(newName)) return;
+            tab.setName(newName);
+            notifySubscribers(new EventModel(EventType.TAB_RENAME, tab));
+        }
+    }
+
+    public void setActiveTab(Tab tab) {
+        activeTab = tab;
+        notifySubscribers(new EventModel(EventType.TAB_SELECTED, activeTab));
+    }
+
+    @Override
+    public void registerSubscriber(ISubscriber Isubscriber) {
+        subscribers.add(Isubscriber);
+    }
+
+    @Override
+    public void removeSubscriber(ISubscriber Isubscriber) {
+        subscribers.remove(Isubscriber);
+    }
+
+    @Override
+    public void notifySubscribers(Object value) {
+        for(ISubscriber subscriber : subscribers) {
+            subscriber.update(value);
+        }
+    }
+}

@@ -27,7 +27,7 @@ public class NameAction extends AbstractRoomAction{
         dialog.setVisible(true);
         String newname = nameField.getText();
         selected.setName(newname);
-        ApplicationFramework.getInstance().getTabPublisher().NameIsChanged(selected.getDraftNode());
+        //ApplicationFramework.getInstance().getTabPublisher().NameIsChanged(selected.getDraftNode());
 
     }
 }

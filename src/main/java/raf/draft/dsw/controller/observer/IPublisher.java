@@ -8,5 +8,5 @@ import java.util.concurrent.Flow;
 public interface IPublisher {
     void registerSubscriber(ISubscriber Isubscriber);
     void removeSubscriber(ISubscriber Isubscriber);
-    void notifySubscribers(Message message);
+    void notifySubscribers(Object value);
 }

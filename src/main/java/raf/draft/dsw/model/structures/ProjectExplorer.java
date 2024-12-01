@@ -1,10 +1,7 @@
 package raf.draft.dsw.model.structures;
 
-import org.w3c.dom.Node;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
-
-import java.util.List;
 
 public class ProjectExplorer extends DraftNodeComposite {
     public ProjectExplorer(String ime) {
@@ -26,8 +23,4 @@ public class ProjectExplorer extends DraftNodeComposite {
         super.removeChild(child);
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
 }

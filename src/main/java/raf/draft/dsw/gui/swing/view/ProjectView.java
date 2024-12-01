@@ -16,59 +16,46 @@ import javax.swing.border.EmptyBorder;
 @Setter
 public class ProjectView extends JPanel implements ISubscriber {
     private Project project;
-    JLabel lProjekat;
-    JLabel lBuilding;
-    JLabel lAutor;
-    JLabel lSelectovaniCvor;
-    JLabel lPutanja;
-    Project selectedProject;
+    private JLabel labelProject;
+    private JLabel labelProjectAuthor;
     public ProjectView() {
         initialize();
-        addelements();
-
+        initializeGUI();
     }
-    private void initialize(){
-        lProjekat= new JLabel("Trenutni Projekat: ");
-        lBuilding = new JLabel("Trenutni Building: /");
-        lAutor= new JLabel("Autor: ");
-        lPutanja = new JLabel("Putanja: " );
-        lSelectovaniCvor = new JLabel("Selectovani Cvor: ");
-
+    private void initialize() {
+        updateProject(MainFrame.getInstance().getTabPaneModel().getProject());
+        MainFrame.getInstance().getTabPaneModel().registerSubscriber(this);
     }
-    private void addelements() {
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.add(lProjekat);
-        this.add(lBuilding);
-        this.add(lAutor);
-        this.add(lPutanja);
-        this.add(lSelectovaniCvor);
-        this.setBorder(new EmptyBorder(5,10,0,10));
+    private void initializeGUI(){
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setAlignmentX(LEFT_ALIGNMENT);
+        this.labelProject = new JLabel();
+        this.labelProjectAuthor = new JLabel();
+        updateProjectLabel();
+        updateProjectAuthorLabel();
+        add(labelProject);
+        add(labelProjectAuthor);
+    }
+    private void updateProjectLabel(){
+        String projectName = project != null ? project.getIme() : "/";
+        labelProject.setText("Project: " + projectName);
     }
 
-    public void updateProject(Project newProject){
+    private void updateProjectAuthorLabel(){
+        String projectAuthor = project != null ? project.getAutor(): "/";
+        labelProjectAuthor.setText("Author: " + projectAuthor);
+    }
+    private void updateProject(Project newProject){
         if(this.project != null)
             this.project.removeSubscriber(this);
         this.project = newProject;
         if(this.project != null)
             this.project.registerSubscriber(this);
     }
-
     public void refresh(){
         updateProjectLabel();
         updateProjectAuthorLabel();
     }
-
-    private void updateProjectLabel(){
-        String projectName = project != null ? project.getIme() : "/";
-        lProjekat.setText("Project: " + projectName);
-    }
-
-    private void updateProjectAuthorLabel(){
-        String projectAuthor = project != null ? project.getAutor() : "/";
-        lAutor.setText("Author: " + projectAuthor);
-    }
-
-
     @Override
     public void update(Object value) {
         if(value instanceof EventModel event) {

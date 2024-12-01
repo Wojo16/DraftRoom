@@ -18,15 +18,9 @@ public class DraftTreeSelectionListener implements TreeSelectionListener {
     public void valueChanged(TreeSelectionEvent e) {
         TreePath path = e.getPath();
         DraftTreeItem treeItemSelected = (DraftTreeItem)path.getLastPathComponent();
-        if(treeItemSelected.getDraftNode() instanceof Project){
-            //ApplicationFramework.getInstance().getTabPublisher().selectedProjectForProjectView(treeItemSelected.getDraftNode());
-        }else if(treeItemSelected.getDraftNode() instanceof Building){
-
-            //ApplicationFramework.getInstance().getTabPublisher().selectedBuildingForProjectView(treeItemSelected.getDraftNode());
-        }else if(treeItemSelected.getDraftNode() instanceof Room){
-
-            //ApplicationFramework.getInstance().getTabPublisher().selectedRoomForProjectView(treeItemSelected.getDraftNode());
-        }
+        Project selectedProject = treeItemSelected.getParentProject();
+        if(selectedProject != null && selectedProject != MainFrame.getInstance().getTabPaneModel().getProject())
+            MainFrame.getInstance().getTabPaneModel().setProject(selectedProject);
         System.out.println("Salekovan cvor:" + treeItemSelected.getDraftNode().getIme());
         System.out.println("getPath:" + e.getPath());
     }

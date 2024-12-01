@@ -7,27 +7,18 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
 import raf.draft.dsw.gui.swing.tree.DraftTreeImplementation;
-import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.TabPaneModel;
-import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 @Setter
 @Getter
 public class MainFrame extends JFrame implements ISubscriber {
-    //buduca polja za sve komponente view-a na glavnom prozoru
-
     private MyMenuBar menu;
     private static MainFrame instance;
     private ActionManager actionManager ;
     private DraftTree draftTree;
-    private JTabbedPane tabbedPane ;
     private ProjectView projectView;
     private Toolkit kit;
     private MyToolBar toolBar;
@@ -35,10 +26,8 @@ public class MainFrame extends JFrame implements ISubscriber {
     private JPanel desktop;
     private TabPaneModel tabPaneModel;
     private TabPane tabPane;
-    private MainFrame(ActionManager actionManager){
-        initialize();
-        additems();
-        this.actionManager = actionManager;
+    private RoomView roomView;
+    private MainFrame(){
     }
 
     private void additems() {
@@ -62,11 +51,16 @@ public class MainFrame extends JFrame implements ISubscriber {
         split.setOneTouchExpandable(true);
         tabPane.setPreferredSize(new Dimension(screenWidth/2, screenHeight/2));
         desktop.add(tabPane, BorderLayout.CENTER);
-        getContentPane().add(projectView,BorderLayout.EAST);
+        JPanel sidePanels = new JPanel();
+        sidePanels.setLayout(new BoxLayout(sidePanels, BoxLayout.Y_AXIS));
+        sidePanels.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidePanels.add(projectView);
+        sidePanels.add(roomView);
+        desktop.add(sidePanels,BorderLayout.EAST);
     }
 
-    private void initialize(){
-        actionManager = new ActionManager();
+    private void initialize(){    actionManager = new ActionManager();
+
         tabPaneModel = new TabPaneModel();
         tabPane = new TabPane(tabPaneModel);
         draftTree = new DraftTreeImplementation();
@@ -76,11 +70,16 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
         projectView = new ProjectView();
         desktop =new JPanel();
+        roomView= new RoomView();
+        ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
+
     }
 
     public static MainFrame getInstance() {
         if (instance == null) {
-            instance = new MainFrame(new ActionManager());
+            instance = new MainFrame();
+            instance.initialize();
+            instance.additems();
         }
         return instance;
     }

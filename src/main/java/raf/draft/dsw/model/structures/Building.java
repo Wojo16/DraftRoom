@@ -47,10 +47,6 @@ public class Building extends DraftNodeComposite implements IPublisher {
         super.display();
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
 
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {

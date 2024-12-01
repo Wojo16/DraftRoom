@@ -5,30 +5,37 @@ import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.model.events.EventModel;
+import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.util.ArrayList;
 import java.util.List;
-@Getter
-@Setter
+
 public class Project extends DraftNodeComposite implements IPublisher {
     private String ime;
-    //ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Autor Change", this);
-    @Setter
     private String autor;
     private String putanja;
-    private List<ISubscriber> subscribers;
+    private final List<ISubscriber> subscribers = new ArrayList<>();
 
     public Project(String ime, DraftNode parent) {
         super(ime, parent);
         this.ime = ime;
         this.autor = "/";
         this.putanja = "/";
-        //ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
-    }
 
+    }
+    public void setIme(String newName){
+        this.ime = newName;
+        notifySubscribers(new EventModel(EventType.PROJECT_NAME, ime));
+    }
+    public void setAutor(String author) {
+        this.autor = author;
+        notifySubscribers(new EventModel(EventType.PROJECT_AUTHOR, author));
+    }
     public Project(String ime, DraftNode parent, List<DraftNode> children) {
+
         super(ime, parent, children);
     }
 
@@ -63,29 +70,16 @@ public class Project extends DraftNodeComposite implements IPublisher {
         }
     }
 
-    @Override
-    public void removeChild(DraftNode child) {
-        super.removeChild(child);
-    }
 
-    @Override
-    public void display() {
-        super.display();
-    }
-
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
 
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {
-
+          subscribers.add(Isubscriber);
     }
 
     @Override
     public void removeSubscriber(ISubscriber Isubscriber) {
-
+      subscribers.remove(Isubscriber);
     }
 
     @Override
@@ -93,5 +87,27 @@ public class Project extends DraftNodeComposite implements IPublisher {
         for (ISubscriber subscriber : subscribers) {
             subscriber.update(value);
         }
+    }
+
+    @Override
+    public String getIme() {
+        return ime;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+
+    public String getPutanja() {
+        return putanja;
+    }
+
+    public void setPutanja(String putanja) {
+        this.putanja = putanja;
+    }
+
+    public List<ISubscriber> getSubscribers() {
+        return subscribers;
     }
 }

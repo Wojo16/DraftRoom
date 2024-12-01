@@ -76,6 +76,7 @@
 [GRESKA][11.11.2024 19:02] Ne mozete dodati projekat u projekat
 [GRESKA][11.11.2024 19:17] Project Explorer ne moze da ima Building ili Room
 [GRESKA][11.11.2024 19:23] Ne mozete dodati projekat u projekat
+[GRESKA][28.11.2024 19:51] Room ne moze imati decu
 [GRESKA][28.11.2024 20:20] Selektujte cvor
 Room ne moze imati decu
 Room ne moze imati decu
@@ -111,3 +112,19 @@ Project Explorer ne moze da ima Building ili Room
 Project Explorer ne moze da ima Building ili Room
 Project Explorer ne moze da ima Building ili Room
 Project Explorer ne moze da ima Building ili Room
+Ne mozete dodati projekat u projekat
+Ne mozete dodati sobu u sobu
+Ne mozete dodati projekat u projekat
+Room ne moze imati decu
+Nepoznata greška.
+Project Explorer ne moze da ima Building ili Room
+ProjectExplorer ne može biti obrisan.
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Autor moze biti dodat samo za projekat
+Ne mozete dodati projekat u projekat
+Ne mozete dodati projekat u projekat
+Project Explorer ne moze da ima Building ili Room
+Ne mozete dodati projekat u projekat
+Ne mozete dodati projekat u projekat

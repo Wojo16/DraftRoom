@@ -36,11 +36,26 @@ public class TabPane extends JTabbedPane implements ISubscriber {
 
     @Override
     public void update(Object value) {
-        if(value instanceof EventModel)
-        {
-            EventType evenType=((EventModel) value).getType();
-            if(evenType== EventType.PROJECT_SET || evenType== EventType.TAB_ADD ||evenType== EventType.TAB_DELETE)
+        if(value instanceof EventModel event) {
+            if (event.getType() == EventType.PROJECT_SET)
                 refresh();
+            if(event.getType() == EventType.TAB_ADD){
+                Tab component = (Tab) event.getValue();
+                add(component);
+                int index = indexOfComponent(component);
+                setBackgroundAt(index, component.getcolor());
+            }
+            if(event.getType() == EventType.TAB_RENAME){
+                JComponent component = (JComponent) event.getValue();
+                component.revalidate();
+                component.repaint();
+                int index = indexOfComponent(component);
+                setTitleAt(index, component.getName());
+            }
+            if(event.getType() == EventType.TAB_DELETE){
+                JComponent component = (JComponent) event.getValue();
+                remove(component);
+            }
         }
     }
 }

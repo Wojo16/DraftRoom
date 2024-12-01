@@ -23,8 +23,4 @@ public class ProjectExplorer extends DraftNodeComposite {
         super.removeChild(child);
     }
 
-    @Override
-    public void update(String message, DraftNode draftNode) {
-
-    }
 }

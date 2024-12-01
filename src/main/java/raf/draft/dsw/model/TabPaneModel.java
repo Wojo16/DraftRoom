@@ -31,6 +31,7 @@ public class TabPaneModel implements IPublisher {
 
     public void setProject(Project project) {
         this.project = project;
+        notifySubscribers(project);
         openedTabs.clear();
         if(project != null)
             for(Room room : project.getAllRooms()){

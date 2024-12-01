@@ -53,6 +53,24 @@ public class RoomView extends JPanel implements ISubscriber {
 
     @Override
     public void update(Object value) {
-
+        if(value instanceof EventModel event){
+            if(event.getType() == EventType.TAB_SELECTED){
+                if(event.getValue() instanceof Tab tab) {
+                    setRoom(tab.getRoom());
+                }else if(event.getValue() == null)
+                    setRoom(null);
+                refresh();
+            }
+            if(event.getType() == EventType.TAB_DELETE){
+                if(event.getValue() instanceof Tab deletedTab) {
+                    if(deletedTab.getRoom() != null && deletedTab.getRoom() == this.room){
+                        this.room = null;
+                        refresh();
+                    }
+                }
+            }
+            if(event.getType() == EventType.BUILDING_NAME)
+                updateBuildingLabel();
+        }
     }
 }

@@ -1,5 +1,8 @@
 package raf.draft.dsw.gui.swing.view;
 
+import raf.draft.dsw.controller.actions.AbstractRoomAction;
+import raf.draft.dsw.controller.actions.NewRoomAction;
+import raf.draft.dsw.controller.listeners.RoomListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.model.events.EventModel;
@@ -9,13 +12,19 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.Bed;
+import raf.draft.dsw.model.structures.roomelements.Boiler;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RoomView extends JPanel implements ISubscriber {
     private Room room;
-    private StateManager stateManager;
     private JLabel labelBuilding;
+    private List<Painter> painterList = new ArrayList<>();
+    private RoomListener roomListener;
     public RoomView() {
         initialize();
         initializeGUI();
@@ -29,6 +38,7 @@ public class RoomView extends JPanel implements ISubscriber {
         labelBuilding = new JLabel();
         updateBuildingLabel();
         add(labelBuilding);
+        roomListener = new RoomListener(this);
     }
     private void updateBuildingLabel(){
         String buildingName = "/";
@@ -74,5 +84,11 @@ public class RoomView extends JPanel implements ISubscriber {
             if(event.getType() == EventType.BUILDING_NAME)
                 updateBuildingLabel();
         }
+        /*else if(value instanceof RoomElement roomElement){
+            switch (value){
+                case (value instanceof):
+                    System.out.println("bed");
+            }
+        }*/
     }
 }

@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing.view;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.messages.Message;
@@ -18,6 +19,7 @@ public class ProjectView extends JPanel implements ISubscriber {
     private Project project;
     private JLabel labelProject;
     private JLabel labelProjectAuthor;
+    private StateManager stateManager;
     public ProjectView() {
         initialize();
         initializeGUI();

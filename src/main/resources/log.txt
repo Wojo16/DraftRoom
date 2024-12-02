@@ -132,3 +132,4 @@ Selektujte cvor
 Project Explorer ne moze da ima Building ili Room
 Ne mozete dodati projekat u projekat
 Ne mozete dodati sobu u sobu
+ProjectExplorer ne može biti obrisan.

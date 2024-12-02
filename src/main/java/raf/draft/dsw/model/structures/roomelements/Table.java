@@ -12,7 +12,7 @@ public class Table extends RoomElement {
     }
 
     @Override
-    public RoomElement clone() {
+    public Prototype clone() {
         return new Table(this);
     }
 }

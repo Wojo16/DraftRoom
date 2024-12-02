@@ -12,7 +12,7 @@ public class Boiler extends RoomElement {
     }
 
     @Override
-    public RoomElement clone() {
+    public Prototype clone() {
         return new Boiler(this);
     }
 }

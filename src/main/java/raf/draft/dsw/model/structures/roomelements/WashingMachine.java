@@ -12,7 +12,7 @@ public class WashingMachine extends RoomElement {
     }
 
     @Override
-    public RoomElement clone() {
+    public Prototype clone() {
         return new WashingMachine(this);
     }
 }

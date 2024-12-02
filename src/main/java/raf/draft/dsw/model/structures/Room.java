@@ -35,6 +35,4 @@ public class Room extends DraftNodeComposite {
         this.dimX = dimX;
         this.dimY = dimY;
     }
-
-
 }

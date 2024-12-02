@@ -59,7 +59,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         desktop.add(sidePanels,BorderLayout.EAST);
     }
 
-    private void initialize(){    actionManager = new ActionManager();
+    private void initialize(){actionManager = new ActionManager();
 
         tabPaneModel = new TabPaneModel();
         tabPane = new TabPane(tabPaneModel);

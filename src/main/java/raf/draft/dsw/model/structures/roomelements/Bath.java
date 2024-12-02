@@ -12,7 +12,7 @@ public class Bath extends RoomElement {
     }
 
     @Override
-    public RoomElement clone() {
+    public Prototype clone() {
         return new Bath(this);
     }
 

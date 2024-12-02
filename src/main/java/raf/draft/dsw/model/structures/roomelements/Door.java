@@ -12,7 +12,7 @@ public class Door extends RoomElement {
     }
 
     @Override
-    public RoomElement clone() {
+    public Prototype clone() {
         return new Door(this);
     }
 }

@@ -19,14 +19,14 @@ public class TabPaneModel implements IPublisher {
     private List<ISubscriber> subscribers;
     private Project project;
     private List<Tab> openedTabs;
-    private Tab activeTab;
+    private Tab currentTab;
 
 
     public TabPaneModel(){
         subscribers = new ArrayList<>();
         openedTabs = new ArrayList<>();
         project = null;
-        activeTab = null;
+        currentTab = null;
     }
 
     public void setProject(Project project) {
@@ -67,8 +67,8 @@ public class TabPaneModel implements IPublisher {
     }
 
     public void setActiveTab(Tab tab) {
-        activeTab = tab;
-        notifySubscribers(new EventModel(EventType.TAB_SELECTED, activeTab));
+        currentTab = tab;
+        notifySubscribers(new EventModel(EventType.TAB_SELECTED, currentTab));
     }
 
     @Override

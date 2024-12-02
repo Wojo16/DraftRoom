@@ -2,6 +2,7 @@ package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.controller.actions.roomactions.AddStateAction;
 
 @Setter
 @Getter
@@ -15,6 +16,7 @@ public class ActionManager {
     private AutorAction autorAction ;
     private ChangePath changePathAction;
     private NameAction nameAction;
+    private AddStateAction addStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -26,6 +28,7 @@ public class ActionManager {
         autorAction = new AutorAction();
         changePathAction = new ChangePath();
          nameAction = new NameAction();
+         addStateAction = new AddStateAction();
     }
 
 }

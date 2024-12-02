@@ -16,6 +16,7 @@ import raf.draft.dsw.model.structures.roomelements.Bed;
 import raf.draft.dsw.model.structures.roomelements.Boiler;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
+import javax.management.BadAttributeValueExpException;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -84,11 +85,10 @@ public class RoomView extends JPanel implements ISubscriber {
             if(event.getType() == EventType.BUILDING_NAME)
                 updateBuildingLabel();
         }
-        /*else if(value instanceof RoomElement roomElement){
-            switch (value){
-                case (value instanceof):
-                    System.out.println("bed");
+        else if(value instanceof RoomElement roomElement){
+            if(value instanceof Bed){
+                System.out.println("bedddd");
             }
-        }*/
+        }
     }
 }

@@ -74,4 +74,10 @@ public class ProjectView extends JPanel implements ISubscriber {
                 updateProjectAuthorLabel();
         }
     }
+    public void startState(String name){
+        switch(name){
+            case "Bed":
+             //stateManager.setAddState();
+        }
+    }
 }

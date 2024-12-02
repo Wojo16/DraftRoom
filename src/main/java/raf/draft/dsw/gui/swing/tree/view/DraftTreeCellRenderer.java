@@ -2,14 +2,11 @@ package raf.draft.dsw.gui.swing.tree.view;
 
 import lombok.NoArgsConstructor;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.structures.Building;
-import raf.draft.dsw.model.structures.Project;
-import raf.draft.dsw.model.structures.ProjectExplorer;
-import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.*;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellRenderer;
-import javax.swing.tree.TreeCellRenderer;
 import java.awt.*;
 import java.net.URL;
 @NoArgsConstructor
@@ -24,6 +21,8 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Building) {
             imageURL = getClass().getResource("/images/museum.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Room) {
+            imageURL = getClass().getResource("/images/interior-design.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof RoomElement){
             imageURL = getClass().getResource("/images/interior-design.png");
         }
         ImageIcon icon = null;

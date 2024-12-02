@@ -29,11 +29,5 @@ public abstract class DraftNodeComposite extends DraftNode{
   children.remove(child);
  }
 
- @Override
- public void display() {
-  for(DraftNode node: children){
-   node.display();
-  }
- }
 
 }

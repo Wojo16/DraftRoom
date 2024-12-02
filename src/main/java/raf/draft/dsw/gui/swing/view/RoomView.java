@@ -1,6 +1,7 @@
 package raf.draft.dsw.gui.swing.view;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.messages.Message;
@@ -13,6 +14,7 @@ import javax.swing.*;
 
 public class RoomView extends JPanel implements ISubscriber {
     private Room room;
+    private StateManager stateManager;
     private JLabel labelBuilding;
     public RoomView() {
         initialize();

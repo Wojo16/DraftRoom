@@ -36,43 +36,43 @@ public class StateManager {
         return currentState;
     }
 
-    public void setAddState(AddState addState) {
+    public void setAddState() {
         this.currentState = addState;
     }
 
-    public void setCopyPasteState(CopyPasteState copyPasteState) {
+    public void setCopyPasteState() {
         this.currentState = copyPasteState;
     }
 
-    public void setDeleteState(DeleteState deleteState) {
+    public void setDeleteState() {
         this.currentState = deleteState;
     }
 
-    public void setEditState(EditState editState) {
+    public void setEditState() {
         this.currentState = editState;
     }
 
-    public void setEditRoomState(EditRoomState editRoomState) {
+    public void setEditRoomState() {
         this.currentState = editRoomState;
     }
 
-    public void setMoveState(MoveState moveState) {
+    public void setMoveState() {
         this.currentState = moveState;
     }
 
-    public void setResizeState(ResizeState resizeState) {
+    public void setResizeState() {
         this.currentState = resizeState;
     }
 
-    public void setRotateState(RotateState rotateState) {
+    public void setRotateState() {
         this.currentState = rotateState;
     }
 
-    public void setSelectState(SelectState selectState) {
+    public void setSelectState() {
         this.currentState = selectState;
     }
 
-    public void setZoomState(ZoomState zoomState) {
+    public void setZoomState() {
         this.currentState = zoomState;
     }
 }

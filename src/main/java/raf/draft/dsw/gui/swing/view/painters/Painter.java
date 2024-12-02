@@ -10,5 +10,8 @@ public abstract class Painter {
         this.roomElement = roomElement;
     }
     public abstract void paint(Graphics g);
+    protected  void applyTransform(Graphics g) {
+
+    }
     
 }

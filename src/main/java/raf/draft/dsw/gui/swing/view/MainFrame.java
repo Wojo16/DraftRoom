@@ -27,6 +27,7 @@ public class MainFrame extends JFrame implements ISubscriber {
     private TabPaneModel tabPaneModel;
     private TabPane tabPane;
     private RoomView roomView;
+    private RoomToolBar roomToolBar;
     private MainFrame(){
     }
 
@@ -54,7 +55,9 @@ public class MainFrame extends JFrame implements ISubscriber {
         JPanel sidePanels = new JPanel();
         sidePanels.setLayout(new BoxLayout(sidePanels, BoxLayout.Y_AXIS));
         sidePanels.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         sidePanels.add(projectView);
+        desktop.add(roomToolBar, BorderLayout.WEST);
         desktop.add(sidePanels,BorderLayout.EAST);
     }
 
@@ -66,6 +69,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         kit = Toolkit.getDefaultToolkit();
         menu = new MyMenuBar(actionManager);
         toolBar = new MyToolBar(actionManager);
+        roomToolBar = new RoomToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
         projectView = new ProjectView();
         desktop =new JPanel();

@@ -19,6 +19,10 @@ public abstract class RoomElement extends Leaf implements Prototype {
     private List<Prototype> items = new ArrayList<>();
     private final int offset = 20;
 
+    public RoomElement(DraftNode parent) {
+        super(""+ RoomElement.counter(),parent);
+    }
+
     public RoomElement(RoomElement source) {
         super(source.getIme(),source.getParent());
         this.rotation = source.getRotation();

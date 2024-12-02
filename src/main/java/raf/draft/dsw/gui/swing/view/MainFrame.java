@@ -55,7 +55,6 @@ public class MainFrame extends JFrame implements ISubscriber {
         sidePanels.setLayout(new BoxLayout(sidePanels, BoxLayout.Y_AXIS));
         sidePanels.setAlignmentX(Component.LEFT_ALIGNMENT);
         sidePanels.add(projectView);
-        sidePanels.add(roomView);
         desktop.add(sidePanels,BorderLayout.EAST);
     }
 
@@ -70,7 +69,6 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
         projectView = new ProjectView();
         desktop =new JPanel();
-        roomView= new RoomView();
         ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
 
     }

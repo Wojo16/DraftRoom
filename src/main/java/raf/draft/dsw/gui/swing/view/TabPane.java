@@ -1,14 +1,10 @@
 package raf.draft.dsw.gui.swing.view;
 
-import lombok.Getter;
-import lombok.Setter;
 import raf.draft.dsw.controller.listeners.TabPaneChangeListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.model.TabPaneModel;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
-import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.model.nodes.DraftNode;
 
 import javax.swing.*;
 public class TabPane extends JTabbedPane implements ISubscriber {
@@ -27,7 +23,7 @@ public class TabPane extends JTabbedPane implements ISubscriber {
     public void refresh() {
         removeAll();
         int ind = 0;
-        for (Tab tab : model.getOpenedTabs()) {
+        for (RoomView tab : model.getOpenedTabs()) {
             add(tab);
             setBackgroundAt(ind++, tab.getcolor());
         }
@@ -40,7 +36,7 @@ public class TabPane extends JTabbedPane implements ISubscriber {
             if (event.getType() == EventType.PROJECT_SET)
                 refresh();
             if(event.getType() == EventType.TAB_ADD){
-                Tab component = (Tab) event.getValue();
+                RoomView component = (RoomView) event.getValue();
                 add(component);
                 int index = indexOfComponent(component);
                 setBackgroundAt(index, component.getcolor());

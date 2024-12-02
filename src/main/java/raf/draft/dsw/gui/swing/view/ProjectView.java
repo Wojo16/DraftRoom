@@ -6,20 +6,21 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
-import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
+import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 
 @Getter
 @Setter
 public class ProjectView extends JPanel implements ISubscriber {
+    private Room room;
     private Project project;
     private JLabel labelProject;
     private JLabel labelProjectAuthor;
     private StateManager stateManager;
+    private JLabel labelBuilding;
     public ProjectView() {
         initialize();
         initializeGUI();
@@ -33,10 +34,13 @@ public class ProjectView extends JPanel implements ISubscriber {
         this.setAlignmentX(LEFT_ALIGNMENT);
         this.labelProject = new JLabel();
         this.labelProjectAuthor = new JLabel();
+        this.labelBuilding = new JLabel();
         updateProjectLabel();
         updateProjectAuthorLabel();
+        updateBuildingLabel();
         add(labelProject);
         add(labelProjectAuthor);
+        add(labelBuilding);
     }
     private void updateProjectLabel(){
         String projectName = project != null ? project.getIme() : "/";
@@ -57,9 +61,11 @@ public class ProjectView extends JPanel implements ISubscriber {
     public void refresh(){
         updateProjectLabel();
         updateProjectAuthorLabel();
+        updateBuildingLabel();
     }
     @Override
     public void update(Object value) {
+
         if(value instanceof EventModel event) {
             if (event.getType() == EventType.PROJECT_SET) {
                 if (event.getValue() instanceof Project newProject)
@@ -72,6 +78,41 @@ public class ProjectView extends JPanel implements ISubscriber {
                 updateProjectLabel();
             else if (event.getType() == EventType.PROJECT_AUTHOR)
                 updateProjectAuthorLabel();
+
+        if(event.getType() == EventType.TAB_SELECTED){
+            if(event.getValue() instanceof RoomView tab) {
+                setRoom(tab.getRoom());
+            }else if(event.getValue() == null)
+                setRoom(null);
+            refresh();
+        }
+        if(event.getType() == EventType.TAB_DELETE){
+            if(event.getValue() instanceof RoomView deletedTab) {
+                if(deletedTab.getRoom() != null && deletedTab.getRoom() == this.room){
+                    this.room = null;
+                    refresh();
+                }
+            }
+        }
+        if(event.getType() == EventType.BUILDING_NAME)
+            updateBuildingLabel();
+        }
+    }
+    private void updateBuildingLabel(){
+        String buildingName = "/";
+        if(this.room != null && this.room.getParent() instanceof Building building)
+            buildingName = building.getIme();
+        labelBuilding.setText("Building: " + buildingName);
+    }
+    private void setRoom(Room room){
+        if(this.room != null) {
+            if (this.room.getParent() instanceof Building building)
+                building.removeSubscriber(this);
+        }
+        this.room = room;
+        if(this.room != null){
+            if(this.room.getParent() instanceof Building building)
+                building.registerSubscriber(this);
         }
     }
     public void startState(String name){

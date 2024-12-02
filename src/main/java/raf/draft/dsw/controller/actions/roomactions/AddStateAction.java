@@ -1,13 +1,7 @@
 package raf.draft.dsw.controller.actions.roomactions;
-
 import raf.draft.dsw.controller.actions.AbstractRoomAction;
-import raf.draft.dsw.controller.listeners.RoomListener;
-import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.gui.swing.view.MainFrame;
-
 import javax.swing.*;
 import java.awt.*;
-import java.awt.dnd.DragGestureEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
@@ -21,12 +15,10 @@ public class AddStateAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
         JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bad", "Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
         JPanel jpane = new JPanel(new BorderLayout());
         jpane.add(comboBox);
         int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
 
-        System.out.println(cElement);
     }
 }

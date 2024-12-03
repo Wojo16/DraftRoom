@@ -13,7 +13,7 @@ public class NameAction extends AbstractRoomAction{
     public NameAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_N, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/name.png"));
+        putValue(SMALL_ICON, loadIcon("/images/NameChangeIcon.png"));
         putValue(NAME, "Name Change");
         putValue(SHORT_DESCRIPTION, "Name Change");
     }

@@ -14,7 +14,7 @@ public class AutorAction extends AbstractRoomAction{
     public AutorAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_A, ActionEvent.ALT_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/writer.png"));
+        putValue(SMALL_ICON, loadIcon("/images/ChangeAuthorIcon.png"));
         putValue(NAME, "Autor Action");
         putValue(SHORT_DESCRIPTION, "Autor Action");
     }

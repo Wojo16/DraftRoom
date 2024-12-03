@@ -15,15 +15,15 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
         super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, hasFocus);
         URL imageURL = null;
         if(((DraftTreeItem)value).getDraftNode() instanceof ProjectExplorer){
-            imageURL = getClass().getResource("/images/folder.png");
+            imageURL = getClass().getResource("/images/Folder.png");
         } else if (((DraftTreeItem)value).getDraftNode()instanceof Project) {
-            imageURL = getClass().getResource("/images/project.png");
+            imageURL = getClass().getResource("/images/Project.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Building) {
-            imageURL = getClass().getResource("/images/museum.png");
+            imageURL = getClass().getResource("/images/Building.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Room) {
-            imageURL = getClass().getResource("/images/interior-design.png");
+            imageURL = getClass().getResource("/images/Room.png");
         }else if(((DraftTreeItem)value).getDraftNode()instanceof RoomElement){
-            imageURL = getClass().getResource("/images/interior-design.png");
+            imageURL = getClass().getResource("/images/Room.png");
         }
         ImageIcon icon = null;
         if(imageURL != null){

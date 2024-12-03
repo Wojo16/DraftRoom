@@ -9,5 +9,12 @@ public class RoomToolBar extends JToolBar {
         super(VERTICAL);
         setFloatable(false);
         add(actionManager.getAddStateAction());
+        add(actionManager.getCopyPasteStateAction());
+        add(actionManager.getDeleteStateAction());
+        add(actionManager.getEditRoomStateAction());
+        add(actionManager.getEditStateAction());
+        add(actionManager.getMoveStateAction());
+        add(actionManager.getResizeStateAction());
+        add(actionManager.getRotateStateAction());
     }
 }

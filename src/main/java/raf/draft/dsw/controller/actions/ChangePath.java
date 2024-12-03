@@ -14,7 +14,7 @@ public class ChangePath extends AbstractRoomAction{
     public ChangePath() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_P, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/path.png"));
+        putValue(SMALL_ICON, loadIcon("/images/ChangePathIcon.png"));
         putValue(NAME, "Change Path");
         putValue(SHORT_DESCRIPTION, "Change Path");
     }@Override

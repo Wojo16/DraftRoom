@@ -6,7 +6,6 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 @Getter@Setter
 public class Bed extends RoomElement {
-    Type type = Type.BED;
     public Bed(String ime, DraftNode parent) {
         super(ime, parent);
     }

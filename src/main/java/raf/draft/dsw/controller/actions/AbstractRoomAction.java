@@ -27,13 +27,7 @@ public abstract class AbstractRoomAction extends AbstractAction {
             Image newImg = img.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
             icon = new ImageIcon(newImg);
         }
-        else
-        {
-            System.err.println("File " + "images/ExitIcon.png" + " not found");
-        }
         return icon;
 
     }
-
-
 }

@@ -18,11 +18,11 @@ public class AddStateAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bad", "Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
+
+        JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bed", "Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
         JPanel jpane = new JPanel(new BorderLayout());
         jpane.add(comboBox);
         int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-
         MainFrame.getInstance().getProjectView().getStateManager().setAddState(comboBox.getSelectedItem().toString());
 
     }

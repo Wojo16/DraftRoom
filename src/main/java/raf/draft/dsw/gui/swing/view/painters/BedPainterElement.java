@@ -5,8 +5,8 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 
-public class BedPainter extends Painter{
-    public BedPainter(RoomElement roomElement) {
+public class BedPainterElement extends PainterElement {
+    public BedPainterElement(RoomElement roomElement) {
         super(roomElement);
     }
 

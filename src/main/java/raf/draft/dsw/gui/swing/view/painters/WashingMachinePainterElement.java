@@ -5,8 +5,8 @@ import raf.draft.dsw.model.structures.roomelements.WashingMachine;
 
 import java.awt.*;
 
-public class WashingMachinePainter extends Painter{
-    public WashingMachinePainter(RoomElement roomElement) {
+public class WashingMachinePainterElement extends PainterElement {
+    public WashingMachinePainterElement(RoomElement roomElement) {
         super(roomElement);
     }
 

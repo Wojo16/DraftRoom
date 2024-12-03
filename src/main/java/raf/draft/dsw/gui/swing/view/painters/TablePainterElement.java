@@ -5,8 +5,8 @@ import raf.draft.dsw.model.structures.roomelements.Table;
 
 import java.awt.*;
 
-public class TablePainter extends Painter{
-    public TablePainter(RoomElement roomElement) {
+public class TablePainterElement extends PainterElement {
+    public TablePainterElement(RoomElement roomElement) {
         super(roomElement);
     }
     @Override

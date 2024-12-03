@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.listeners;
 
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
 
 import java.awt.event.MouseAdapter;
@@ -15,7 +16,7 @@ public class RoomListener extends MouseAdapter {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        super.mouseClicked(e);
+        MainFrame.getInstance().getProjectView().onMouseClick(roomView,e);
     }
 
     @Override

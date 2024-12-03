@@ -11,6 +11,8 @@ import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseEvent;
 
 @Getter
 @Setter
@@ -41,6 +43,7 @@ public class ProjectView extends JPanel implements ISubscriber {
         add(labelProject);
         add(labelProjectAuthor);
         add(labelBuilding);
+        stateManager = new StateManager();
     }
     private void updateProjectLabel(){
         String projectName = project != null ? project.getIme() : "/";
@@ -57,6 +60,9 @@ public class ProjectView extends JPanel implements ISubscriber {
         this.project = newProject;
         if(this.project != null)
             this.project.registerSubscriber(this);
+    }
+    public void onMouseClick(RoomView roomView, MouseEvent e){
+        this.stateManager.getCurrent().onMouseClick(e, roomView);
     }
     public void refresh(){
         updateProjectLabel();
@@ -115,6 +121,7 @@ public class ProjectView extends JPanel implements ISubscriber {
                 building.registerSubscriber(this);
         }
     }
+
     public void startState(String name){
         switch(name){
             case "Bed":

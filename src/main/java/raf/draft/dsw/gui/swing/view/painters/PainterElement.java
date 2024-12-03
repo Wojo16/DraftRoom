@@ -4,9 +4,9 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 
-public abstract class Painter {
+public abstract class PainterElement {
     RoomElement roomElement;
-    public Painter(RoomElement roomElement) {
+    public PainterElement(RoomElement roomElement) {
         this.roomElement = roomElement;
     }
     public abstract void paint(Graphics g);

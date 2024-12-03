@@ -1,16 +1,16 @@
 package raf.draft.dsw.gui.swing.view.painters;
 
-import raf.draft.dsw.model.structures.roomelements.Bath;
+import raf.draft.dsw.model.structures.roomelements.Door;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 
-public class BathPainter extends Painter {
-    public BathPainter(RoomElement roomElement) {
+public class DoorPainterElement extends PainterElement {
+    public DoorPainterElement(RoomElement roomElement) {
         super(roomElement);
     }
     @Override
     public void paint(Graphics g) {
-        Bath bath = (Bath)this.roomElement;
+        Door door = (Door)this.roomElement;
     }
 }

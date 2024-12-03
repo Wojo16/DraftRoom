@@ -4,18 +4,20 @@ import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.listeners.RoomListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.gui.swing.view.painters.PainterElement;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
 @Setter
 @Getter
 public class RoomView extends JPanel  implements ISubscriber {
-    private List<Painter> painterList = new ArrayList<>();
+    private List<PainterElement> painterList = new ArrayList<>();
     private RoomListener roomListener;
     private Room room;
     public RoomView(Room room) {
@@ -26,12 +28,26 @@ public class RoomView extends JPanel  implements ISubscriber {
         setBackground(Color.WHITE);
         this.setName(this.room.getIme());
         this.setLayout(new BorderLayout());
+        this.room.registerSubscriber(this);
+        this.addMouseListener(new RoomListener(this));
     }
 
     public Color getcolor(){
         if(this.room.getParent() instanceof Building building)
             return building.getColor();
         return Color.WHITE;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+        int roomW = (int) (room.getDimX()*room.getScale());
+        int roomH = (int) (room.getDimY()*room.getScale());
+        g2d.drawRect(getX()-roomW/2, getY()-roomH/2, roomW, roomH);
+        for (PainterElement p :painterList){
+            p.paint(g);
+        }
     }
 
     @Override

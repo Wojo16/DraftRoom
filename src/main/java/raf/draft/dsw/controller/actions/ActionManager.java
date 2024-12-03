@@ -2,7 +2,10 @@ package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.controller.actions.roomactions.AddStateAction;
+import raf.draft.dsw.controller.actions.roomactions.*;
+import raf.draft.dsw.controller.state.concrete.DeleteState;
+
+import javax.swing.text.DefaultEditorKit;
 
 @Setter
 @Getter
@@ -17,6 +20,13 @@ public class ActionManager {
     private ChangePath changePathAction;
     private NameAction nameAction;
     private AddStateAction addStateAction;
+    private CopyPasteStateAction copyPasteStateAction;
+    private DeleteStateAction deleteStateAction;
+    private EditRoomStateAction editRoomStateAction;
+    private EditStateAction editStateAction;
+    private MoveStateAction moveStateAction;
+    private ResizeStateAction resizeStateAction;
+    private RotateStateAction rotateStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -27,8 +37,14 @@ public class ActionManager {
         removeAction = new RemoveAction();
         autorAction = new AutorAction();
         changePathAction = new ChangePath();
-         nameAction = new NameAction();
-         addStateAction = new AddStateAction();
+        nameAction = new NameAction();
+        addStateAction = new AddStateAction();
+        copyPasteStateAction = new CopyPasteStateAction();
+        deleteStateAction = new DeleteStateAction();
+        editRoomStateAction = new EditRoomStateAction();
+        editStateAction = new EditStateAction();
+        moveStateAction = new MoveStateAction();
+        resizeStateAction = new ResizeStateAction();
+        rotateStateAction = new RotateStateAction();
     }
-
 }

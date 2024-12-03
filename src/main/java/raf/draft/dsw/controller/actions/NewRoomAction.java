@@ -16,7 +16,7 @@ public class NewRoomAction extends AbstractRoomAction{
     public NewRoomAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
                 KeyEvent.VK_E, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/addroom.png"));
+        putValue(SMALL_ICON, loadIcon("/images/NewRoomIcon.png"));
         putValue(NAME, "New Room");
         putValue(SHORT_DESCRIPTION, "New Room");
     }

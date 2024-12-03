@@ -29,7 +29,7 @@ public abstract class AbstractRoomAction extends AbstractAction {
         }
         else
         {
-            System.err.println("File " + "images/exit.png" + " not found");
+            System.err.println("File " + "images/ExitIcon.png" + " not found");
         }
         return icon;
 

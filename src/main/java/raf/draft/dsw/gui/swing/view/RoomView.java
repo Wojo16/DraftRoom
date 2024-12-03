@@ -44,7 +44,7 @@ public class RoomView extends JPanel  implements ISubscriber {
         Graphics2D g2d = (Graphics2D) g;
         int roomW = (int) (room.getDimX()*room.getScale());
         int roomH = (int) (room.getDimY()*room.getScale());
-        g2d.drawRect(getX()-roomW/2, getY()-roomH/2, roomW, roomH);
+        g2d.drawRect((getWidth()-roomW)/2, (getHeight()-roomH)/2, roomW, roomH);
         for (PainterElement p :painterList){
             p.paint(g);
         }
@@ -52,6 +52,6 @@ public class RoomView extends JPanel  implements ISubscriber {
 
     @Override
     public void update(Object value) {
-
+     repaint();
     }
 }

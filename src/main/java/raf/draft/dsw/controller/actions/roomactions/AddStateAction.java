@@ -11,7 +11,7 @@ import java.awt.event.KeyEvent;
 public class AddStateAction extends AbstractRoomAction {
     public AddStateAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/group.png"));
+        putValue(SMALL_ICON, loadIcon("/images/AddIcon.png"));
         putValue(NAME, "Add Element");
         putValue(SHORT_DESCRIPTION, "Add Element");
     }

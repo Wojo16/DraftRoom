@@ -138,6 +138,9 @@ Project Explorer ne moze da ima Building ili Room
 Project Explorer ne moze da ima Building ili Room
 Project Explorer ne moze da ima Building ili Room
 Room ne moze imati decu
+Selektujte cvor
+Nepoznata greška.
+Nepoznata greška.
 [GRESKA][28.11.2024 19:51] Room ne moze imati decu
 [GRESKA][28.11.2024 20:20] Selektujte cvor
 Room ne moze imati decu

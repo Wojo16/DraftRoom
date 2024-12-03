@@ -2,11 +2,10 @@ package raf.draft.dsw.gui.swing.view.painters;
 import raf.draft.dsw.model.structures.roomelements.Boiler;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
-import javax.swing.*;
 import java.awt.*;
 
-public class BoilerPainter extends Painter {
-    public BoilerPainter(RoomElement roomElement) {
+public class BoilerPainterElement extends PainterElement {
+    public BoilerPainterElement(RoomElement roomElement) {
         super(roomElement);
     }
     @Override

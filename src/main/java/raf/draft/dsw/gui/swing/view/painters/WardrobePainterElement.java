@@ -5,8 +5,8 @@ import raf.draft.dsw.model.structures.roomelements.Wardrobe;
 
 import java.awt.*;
 
-public class WardrobePainter extends Painter{
-    public WardrobePainter(RoomElement roomElement) {
+public class WardrobePainterElement extends PainterElement {
+    public WardrobePainterElement(RoomElement roomElement) {
         super(roomElement);
     }
     @Override

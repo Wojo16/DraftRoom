@@ -1,16 +1,15 @@
 package raf.draft.dsw.gui.swing.view.painters;
-
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
-import raf.draft.dsw.model.structures.roomelements.Toilet;
+import raf.draft.dsw.model.structures.roomelements.Sink;
 
 import java.awt.*;
 
-public class ToiletPainter extends Painter{
-    public ToiletPainter(RoomElement roomElement) {
+public class SinkPainterElement extends PainterElement {
+    public SinkPainterElement(RoomElement roomElement) {
         super(roomElement);
     }
     @Override
     public void paint(Graphics g) {
-        Toilet toilet = (Toilet)this.roomElement;
+        Sink sink = (Sink)this.roomElement;
     }
 }

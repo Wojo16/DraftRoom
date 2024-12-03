@@ -1,6 +1,7 @@
 package raf.draft.dsw.controller.actions.roomactions;
 import raf.draft.dsw.controller.actions.AbstractRoomAction;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.structures.roomelements.Bed;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,7 +22,8 @@ public class AddStateAction extends AbstractRoomAction {
         JPanel jpane = new JPanel(new BorderLayout());
         jpane.add(comboBox);
         int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-        MainFrame.getInstance().getProjectView().getStateManager().setAddState();
+
+        MainFrame.getInstance().getProjectView().getStateManager().setAddState(comboBox.getSelectedItem().toString());
 
     }
 }

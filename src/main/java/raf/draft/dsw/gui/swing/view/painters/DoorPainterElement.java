@@ -12,9 +12,16 @@ public class DoorPainterElement extends PainterElement {
     }
     @Override
     public void paint(Graphics g) {
-        Door door = (Door)this.roomElement;
+
         Graphics2D g2d = (Graphics2D) g;
-        g2d.drawArc(door.getLocationX(), door.getLocationY(), door.getDimensionX(), door.getDimensionY(), 0, 180);
+        g2d.drawArc(roomElement.getLocationX(), roomElement.getLocationY(), roomElement.getDimensionX(), roomElement.getDimensionY(), 90, 90);
+
+        // Linija od središta luka ka desno (do zida)
+        int centerX = roomElement.getLocationX()+ roomElement.getDimensionX()/2;
+        int centerY = roomElement.getLocationY()+ roomElement.getDimensionY()/2;
+        int lineEndX = centerY - roomElement.getDimensionX()/2; // Dužina linije
+        g2d.drawLine(centerX, centerY, centerX, lineEndX);
+        applyTransform(g2d);
 
     }
 }

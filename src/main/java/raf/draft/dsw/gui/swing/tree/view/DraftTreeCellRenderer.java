@@ -3,7 +3,7 @@ package raf.draft.dsw.gui.swing.tree.view;
 import lombok.NoArgsConstructor;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.structures.*;
-import raf.draft.dsw.model.structures.roomelements.RoomElement;
+import raf.draft.dsw.model.structures.roomelements.*;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellRenderer;
@@ -22,8 +22,24 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
             imageURL = getClass().getResource("/images/Building.png");
         }else if (((DraftTreeItem)value).getDraftNode()instanceof Room) {
             imageURL = getClass().getResource("/images/Room.png");
-        }else if(((DraftTreeItem)value).getDraftNode()instanceof RoomElement){
-            imageURL = getClass().getResource("/images/Room.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Bed){
+            imageURL = getClass().getResource("/images/Bed.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Bath){
+            imageURL = getClass().getResource("/images/Bath.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Boiler){
+            imageURL = getClass().getResource("/images/Boiler.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Door){
+            imageURL = getClass().getResource("/images/Door.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Wardrobe){
+            imageURL = getClass().getResource("/images/Wardrobe.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Sink){
+            imageURL = getClass().getResource("/images/Sink.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Table){
+            imageURL = getClass().getResource("/images/Table.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof Toilet){
+            imageURL = getClass().getResource("/images/Toilet.png");
+        }else if(((DraftTreeItem)value).getDraftNode()instanceof WashingMachine){
+            imageURL = getClass().getResource("/images/WashingMachine.png");
         }
         ImageIcon icon = null;
         if(imageURL != null){

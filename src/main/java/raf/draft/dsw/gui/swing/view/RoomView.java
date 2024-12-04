@@ -6,12 +6,12 @@ import raf.draft.dsw.controller.listeners.RoomListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.gui.swing.view.painters.BedPainterElement;
+import raf.draft.dsw.gui.swing.view.painters.DoorPainterElement;
 import raf.draft.dsw.gui.swing.view.painters.PainterElement;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Room;
-import raf.draft.dsw.model.structures.roomelements.Bed;
-import raf.draft.dsw.model.structures.roomelements.RoomElement;
+import raf.draft.dsw.model.structures.roomelements.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -49,6 +49,14 @@ public class RoomView extends JPanel  implements ISubscriber {
             painterList.clear();
             for(DraftNode element: this.room.getChildren()){
                 if(element instanceof Bed bed) painterList.add(new BedPainterElement(bed));
+                if(element instanceof Door door) painterList.add(new DoorPainterElement(door));
+                if(element instanceof Sink sink) painterList.add(new BedPainterElement(sink));
+                if(element instanceof Wardrobe wardrobe) painterList.add(new BedPainterElement(wardrobe));
+                if(element instanceof Table table) painterList.add(new BedPainterElement(table));
+                if(element instanceof Toilet toilet) painterList.add(new BedPainterElement(toilet));
+                if(element instanceof WashingMachine washingMachine) painterList.add(new BedPainterElement(washingMachine));
+                if(element instanceof Bath bath) painterList.add(new BedPainterElement(bath));
+                if(element instanceof Boiler boiler) painterList.add(new BedPainterElement(boiler));
             }
             repaint();
 

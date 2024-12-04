@@ -23,7 +23,8 @@ public class AddStateAction extends AbstractRoomAction {
         JPanel jpane = new JPanel(new BorderLayout());
         jpane.add(comboBox);
         int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-        MainFrame.getInstance().getProjectView().getStateManager().setAddState(comboBox.getSelectedItem().toString());
+        MainFrame.getInstance().getProjectView().startAddElementState(comboBox.getSelectedItem().toString());
+
 
     }
 }

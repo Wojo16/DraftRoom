@@ -7,6 +7,7 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.gui.swing.view.painters.PainterElement;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,6 +21,7 @@ public class RoomView extends JPanel  implements ISubscriber {
     private List<PainterElement> painterList = new ArrayList<>();
     private RoomListener roomListener;
     private Room room;
+    RoomElement element  = null;
     public RoomView(Room room) {
         this.room = room;
         initialize();
@@ -54,4 +56,6 @@ public class RoomView extends JPanel  implements ISubscriber {
     public void update(Object value) {
      repaint();
     }
+
+
 }

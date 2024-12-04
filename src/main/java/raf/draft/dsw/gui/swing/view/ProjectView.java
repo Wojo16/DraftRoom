@@ -122,10 +122,10 @@ public class ProjectView extends JPanel implements ISubscriber {
         }
     }
 
-    public void startState(String name){
-        switch(name){
-            case "Bed":
-             //stateManager.setAddState();
-        }
+
+    public void startAddElementState(String element) {
+      //  MainFrame.getInstance().getDraftTree().addChild();
+        this.stateManager.setAddState();
+
     }
 }

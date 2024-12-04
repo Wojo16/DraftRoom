@@ -36,7 +36,7 @@ public class StateManager {
         return currentState;
     }
 
-    public void setAddState(String string) {
+    public void setAddState() {
         this.currentState = addState;
     }
 

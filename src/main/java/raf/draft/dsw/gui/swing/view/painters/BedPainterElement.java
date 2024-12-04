@@ -12,6 +12,9 @@ public class BedPainterElement extends PainterElement {
 
     @Override
     public void paint(Graphics g) {
+        Graphics2D g2d = (Graphics2D) g;
         Bed bed = (Bed)this.roomElement;
+        g2d.drawRect(bed.getLocationX(), bed.getLocationY(), bed.getDimensionX(),bed.getDimensionY());
+
     }
 }

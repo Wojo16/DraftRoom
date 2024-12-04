@@ -26,7 +26,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     private JPanel desktop;
     private TabPaneModel tabPaneModel;
     private TabPane tabPane;
-    private RoomView roomView;
     private RoomToolBar roomToolBar;
     private MainFrame(){
     }

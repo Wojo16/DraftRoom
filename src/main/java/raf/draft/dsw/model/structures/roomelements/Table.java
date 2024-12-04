@@ -3,12 +3,12 @@ package raf.draft.dsw.model.structures.roomelements;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Table extends RoomElement {
-    public Table(String ime, DraftNode parent) {
-        super(ime, parent);
+    public Table(DraftNode parent) {
+        super( parent);
     }
 
     public Table(Table source) {
-        super(source.getIme(),source.getParent());
+        super(source.getParent());
     }
 
     @Override

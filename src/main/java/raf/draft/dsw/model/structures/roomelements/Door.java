@@ -3,12 +3,12 @@ package raf.draft.dsw.model.structures.roomelements;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Door extends RoomElement {
-    public Door(String ime, DraftNode parent) {
-        super(ime, parent);
+    public Door(DraftNode parent) {
+        super( parent);
     }
 
     public Door(Door source) {
-        super(source.getIme(), source.getParent());
+        super( source.getParent());
     }
 
     @Override

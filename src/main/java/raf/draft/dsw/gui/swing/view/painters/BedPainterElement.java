@@ -12,9 +12,15 @@ public class BedPainterElement extends PainterElement {
 
     @Override
     public void paint(Graphics g) {
+
         Graphics2D g2d = (Graphics2D) g;
-        Bed bed = (Bed)this.roomElement;
-        g2d.drawRect(bed.getLocationX(), bed.getLocationY(), bed.getDimensionX(),bed.getDimensionY());
+        g2d.drawRect(roomElement.getLocationX(), roomElement.getLocationY(), roomElement.getDimensionX(),roomElement.getDimensionY());
+        int pillowWidth = roomElement.getDimensionX() / 3; // Jastuk zauzima trećinu širine kreveta
+        int pillowHeight = roomElement.getDimensionY() / 4; // Jastuk zauzima četvrtinu visine kreveta
+        int pillowX = roomElement.getLocationX() + (roomElement.getDimensionX() - pillowWidth) / 2; // Centriranje jastuka horizontalno
+        int pillowY = roomElement.getLocationY(); // Jastuk na vrhu kreveta
+        g.drawRect(pillowX, pillowY, pillowWidth, pillowHeight);
+        applyTransform(g2d);
 
     }
 }

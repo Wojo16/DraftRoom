@@ -27,6 +27,7 @@ public class ActionManager {
     private MoveStateAction moveStateAction;
     private ResizeStateAction resizeStateAction;
     private RotateStateAction rotateStateAction;
+    private SelectStateAction  selectStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -39,6 +40,7 @@ public class ActionManager {
         changePathAction = new ChangePath();
         nameAction = new NameAction();
         addStateAction = new AddStateAction();
+        selectStateAction = new SelectStateAction();
         copyPasteStateAction = new CopyPasteStateAction();
         deleteStateAction = new DeleteStateAction();
         editRoomStateAction = new EditRoomStateAction();

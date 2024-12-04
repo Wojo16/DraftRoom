@@ -207,3 +207,20 @@ Ne mozete dodati projekat u projekat
 Project Explorer ne moze da ima Building ili Room
 Ne mozete dodati sobu u sobu
 Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati projekat u projekat
+Room ne moze imati decu
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.

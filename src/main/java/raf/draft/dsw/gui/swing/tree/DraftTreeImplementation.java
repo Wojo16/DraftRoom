@@ -13,9 +13,11 @@ import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.TreeNode;
 import java.awt.*;
 import java.awt.desktop.AppForegroundListener;
 
@@ -76,6 +78,15 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     @Override
+    public void addChild(DraftTreeItem parent, RoomElement element) {
+
+        parent.add(new DraftTreeItem(element));
+        parent.getDraftNode().addChild(element);
+        treeView.expandPath(treeView.getSelectionPath());
+        SwingUtilities.updateComponentTreeUI(treeView);
+    }
+
+    @Override
     public void removeChild(DraftTreeItem item) {
 
         if(item.getDraftNode() instanceof Room room) {
@@ -112,8 +123,31 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     @Override
-    public DraftNode createNode(DraftNode parent) {
-        return null;
+    public DraftTreeItem getTreeItem(DraftNode draftNode) {
+        // Start the search from the root of the tree
+        TreeNode root = (TreeNode) treeModel.getRoot();
+        return findTreeItemRecursive(root, draftNode);
     }
 
+    private DraftTreeItem findTreeItemRecursive(TreeNode currentNode, DraftNode targetNode) {
+        if (currentNode instanceof DraftTreeItem treeItem) {
+            if (treeItem.getDraftNode().equals(targetNode)) {
+                return treeItem;
+            }
+        }
+
+        // Iterate over the children and perform the search recursively
+        for (int i = 0; i < currentNode.getChildCount(); i++) {
+            TreeNode childNode = currentNode.getChildAt(i);
+            DraftTreeItem result = findTreeItemRecursive(childNode, targetNode);
+
+            // If a match is found, return it
+            if (result != null) {
+                return result;
+            }
+        }
+
+        // Return null if the node is not found in this branch
+        return null;
+    }
 }

@@ -50,9 +50,6 @@ public abstract class RoomElement extends Leaf implements Prototype {
         repaint();
     }*/
 
-    public RoomElement(String ime, DraftNode parent) {
-        super(ime, parent);
-    }
     public static int counter(){
         return counter++;
     }

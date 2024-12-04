@@ -2,10 +2,15 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.BedPainterElement;
 import raf.draft.dsw.gui.swing.view.painters.PainterElement;
+import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.Bath;
 import raf.draft.dsw.model.structures.roomelements.Bed;
+import raf.draft.dsw.model.structures.roomelements.ElementFactory;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
@@ -18,24 +23,30 @@ public class AddState implements State {
     @Override
     public void onMouseClick(MouseEvent e, RoomView roomView) {
 
+        JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bed","Door" ,"Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
+        JPanel jpane = new JPanel(new BorderLayout());
+        jpane.add(comboBox);
+        int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        Room room = roomView.getRoom();
+        DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(room);
+        element = ElementFactory.getRoomElement(comboBox.getSelectedItem().toString(),room);
+        MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         Point p = e.getPoint();
-        Bed bed = new Bed("oce",roomView.getRoom());
-        System.out.println("dosloooo");
-        bed.setLocationX(p.x);
-        bed.setLocationY(p.y);
+
+
+        element.setLocationX(p.x);
+        element.setLocationY(p.y);
         String widths = JOptionPane.showInputDialog("Unesite sirinu elementa");
         String heights = JOptionPane.showInputDialog("Unesite visinu elementa");
         try {
             int height = Integer.parseInt(heights);
             int width = Integer.parseInt(widths);
-            bed.setDimensionX(width);
-            bed.setDimensionY(height);
+            element.setDimensionX(width);
+            element.setDimensionY(height);
         }catch (NumberFormatException ex) {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("Err");
         }
-
-        BedPainterElement bp = new BedPainterElement(bed);
-        roomView.getPainterList().add(bp);
+        roomView.refreshlist();
         roomView.repaint();
 
     }

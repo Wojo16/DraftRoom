@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.structures.Building;
@@ -21,17 +22,22 @@ public class ProjectView extends JPanel implements ISubscriber {
     private Project project;
     private JLabel labelProject;
     private JLabel labelProjectAuthor;
-    private StateManager stateManager;
     private JLabel labelBuilding;
+    private StateManager stateManager;
     public ProjectView() {
         initialize();
         initializeGUI();
+
+    }
+    public void onMouseClick(RoomView roomView, MouseEvent e){
+        this.stateManager.getCurrent().onMouseClick(e, roomView);
     }
     private void initialize() {
         updateProject(MainFrame.getInstance().getTabPaneModel().getProject());
         MainFrame.getInstance().getTabPaneModel().registerSubscriber(this);
     }
     private void initializeGUI(){
+        stateManager = new StateManager();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setAlignmentX(LEFT_ALIGNMENT);
         this.labelProject = new JLabel();
@@ -43,7 +49,6 @@ public class ProjectView extends JPanel implements ISubscriber {
         add(labelProject);
         add(labelProjectAuthor);
         add(labelBuilding);
-        stateManager = new StateManager();
     }
     private void updateProjectLabel(){
         String projectName = project != null ? project.getIme() : "/";
@@ -61,9 +66,7 @@ public class ProjectView extends JPanel implements ISubscriber {
         if(this.project != null)
             this.project.registerSubscriber(this);
     }
-    public void onMouseClick(RoomView roomView, MouseEvent e){
-        this.stateManager.getCurrent().onMouseClick(e, roomView);
-    }
+
     public void refresh(){
         updateProjectLabel();
         updateProjectAuthorLabel();
@@ -122,10 +125,10 @@ public class ProjectView extends JPanel implements ISubscriber {
         }
     }
 
+    public void startAddElementState() {
 
-    public void startAddElementState(String element) {
-      //  MainFrame.getInstance().getDraftTree().addChild();
         this.stateManager.setAddState();
 
     }
+
 }

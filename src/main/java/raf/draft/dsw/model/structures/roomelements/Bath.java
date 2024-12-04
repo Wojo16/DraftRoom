@@ -4,11 +4,11 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Bath extends RoomElement {
     public Bath(Bath source) {
-        super(source.getIme(),source.getParent());
+        super(source.getParent());
     }
 
-    public Bath(String ime, DraftNode parent) {
-        super(ime, parent);
+    public Bath( DraftNode parent) {
+        super(parent);
     }
 
     @Override

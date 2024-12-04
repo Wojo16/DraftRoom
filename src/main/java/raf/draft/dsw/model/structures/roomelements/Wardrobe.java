@@ -3,12 +3,12 @@ package raf.draft.dsw.model.structures.roomelements;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Wardrobe extends RoomElement {
-    public Wardrobe(String ime, DraftNode parent) {
-        super(ime, parent);
+    public Wardrobe( DraftNode parent) {
+        super( parent);
     }
 
     public Wardrobe(Wardrobe source ) {
-        super(source.getIme(), source.getParent());
+        super(source.getParent());
     }
 
     @Override

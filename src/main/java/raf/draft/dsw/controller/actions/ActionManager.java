@@ -3,9 +3,7 @@ package raf.draft.dsw.controller.actions;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.roomactions.*;
-import raf.draft.dsw.controller.state.concrete.DeleteState;
-
-import javax.swing.text.DefaultEditorKit;
+import raf.draft.dsw.controller.actions.toolbaractions.*;
 
 @Setter
 @Getter
@@ -28,6 +26,7 @@ public class ActionManager {
     private ResizeStateAction resizeStateAction;
     private RotateStateAction rotateStateAction;
     private SelectStateAction  selectStateAction;
+    private ZoomStateAction zoomStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -48,5 +47,6 @@ public class ActionManager {
         moveStateAction = new MoveStateAction();
         resizeStateAction = new ResizeStateAction();
         rotateStateAction = new RotateStateAction();
+        zoomStateAction = new ZoomStateAction();
     }
 }

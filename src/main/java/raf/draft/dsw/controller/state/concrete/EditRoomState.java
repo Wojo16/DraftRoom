@@ -5,12 +5,16 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.RoomView;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.MouseEvent;
 
 public class EditRoomState implements State {
     @Override
-    public void onMouseClick(MouseEvent e, RoomView roomView) {
-
+    public void onMouseClick(Point p, RoomView roomView) {
+     if(roomView.getRoom().isRoomsetted()){
+         ApplicationFramework.getInstance().getMessageGenerator().generateError("Dimensions alredy set");
+         return;
+     }
         String widths = JOptionPane.showInputDialog("Unesite sirinu");
     String heights = JOptionPane.showInputDialog("Unesite visinu");
     try {
@@ -20,5 +24,20 @@ public class EditRoomState implements State {
     }catch (NumberFormatException ex) {
         ApplicationFramework.getInstance().getMessageGenerator().generateError("Err");
     }
+    }
+
+    @Override
+    public void handleMouseWheel(RoomView roomView, double location) {
+
+    }
+
+    @Override
+    public void handleMouseDrag(RoomView roomView, MouseEvent mouseEvent) {
+
+    }
+
+    @Override
+    public void mousePressed(MouseEvent mouseEvent) {
+
     }
 }

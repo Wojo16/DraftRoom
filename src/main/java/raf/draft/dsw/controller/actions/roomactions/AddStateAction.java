@@ -1,14 +1,8 @@
 package raf.draft.dsw.controller.actions.roomactions;
-import com.sun.tools.javac.Main;
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
-import raf.draft.dsw.core.ApplicationFramework;
-import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.controller.actions.toolbaractions.AbstractRoomAction;
 import raf.draft.dsw.gui.swing.view.MainFrame;
-import raf.draft.dsw.gui.swing.view.ProjectView;
-import raf.draft.dsw.model.structures.roomelements.Bed;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 

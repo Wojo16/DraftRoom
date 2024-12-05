@@ -29,8 +29,8 @@ public class ProjectView extends JPanel implements ISubscriber {
         initializeGUI();
 
     }
-    public void onMouseClick(RoomView roomView, MouseEvent e){
-        this.stateManager.getCurrent().onMouseClick(e, roomView);
+    public void onMouseClick(RoomView roomView, Point p){
+        this.stateManager.getCurrent().onMouseClick(p, roomView);
     }
     private void initialize() {
         updateProject(MainFrame.getInstance().getTabPaneModel().getProject());
@@ -123,12 +123,62 @@ public class ProjectView extends JPanel implements ISubscriber {
             if(this.room.getParent() instanceof Building building)
                 building.registerSubscriber(this);
         }
+        this.stateManager = new StateManager();
     }
 
     public void startAddElementState() {
-
+        if(!room.isRoomsetted()) return;
         this.stateManager.setAddState();
 
     }
 
+    public void startZoomState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setZoomState();
+    }
+    public void onMouseDrag(RoomView roomView,MouseEvent e){
+        stateManager.getCurrent().handleMouseDrag(roomView,e);
+    }
+    public void onMouseWheel(RoomView roomView, double v) {
+      stateManager.getCurrent().handleMouseWheel(roomView,v);
+    }
+
+    public void startRotateState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setRotateState();
+    }
+
+    public void startSelectState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setSelectState();
+    }
+
+    public void startResizeState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setResizeState();
+    }
+
+    public void startCopyPasteState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setCopyPasteState();
+    }
+
+    public void startDeliteState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setDeleteState();
+    }
+
+    public void startEditState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setEditState();
+    }
+
+    public void startMoveState() {
+        if(!room.isRoomsetted()) return;
+        this.stateManager.setMoveState();
+    }
+
+    public void onMousePresed(RoomView roomView, MouseEvent e) {
+        stateManager.getCurrent().mousePressed(e);
+    }
 }

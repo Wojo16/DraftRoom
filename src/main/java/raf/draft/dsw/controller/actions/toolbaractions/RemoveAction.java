@@ -1,6 +1,5 @@
-package raf.draft.dsw.controller.actions;
+package raf.draft.dsw.controller.actions.toolbaractions;
 
-import com.sun.tools.javac.Main;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;

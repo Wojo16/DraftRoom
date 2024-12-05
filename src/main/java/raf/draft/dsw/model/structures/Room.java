@@ -24,6 +24,8 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private int dimX;
     private int dimY;
     private double scale = 1.0;
+    private double initialScale = 1.0;
+    private boolean roomsetted = false;
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
 
     public Room(String ime,DraftNode parent) {
@@ -40,11 +42,12 @@ public class Room extends DraftNodeComposite implements IPublisher {
 
 
     }
-
     public void setDimensions(int width, int height, int panelwidth1, int panelheight1) {
         this.dimX = width;
         this.dimY = height;
         this.scale = calculateScale(panelwidth1,panelheight1);
+        this.initialScale = scale;
+        this.roomsetted = true;
         notifySubscribers(new EventModel(EventType.DIMENSIONSET, null));
 
     }
@@ -53,6 +56,13 @@ public class Room extends DraftNodeComposite implements IPublisher {
         double scaleX = (double) width1 / this.dimX;
         double scaleY = (double) height1 / this.dimY;
         return Math.min(scaleX, scaleY);
+    }
+
+    public void setScale(double scale) {
+        double min = 0.01+ initialScale/10;
+        double max = initialScale*10;
+        this.scale = Math.max(min,Math.min(scale, max));
+
     }
 
     @Override

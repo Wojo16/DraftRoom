@@ -1,9 +1,9 @@
 package raf.draft.dsw.controller.actions.roomactions;
 
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
+import raf.draft.dsw.controller.actions.toolbaractions.AbstractRoomAction;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
@@ -17,6 +17,6 @@ public class CopyPasteStateAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        //...
+        MainFrame.getInstance().getProjectView().startCopyPasteState();
     }
 }

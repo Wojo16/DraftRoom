@@ -17,6 +17,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +39,8 @@ public class RoomView extends JPanel  implements ISubscriber {
         this.setLayout(new BorderLayout());
         this.room.registerSubscriber(this);
         this.addMouseListener(new RoomListener(this));
+        this.addMouseWheelListener(new RoomListener(this));
+        this.addMouseMotionListener(new RoomListener(this));
     }
 
     public Color getcolor(){
@@ -65,12 +68,19 @@ public class RoomView extends JPanel  implements ISubscriber {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        int roomW = (int) (room.getDimX()*room.getScale());
-        int roomH = (int) (room.getDimY()*room.getScale());
-        g2d.drawRect((getWidth()-roomW)/2, (getHeight()-roomH)/2, roomW, roomH);
+        AffineTransform predhodna = g2d.getTransform();
+        double scaleFactor = room.getScale();
+        int scaleddWidth = (int)(room.getDimX()*scaleFactor);
+        int scaleddHeight = (int)(room.getDimY()*scaleFactor);
+        int translateX = (getWidth()-scaleddWidth)/2;
+        int translateY = (getHeight() -scaleddHeight)/2;
+        g2d.translate(translateX, translateY);
+        g2d.scale(scaleFactor, scaleFactor);
+        g2d.drawRect(0, 0, room.getDimX(), room.getDimY());
         for (PainterElement p :painterList){
             p.paint(g);
         }
+        g2d.setTransform(predhodna);
     }
 
     @Override

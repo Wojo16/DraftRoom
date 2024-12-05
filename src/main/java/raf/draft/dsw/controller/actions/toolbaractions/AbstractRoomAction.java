@@ -1,11 +1,7 @@
-package raf.draft.dsw.controller.actions;
-
-import lombok.Getter;
-import lombok.Setter;
+package raf.draft.dsw.controller.actions.toolbaractions;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.net.URL;
 
 public abstract class AbstractRoomAction extends AbstractAction {

@@ -21,7 +21,7 @@ public class AddState implements State {
     private RoomElement element;
     private String ime;
     @Override
-    public void onMouseClick(MouseEvent e, RoomView roomView) {
+    public void onMouseClick(Point p, RoomView roomView) {
 
         JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bed","Door" ,"Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
         JPanel jpane = new JPanel(new BorderLayout());
@@ -31,7 +31,7 @@ public class AddState implements State {
         DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(room);
         element = ElementFactory.getRoomElement(comboBox.getSelectedItem().toString(),room);
         MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
-        Point p = e.getPoint();
+
 
 
         element.setLocationX(p.x);
@@ -48,6 +48,21 @@ public class AddState implements State {
         }
         roomView.refreshlist();
         roomView.repaint();
+
+    }
+
+    @Override
+    public void handleMouseWheel(RoomView roomView, double location) {
+
+    }
+
+    @Override
+    public void handleMouseDrag(RoomView roomView, MouseEvent mouseEvent) {
+
+    }
+
+    @Override
+    public void mousePressed(MouseEvent mouseEvent) {
 
     }
 }

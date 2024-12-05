@@ -1,4 +1,4 @@
-package raf.draft.dsw.controller.actions;
+package raf.draft.dsw.controller.actions.toolbaractions;
 
 import raf.draft.dsw.gui.swing.view.AboutUsView;
 

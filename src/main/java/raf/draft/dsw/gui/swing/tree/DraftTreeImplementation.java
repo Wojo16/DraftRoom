@@ -1,8 +1,8 @@
 package raf.draft.dsw.gui.swing.tree;
 
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
-import raf.draft.dsw.controller.actions.NewBuildingAction;
-import raf.draft.dsw.controller.actions.NewRoomAction;
+import raf.draft.dsw.controller.actions.toolbaractions.AbstractRoomAction;
+import raf.draft.dsw.controller.actions.toolbaractions.NewBuildingAction;
+import raf.draft.dsw.controller.actions.toolbaractions.NewRoomAction;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
@@ -18,8 +18,6 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
-import java.awt.*;
-import java.awt.desktop.AppForegroundListener;
 
 public class DraftTreeImplementation implements DraftTree{
     private DraftTreeView treeView;

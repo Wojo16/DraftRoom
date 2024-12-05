@@ -1,6 +1,6 @@
 package raf.draft.dsw.controller.actions.roomactions;
 
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
+import raf.draft.dsw.controller.actions.toolbaractions.AbstractRoomAction;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

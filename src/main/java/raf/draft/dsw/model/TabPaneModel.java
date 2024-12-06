@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
-import raf.draft.dsw.gui.swing.view.Tab;
+import raf.draft.dsw.gui.swing.view.RoomView;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.structures.Project;
@@ -18,15 +18,15 @@ import java.util.List;
 public class TabPaneModel implements IPublisher {
     private List<ISubscriber> subscribers;
     private Project project;
-    private List<Tab> openedTabs;
-    private Tab activeTab;
+    private List<RoomView> openedTabs;
+    private RoomView currentTab;
 
 
     public TabPaneModel(){
         subscribers = new ArrayList<>();
         openedTabs = new ArrayList<>();
         project = null;
-        activeTab = null;
+        currentTab = null;
     }
 
     public void setProject(Project project) {
@@ -35,7 +35,7 @@ public class TabPaneModel implements IPublisher {
         openedTabs.clear();
         if(project != null)
             for(Room room : project.getAllRooms()){
-                Tab newTab = new Tab(room);
+                RoomView newTab = new RoomView(room);
                 openedTabs.add(newTab);
             }
         setActiveTab(null);
@@ -43,7 +43,7 @@ public class TabPaneModel implements IPublisher {
     }
 
     public void removeTabByRoom(Room room) {
-        for(Tab tab : openedTabs){
+        for(RoomView tab : openedTabs){
             if(!tab.getRoom().equals(room)) continue;
             openedTabs.remove(tab);
             notifySubscribers(new EventModel(EventType.TAB_DELETE, tab));
@@ -52,13 +52,13 @@ public class TabPaneModel implements IPublisher {
     }
 
     public void addTab(Room room) {
-        Tab newTab = new Tab(room);
+        RoomView newTab = new RoomView(room);
         openedTabs.add(newTab);
         notifySubscribers(new EventModel(EventType.TAB_ADD, newTab));
     }
 
     public void renameTabByRoom(Room room, String newName) {
-        for(Tab tab : openedTabs){
+        for(RoomView tab : openedTabs){
             if(!tab.getRoom().equals(room)) continue;
             if(tab.getName().equals(newName)) return;
             tab.setName(newName);
@@ -66,9 +66,9 @@ public class TabPaneModel implements IPublisher {
         }
     }
 
-    public void setActiveTab(Tab tab) {
-        activeTab = tab;
-        notifySubscribers(new EventModel(EventType.TAB_SELECTED, activeTab));
+    public void setActiveTab(RoomView tab) {
+        currentTab = tab;
+        notifySubscribers(new EventModel(EventType.TAB_SELECTED, currentTab));
     }
 
     @Override

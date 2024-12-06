@@ -2,6 +2,8 @@ package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.controller.actions.roomactions.*;
+import raf.draft.dsw.controller.actions.toolbaractions.*;
 
 @Setter
 @Getter
@@ -15,6 +17,17 @@ public class ActionManager {
     private AutorAction autorAction ;
     private ChangePath changePathAction;
     private NameAction nameAction;
+    private AddStateAction addStateAction;
+    private CopyPasteStateAction copyPasteStateAction;
+    private DeleteStateAction deleteStateAction;
+    private EditRoomStateAction editRoomStateAction;
+    private EditStateAction editStateAction;
+    private MoveStateAction moveStateAction;
+    private ResizeStateAction resizeStateAction;
+    private RotateLeftAction rotateLeftStateAction;
+    private RotateRightAction rotateRightStateAction;
+    private SelectStateAction  selectStateAction;
+    private ZoomStateAction zoomStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -25,7 +38,17 @@ public class ActionManager {
         removeAction = new RemoveAction();
         autorAction = new AutorAction();
         changePathAction = new ChangePath();
-         nameAction = new NameAction();
+        nameAction = new NameAction();
+        addStateAction = new AddStateAction();
+        selectStateAction = new SelectStateAction();
+        copyPasteStateAction = new CopyPasteStateAction();
+        deleteStateAction = new DeleteStateAction();
+        editRoomStateAction = new EditRoomStateAction();
+        editStateAction = new EditStateAction();
+        moveStateAction = new MoveStateAction();
+        resizeStateAction = new ResizeStateAction();
+        rotateLeftStateAction = new RotateLeftAction();
+        rotateRightStateAction = new RotateRightAction();
+        zoomStateAction = new ZoomStateAction();
     }
-
 }

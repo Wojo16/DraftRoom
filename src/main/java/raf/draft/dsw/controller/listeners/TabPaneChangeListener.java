@@ -1,7 +1,7 @@
 package raf.draft.dsw.controller.listeners;
 
 import raf.draft.dsw.gui.swing.view.MainFrame;
-import raf.draft.dsw.gui.swing.view.Tab;
+import raf.draft.dsw.gui.swing.view.RoomView;
 import raf.draft.dsw.model.TabPaneModel;
 
 import javax.swing.event.ChangeEvent;
@@ -16,7 +16,7 @@ public class TabPaneChangeListener implements ChangeListener {
     public void stateChanged(ChangeEvent e) {
         int selectedIndex = MainFrame.getInstance().getTabPane().getSelectedIndex();
         if(selectedIndex == -1) return;
-        Tab tab = MainFrame.getInstance().getTabPaneModel().getOpenedTabs().get(selectedIndex);
+        RoomView tab = MainFrame.getInstance().getTabPaneModel().getOpenedTabs().get(selectedIndex);
         tabPaneModel.setActiveTab(tab);
     }
 }

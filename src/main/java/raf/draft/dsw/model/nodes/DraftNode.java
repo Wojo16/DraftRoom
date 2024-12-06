@@ -18,6 +18,5 @@ public abstract class  DraftNode{
         this.ime = ime;
         this.parent = parent;
     }
-    public abstract void display();
 }
 

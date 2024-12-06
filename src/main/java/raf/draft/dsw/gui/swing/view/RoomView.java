@@ -1,76 +1,99 @@
 package raf.draft.dsw.gui.swing.view;
 
+import lombok.Getter;
+import lombok.Setter;
+import raf.draft.dsw.controller.listeners.RoomListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
-import raf.draft.dsw.model.events.EventModel;
-import raf.draft.dsw.model.events.EventType;
-import raf.draft.dsw.model.messages.Message;
+import raf.draft.dsw.controller.state.StateManager;
+import raf.draft.dsw.gui.swing.view.painters.BedPainterElement;
+import raf.draft.dsw.gui.swing.view.painters.DoorPainterElement;
+import raf.draft.dsw.gui.swing.view.painters.PainterElement;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
-import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.*;
 
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
+import java.util.ArrayList;
+import java.util.List;
 
-public class RoomView extends JPanel implements ISubscriber {
+@Setter
+@Getter
+public class RoomView extends JPanel  implements ISubscriber {
+    private List<PainterElement> painterList = new ArrayList<>();
+    private RoomListener roomListener;
     private Room room;
-    private JLabel labelBuilding;
-    public RoomView() {
+    private RoomElement element  = null;
+    public RoomView(Room room) {
+        this.room = room;
         initialize();
-        initializeGUI();
     }
     private void initialize(){
-        MainFrame.getInstance().getTabPaneModel().registerSubscriber(this);
-    }
-    private void initializeGUI(){
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.setAlignmentX(LEFT_ALIGNMENT);
-        labelBuilding = new JLabel();
-        updateBuildingLabel();
-        add(labelBuilding);
-    }
-    private void updateBuildingLabel(){
-        String buildingName = "/";
-        if(this.room != null && this.room.getParent() instanceof Building building)
-            buildingName = building.getIme();
-        labelBuilding.setText("Building: " + buildingName);
-    }
-    private void setRoom(Room room){
-        if(this.room != null) {
-            if (this.room.getParent() instanceof Building building)
-                building.removeSubscriber(this);
-        }
-        this.room = room;
-        if(this.room != null){
-            if(this.room.getParent() instanceof Building building)
-                building.registerSubscriber(this);
-        }
-    }
-    public void refresh(){
-        updateBuildingLabel();
+
+        setBackground(Color.WHITE);
+        this.setName(this.room.getIme());
+        this.setLayout(new BorderLayout());
+        this.room.registerSubscriber(this);
+        this.addMouseListener(new RoomListener(this));
+        this.addMouseWheelListener(new RoomListener(this));
+        this.addMouseMotionListener(new RoomListener(this));
     }
 
+    public Color getcolor(){
+        if(this.room.getParent() instanceof Building building)
+            return building.getColor();
+        return Color.WHITE;
+    }
+    public void refreshlist(){
+            painterList.clear();
+            for(DraftNode element: this.room.getChildren()){
+                if(element instanceof Bed bed) painterList.add(new BedPainterElement(bed));
+                if(element instanceof Door door) painterList.add(new DoorPainterElement(door));
+                if(element instanceof Sink sink) painterList.add(new BedPainterElement(sink));
+                if(element instanceof Wardrobe wardrobe) painterList.add(new BedPainterElement(wardrobe));
+                if(element instanceof Table table) painterList.add(new BedPainterElement(table));
+                if(element instanceof Toilet toilet) painterList.add(new BedPainterElement(toilet));
+                if(element instanceof WashingMachine washingMachine) painterList.add(new BedPainterElement(washingMachine));
+                if(element instanceof Bath bath) painterList.add(new BedPainterElement(bath));
+                if(element instanceof Boiler boiler) painterList.add(new BedPainterElement(boiler));
+            }
+            repaint();
 
+    }
+    @Override
+    protected void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+        AffineTransform predhodna = g2d.getTransform();
+        double scaleFactor = room.getScale();
+        int scaleddWidth = (int)(room.getDimX()*scaleFactor);
+        int scaleddHeight = (int)(room.getDimY()*scaleFactor);
+        int translateX = (getWidth()-scaleddWidth)/2;
+        int translateY = (getHeight() -scaleddHeight)/2;
+        g2d.translate(translateX, translateY);
+        g2d.scale(scaleFactor, scaleFactor);
+        g2d.drawRect(0, 0, room.getDimX(), room.getDimY());
+        if(room.getSelectRectangle()!=null){
+            g2d.setColor(new Color(0, 120, 215, 50)); // Svetlo plava boja sa transparentnošću
+            g2d.fill(room.getSelectRectangle());
+            g2d.draw(room.getSelectRectangle());}
+        g2d.setColor(Color.BLACK);
+        for (PainterElement p :painterList){
+            p.paint(g);
+        }
+        g2d.setTransform(predhodna);
+    }
 
     @Override
     public void update(Object value) {
-        if(value instanceof EventModel event){
-            if(event.getType() == EventType.TAB_SELECTED){
-                if(event.getValue() instanceof Tab tab) {
-                    setRoom(tab.getRoom());
-                }else if(event.getValue() == null)
-                    setRoom(null);
-                refresh();
-            }
-            if(event.getType() == EventType.TAB_DELETE){
-                if(event.getValue() instanceof Tab deletedTab) {
-                    if(deletedTab.getRoom() != null && deletedTab.getRoom() == this.room){
-                        this.room = null;
-                        refresh();
-                    }
-                }
-            }
-            if(event.getType() == EventType.BUILDING_NAME)
-                updateBuildingLabel();
-        }
+     refreshlist();
     }
+
+
+
 }

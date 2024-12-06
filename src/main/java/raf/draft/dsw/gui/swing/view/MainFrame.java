@@ -26,15 +26,15 @@ public class MainFrame extends JFrame implements ISubscriber {
     private JPanel desktop;
     private TabPaneModel tabPaneModel;
     private TabPane tabPane;
-    private RoomView roomView;
+    private RoomToolBar roomToolBar;
     private MainFrame(){
     }
 
     private void additems() {
         Dimension screenSize = kit.getScreenSize();
-        int screenHeight = screenSize.height;
-        int screenWidth = screenSize.width;
-        setSize((int)(screenWidth / 1.3), (int)(screenHeight / 1.3));
+        int screenHeight = screenSize.height*3/4;
+        int screenWidth = (int) (screenSize.width*3/4);
+        setSize(screenWidth,screenHeight);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("DraftRoom");
@@ -44,22 +44,23 @@ public class MainFrame extends JFrame implements ISubscriber {
         projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
 
         JScrollPane scroll=new JScrollPane(projectExplorer);
-        scroll.setMinimumSize(new Dimension(200,150));
         JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scroll,desktop);
         getContentPane().add(split,BorderLayout.CENTER);
         split.setDividerLocation(250);
         split.setOneTouchExpandable(true);
-        tabPane.setPreferredSize(new Dimension(screenWidth/2, screenHeight/2));
+
+        tabPane.setPreferredSize(new Dimension(screenWidth-350, screenHeight-180));
         desktop.add(tabPane, BorderLayout.CENTER);
         JPanel sidePanels = new JPanel();
         sidePanels.setLayout(new BoxLayout(sidePanels, BoxLayout.Y_AXIS));
         sidePanels.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         sidePanels.add(projectView);
-        sidePanels.add(roomView);
+        desktop.add(roomToolBar, BorderLayout.WEST);
         desktop.add(sidePanels,BorderLayout.EAST);
     }
 
-    private void initialize(){    actionManager = new ActionManager();
+    private void initialize(){actionManager = new ActionManager();
 
         tabPaneModel = new TabPaneModel();
         tabPane = new TabPane(tabPaneModel);
@@ -67,10 +68,10 @@ public class MainFrame extends JFrame implements ISubscriber {
         kit = Toolkit.getDefaultToolkit();
         menu = new MyMenuBar(actionManager);
         toolBar = new MyToolBar(actionManager);
+        roomToolBar = new RoomToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
         projectView = new ProjectView();
-        desktop =new JPanel();
-        roomView= new RoomView();
+        desktop =new JPanel(new BorderLayout());
         ApplicationFramework.getInstance().getMessageGenerator().registerSubscriber(this);
 
     }

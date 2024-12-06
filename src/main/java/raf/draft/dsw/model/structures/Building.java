@@ -42,11 +42,6 @@ public class Building extends DraftNodeComposite implements IPublisher {
         super.removeChild(child);
     }
 
-    @Override
-    public void display() {
-        super.display();
-    }
-
 
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {

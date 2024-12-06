@@ -102,7 +102,8 @@ public class DraftTreeImplementation implements DraftTree{
                 MainFrame.getInstance().getTabPaneModel().setProject(null);
                 project.getParent().removeChild(project);
             }
-        }
+        }else item.getDraftNode().getParent().removeChild(item.getDraftNode());
+
         item.removeFromParent();
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);

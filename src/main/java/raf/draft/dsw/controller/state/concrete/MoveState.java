@@ -20,12 +20,18 @@ public class MoveState implements State {
     }
 
     @Override
-    public void handleMouseDrag(RoomView roomView, MouseEvent mouseEvent) {
+    public void handleMouseDrag(RoomView roomView, Point point) {
 
     }
 
     @Override
-    public void mousePressed(MouseEvent mouseEvent) {
+    public void mousePressed(Point p) {
 
     }
+
+    @Override
+    public void mouseReleased(RoomView roomView, Point p) {
+
+    }
+
 }

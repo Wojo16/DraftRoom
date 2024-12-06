@@ -13,34 +13,39 @@ import java.awt.event.MouseWheelListener;
 public class RoomListener extends MouseAdapter  {
 
     private RoomView roomView;
+
     public RoomListener(RoomView roomView) {
         this.roomView = roomView;
     }
-
-    @Override
-    public void mouseClicked(MouseEvent e) {
+    public Point calcuateScaledCord(Point p){
         Room room = roomView.getRoom();
         double scaleFactor = room.getScale();
         int scaledWidth = (int) (room.getDimX() * scaleFactor);
         int scaledHeight = (int) (room.getDimY() * scaleFactor);
         int translateX = (roomView.getWidth() - scaledWidth) / 2;
         int translateY = (roomView.getHeight() - scaledHeight) / 2;
-        int adjustedX = e.getX() - translateX;
-        int adjustedY = e.getY() - translateY;
+        int adjustedX = (int) p.getX() - translateX;
+        int adjustedY = (int) p.getY() - translateY;
 
         int logicalX = (int) (adjustedX / scaleFactor);
         int logicalY = (int) (adjustedY / scaleFactor);
-        MainFrame.getInstance().getProjectView().onMouseClick(roomView, new Point(logicalX, logicalY));
+        return new Point(logicalX, logicalY);
+    }
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        Room room = roomView.getRoom();
+
+        MainFrame.getInstance().getProjectView().onMouseClick(roomView, calcuateScaledCord(e.getPoint()));
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-        MainFrame.getInstance().getProjectView().onMousePresed(roomView,e);
+        MainFrame.getInstance().getProjectView().onMousePresed(roomView,calcuateScaledCord(e.getPoint()));
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        super.mouseReleased(e);
+        MainFrame.getInstance().getProjectView().onMouseReleased(roomView,calcuateScaledCord(e.getPoint()));
     }
 
     @Override
@@ -50,7 +55,7 @@ public class RoomListener extends MouseAdapter  {
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        MainFrame.getInstance().getProjectView().onMouseDrag(roomView,e);
+        MainFrame.getInstance().getProjectView().onMouseDrag(roomView,calcuateScaledCord(e.getPoint()));
     }
 
     @Override

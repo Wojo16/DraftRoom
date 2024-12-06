@@ -136,16 +136,11 @@ public class ProjectView extends JPanel implements ISubscriber {
         if(!room.isRoomsetted()) return;
         this.stateManager.setZoomState();
     }
-    public void onMouseDrag(RoomView roomView,MouseEvent e){
-        stateManager.getCurrent().handleMouseDrag(roomView,e);
+    public void onMouseDrag(RoomView roomView,Point p){
+        stateManager.getCurrent().handleMouseDrag(roomView,p);
     }
     public void onMouseWheel(RoomView roomView, double v) {
       stateManager.getCurrent().handleMouseWheel(roomView,v);
-    }
-
-    public void startRotateState() {
-        if(!room.isRoomsetted()) return;
-        this.stateManager.setRotateState();
     }
 
     public void startSelectState() {
@@ -165,7 +160,9 @@ public class ProjectView extends JPanel implements ISubscriber {
 
     public void startDeliteState() {
         if(!room.isRoomsetted()) return;
+        room.deleteSelected();
         this.stateManager.setDeleteState();
+
     }
 
     public void startEditState() {
@@ -178,7 +175,15 @@ public class ProjectView extends JPanel implements ISubscriber {
         this.stateManager.setMoveState();
     }
 
-    public void onMousePresed(RoomView roomView, MouseEvent e) {
-        stateManager.getCurrent().mousePressed(e);
+    public void onMousePresed(RoomView roomView, Point p) {
+        stateManager.getCurrent().mousePressed(p);
     }
+    public void onMouseReleased(RoomView roomView, Point  p) {
+        stateManager.getCurrent().mouseReleased(roomView, p);
+    }
+
+    public void startRotateState(int i) {
+        room.rotateElement(i);
+    }
+
 }

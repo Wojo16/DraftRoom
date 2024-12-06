@@ -13,15 +13,9 @@ public abstract class PainterElement {
     }
     public abstract void paint(Graphics g);
     protected  void applyTransform(Graphics2D g) {
-        AffineTransform transform = new AffineTransform();
-        //transform.translate(roomElement.getLocationX(), roomElement.getLocationY());
-        double scale = ((Room)(roomElement.getParent())).getScale();
-        //transform.scale(scale, scale);
-        //double centerX = roomElement.getDimensionX() / 2.0;
-        //double centerY = roomElement.getDimensionY() / 2.0;
-        //transform.rotate(Math.toRadians(roomElement.getRotation()), centerX, centerY);
-        g.transform(transform);
-
+        double rotateAngle = Math.toRadians(roomElement.getRotation()* 90);
+        AffineTransform rotation = AffineTransform.getRotateInstance(rotateAngle, roomElement.getLocationX() + (double) roomElement.getDimensionX() / 2, roomElement.getLocationY()+ (double) roomElement.getDimensionY() / 2);
+        g.transform(rotation);
     }
     
 }

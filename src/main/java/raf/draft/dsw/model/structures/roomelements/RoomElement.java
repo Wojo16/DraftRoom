@@ -17,6 +17,7 @@ public abstract class RoomElement extends Leaf implements Prototype {
     private int locationX,locationY;
     private int dimensionX, dimensionY;
     private List<Prototype> items = new ArrayList<>();
+    private boolean selected = false;
     private final int offset = 20;
 
     public RoomElement(DraftNode parent) {

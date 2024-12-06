@@ -4,16 +4,19 @@ import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.nodes.Leaf;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Flow;
 
 @Getter
@@ -27,6 +30,9 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private double initialScale = 1.0;
     private boolean roomsetted = false;
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+    private ArrayList<RoomElement> selectedElements = new ArrayList<>();
+    private Rectangle selectRectangle = new Rectangle();
+
 
     public Room(String ime,DraftNode parent) {
         super(ime,parent);
@@ -42,6 +48,14 @@ public class Room extends DraftNodeComposite implements IPublisher {
 
 
     }
+
+
+    public void setSelectRectangle(Rectangle selectRectangle) {
+        this.selectRectangle = selectRectangle;
+
+        notifySubscribers(new EventModel(EventType.SELECTRECTSET, null));
+    }
+
     public void setDimensions(int width, int height, int panelwidth1, int panelheight1) {
         this.dimX = width;
         this.dimY = height;
@@ -64,6 +78,24 @@ public class Room extends DraftNodeComposite implements IPublisher {
         this.scale = Math.max(min,Math.min(scale, max));
 
     }
+    public void deleteSelected(){
+        if(!selectedElements.isEmpty()) {
+            for (RoomElement r :selectedElements) {
+                if (getChildren().contains(r)) {
+                    DraftTreeItem treeItem = MainFrame.getInstance().getDraftTree().getTreeItem(r);
+                    MainFrame.getInstance().getDraftTree().removeChild(treeItem);
+                    this.removeChild(r);
+
+                }
+            }
+            selectedElements.clear();
+        }
+    }
+    @Override
+    public void removeChild(DraftNode child) {
+        super.removeChild(child);
+        notifySubscribers(new EventModel(EventType.DELETEDELEMENT, null));
+    }
 
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {
@@ -80,5 +112,17 @@ public class Room extends DraftNodeComposite implements IPublisher {
       for(ISubscriber subscriber : subscribers){
           subscriber.update(value);
       }
+    }
+
+    public void rotateElement(int i){
+        if(!selectedElements.isEmpty()) {
+            for (RoomElement r :selectedElements) {
+                if (getChildren().contains(r)) {
+                  r.setRotation(r.getRotation()+i);
+                }
+            }
+
+            notifySubscribers(new EventModel(EventType.ROTATEELEMENTS, null));
+        }
     }
 }

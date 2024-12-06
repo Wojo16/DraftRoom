@@ -24,7 +24,8 @@ public class ActionManager {
     private EditStateAction editStateAction;
     private MoveStateAction moveStateAction;
     private ResizeStateAction resizeStateAction;
-    private RotateStateAction rotateStateAction;
+    private RotateLeftAction rotateLeftStateAction;
+    private RotateRightAction rotateRightStateAction;
     private SelectStateAction  selectStateAction;
     private ZoomStateAction zoomStateAction;
 
@@ -46,7 +47,8 @@ public class ActionManager {
         editStateAction = new EditStateAction();
         moveStateAction = new MoveStateAction();
         resizeStateAction = new ResizeStateAction();
-        rotateStateAction = new RotateStateAction();
+        rotateLeftStateAction = new RotateLeftAction();
+        rotateRightStateAction = new RotateRightAction();
         zoomStateAction = new ZoomStateAction();
     }
 }

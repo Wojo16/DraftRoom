@@ -1,7 +1,11 @@
 package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
@@ -10,8 +14,22 @@ public class DeleteState implements State {
 
 
     @Override
-    public void onMouseClick(Point point, RoomView roomView) {
+    public void onMouseClick(Point p, RoomView roomView) {
 
+        for(DraftNode dr: roomView.getRoom().getChildren()){
+            int locx =((RoomElement)dr).getLocationX();
+            int locy =((RoomElement)dr).getLocationY();
+            int dimx =((RoomElement)dr).getDimensionX();
+            int dimy =((RoomElement)dr).getDimensionY();
+            if (p.getX() >= locx && p.getX() <= locx + dimx &&
+                    p.getY() >= locy && p.getY() <= locy + dimy) {
+                System.out.println(dr);
+                DraftTreeItem treeItem = MainFrame.getInstance().getDraftTree().getTreeItem(dr);
+                MainFrame.getInstance().getDraftTree().removeChild(treeItem);
+                roomView.getPainterList().remove(dr);
+                return;
+            }
+        }
     }
 
     @Override
@@ -20,12 +38,19 @@ public class DeleteState implements State {
     }
 
     @Override
-    public void handleMouseDrag(RoomView roomView, MouseEvent mouseEvent) {
+    public void handleMouseDrag(RoomView roomView, Point point) {
 
     }
 
     @Override
-    public void mousePressed(MouseEvent mouseEvent) {
+    public void mousePressed(Point p) {
 
     }
+
+    @Override
+    public void mouseReleased(RoomView roomView, Point p) {
+
+    }
+
+
 }

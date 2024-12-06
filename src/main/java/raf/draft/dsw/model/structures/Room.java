@@ -32,6 +32,8 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     private ArrayList<RoomElement> selectedElements = new ArrayList<>();
     private Rectangle selectRectangle = new Rectangle();
+    private int offsetX = 0; // Horizontalni pomak sobe
+    private int offsetY = 0; // Vertikalni pomak sobe
 
 
     public Room(String ime,DraftNode parent) {

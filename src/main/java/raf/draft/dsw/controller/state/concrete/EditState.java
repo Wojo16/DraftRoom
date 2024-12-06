@@ -75,7 +75,7 @@ public class EditState implements State {
     }
 
     @Override
-    public void mousePressed(Point p) {
+    public void mousePressed(RoomView roomView,Point p) {
 
     }
 

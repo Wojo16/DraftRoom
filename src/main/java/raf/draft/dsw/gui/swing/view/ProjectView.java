@@ -176,7 +176,7 @@ public class ProjectView extends JPanel implements ISubscriber {
     }
 
     public void onMousePresed(RoomView roomView, Point p) {
-        stateManager.getCurrent().mousePressed(p);
+        stateManager.getCurrent().mousePressed(roomView,p);
     }
     public void onMouseReleased(RoomView roomView, Point  p) {
         stateManager.getCurrent().mouseReleased(roomView, p);

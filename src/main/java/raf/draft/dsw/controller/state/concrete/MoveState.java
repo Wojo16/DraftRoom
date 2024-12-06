@@ -1,14 +1,22 @@
 package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.RoomView;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
 
+import static java.awt.geom.Path2D.intersects;
+import static java.awt.geom.Rectangle2D.intersect;
+
 public class MoveState implements State {
 
-
+    private Point initialMousePoint; // Početna tačka miša
+    private boolean isDraggingRoom; // Da li korisnik pomera sobu ili elemente
     @Override
     public void onMouseClick(Point point, RoomView roomView) {
 
@@ -22,16 +30,101 @@ public class MoveState implements State {
     @Override
     public void handleMouseDrag(RoomView roomView, Point point) {
 
+        if (isDraggingRoom) {
+            moveRoom(roomView, point);
+        } else {
+            moveSelectedElements(roomView, point);
+            System.out.println("vuce");
+        }
+        roomView.repaint(); // Live iscrtavanje
+    }
+
+    private void moveSelectedElements(RoomView roomView, Point p) {
+        int deltaX = p.x - initialMousePoint.x;
+        int deltaY = p.y - initialMousePoint.y;
+
+        for (RoomElement element : roomView.getRoom().getSelectedElements()) {
+            element.setLocationX(element.getLocationX() + deltaX);
+            element.setLocationY(element.getLocationY() + deltaY);
+            snapToRoomEdges(element, roomView.getRoom());
+        }
+
+        initialMousePoint = p;
+    }
+    private void snapToRoomEdges(RoomElement element, Room room) {
+        int margin = 15; // Margina za lepljenje povecanja na 15px
+        int roomWidth = room.getDimX();
+        int roomHeight = room.getDimY();
+        if (element.getLocationX() < margin) {
+            element.setLocationX(0);
+        }
+        if (element.getLocationX() + element.getDimensionX() > roomWidth - margin) {
+            element.setLocationX(roomWidth - element.getDimensionX());
+        }
+        if (element.getLocationY() < margin) {
+            element.setLocationY(0);
+        }
+        if (element.getLocationY() + element.getDimensionY() > roomHeight - margin) {
+            element.setLocationY(roomHeight - element.getDimensionY());
+        }
+    }
+
+    private void moveRoom(RoomView roomView, Point p) {
+        int deltaX = p.x - initialMousePoint.x;
+        int deltaY = p.y - initialMousePoint.y;
+
+        roomView.getRoom().setOffsetX(roomView.getRoom().getOffsetX() + deltaX);
+        roomView.getRoom().setOffsetY(roomView.getRoom().getOffsetY() + deltaY);
+
+        initialMousePoint = p;
     }
 
     @Override
-    public void mousePressed(Point p) {
-
+    public void mousePressed(RoomView roomView,Point p) {
+        System.out.println("kliknuto");
+        isDraggingRoom = roomView.getRoom().getSelectedElements().isEmpty(); // Pomeramo sobu
+        initialMousePoint = p; // Postavljamo početnu tačku
+        for (RoomElement element : roomView.getRoom().getSelectedElements()) {
+            element.setInitialPosition();
+        }
     }
 
     @Override
     public void mouseReleased(RoomView roomView, Point p) {
+        if (!isDraggingRoom) {
+            // Proveri sudar sa drugim elementima
+            if (hasCollision(roomView)) {
+                // Resetuj na početnu poziciju
+                resetSelectedElements(roomView);
+                ApplicationFramework.getInstance().getMessageGenerator()
+                        .generateError("Elementi se seku, akcija poništena!");
+            }
+        }
+        initialMousePoint = null;
+        isDraggingRoom = false;
+    }
+    private boolean hasCollision(RoomView roomView) {
+        for (RoomElement selected : roomView.getRoom().getSelectedElements()) {
+            for (DraftNode dn: roomView.getRoom().getChildren()) {
+                RoomElement other = (RoomElement) dn;
+                if (selected != other && intersect(selected, other)) {
+                    return true; // Sudar postoji
+                }
+            }
+        }
+        return false;
+    }
 
+    private boolean intersect(RoomElement a, RoomElement b) {
+        return a.getLocationX() < b.getLocationX() + b.getDimensionX() &&
+                a.getLocationX() + a.getDimensionX() > b.getLocationX() &&
+                a.getLocationY() < b.getLocationY() + b.getDimensionY() &&
+                a.getLocationY() + a.getDimensionY() > b.getLocationY();
+    }
+    private void resetSelectedElements(RoomView roomView) {
+        for (RoomElement element : roomView.getRoom().getSelectedElements()) {
+            element.resetToInitialPosition();
+        }
     }
 
 }

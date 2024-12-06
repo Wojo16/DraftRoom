@@ -58,13 +58,14 @@ public class SelectState implements State {
     }
 
     @Override
-    public void mousePressed(Point p) {
+    public void mousePressed(RoomView roomView,Point p) {
         startPoint = p;
         selectionRectangle = new Rectangle();
     }
 
     @Override
     public void mouseReleased(RoomView roomView, Point p) {
+        roomView.getRoom().getSelectedElements().clear();
         for(DraftNode dr: roomView.getRoom().getChildren()){
 
             ((RoomElement) dr).setSelected(false);

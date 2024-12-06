@@ -10,7 +10,6 @@ public class ZoomState implements State {
 
     @Override
     public void onMouseClick(Point point, RoomView roomView) {
-        System.out.println("ZoomState.onMouseClick");
     }
 
     @Override
@@ -31,7 +30,7 @@ public class ZoomState implements State {
     }
 
     @Override
-    public void mousePressed(Point p) {
+    public void mousePressed(RoomView roomView,Point p) {
 
     }
 

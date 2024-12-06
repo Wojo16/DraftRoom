@@ -10,7 +10,7 @@ public interface State {
     void onMouseClick(Point point, RoomView roomView);
     void handleMouseWheel(RoomView roomView,double location);
     void handleMouseDrag(RoomView roomView,Point point);
-    void mousePressed(Point p);
+    void mousePressed(RoomView roomView,Point p);
     void mouseReleased(RoomView roomView, Point p);
 
 }

@@ -30,7 +30,7 @@ public class AddState implements State {
         Room room = roomView.getRoom();
         DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(room);
         element = ElementFactory.getRoomElement(comboBox.getSelectedItem().toString(),room);
-        MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
+
 
 
 
@@ -43,9 +43,11 @@ public class AddState implements State {
             int width = Integer.parseInt(widths);
             element.setDimensionX(width);
             element.setDimensionY(height);
+            MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         }catch (NumberFormatException ex) {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("Err");
         }
+
         roomView.refreshlist();
         roomView.repaint();
 
@@ -62,7 +64,7 @@ public class AddState implements State {
     }
 
     @Override
-    public void mousePressed(Point p) {
+    public void mousePressed(RoomView roomView,Point p) {
 
     }
 

@@ -19,7 +19,18 @@ public abstract class RoomElement extends Leaf implements Prototype {
     private List<Prototype> items = new ArrayList<>();
     private boolean selected = false;
     private final int offset = 20;
+    private int initialLocationX;
+    private int initialLocationY;
+    public void setInitialPosition() {
+        this.initialLocationX = this.locationX;
+        this.initialLocationY = this.locationY;
+    }
 
+    // Resetovanje na početnu poziciju
+    public void resetToInitialPosition() {
+        this.locationX = this.initialLocationX;
+        this.locationY = this.initialLocationY;
+    }
     public RoomElement(DraftNode parent) {
         super(""+ RoomElement.counter(),parent);
     }

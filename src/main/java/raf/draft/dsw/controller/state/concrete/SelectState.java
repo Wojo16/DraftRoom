@@ -11,6 +11,7 @@ import java.awt.event.MouseEvent;
 
 public class SelectState implements State {
     private Rectangle selectionRectangle = null;
+    private Rectangle  checkRectangle = null;
     private Point startPoint = null;
 
     @Override
@@ -21,10 +22,10 @@ public class SelectState implements State {
         }
         roomView.getRoom().getSelectedElements().clear();
         for(DraftNode dr: roomView.getRoom().getChildren()){
-            int locx =((RoomElement)dr).getLocationX();
-            int locy =((RoomElement)dr).getLocationY();
-            int dimx =((RoomElement)dr).getDimensionX();
-            int dimy =((RoomElement)dr).getDimensionY();
+            int locx =((RoomElement)dr).getLocationXinCm();
+            int locy =((RoomElement)dr).getLocationYinCm();
+            int dimx =((RoomElement)dr).getDimensionXinCm();
+            int dimy =((RoomElement)dr).getDimensionYinCm();
             if (p.getX() >= locx && p.getX() <= locx + dimx &&
                     p.getY() >= locy && p.getY() <= locy + dimy) {
                 System.out.println("Kliknuli ste na element na poziciji: " +
@@ -52,7 +53,8 @@ public class SelectState implements State {
         int y = Math.min(startPoint.y, endPoint.y);
         int width = Math.abs(startPoint.x - endPoint.x);
         int height = Math.abs(startPoint.y - endPoint.y);
-        selectionRectangle.setBounds(x, y, width, height);
+        checkRectangle.setBounds(x, y, width, height);
+        selectionRectangle.setBounds((int) (x*roomView.getRoom().getScaleCmToPx()), (int) (y*roomView.getRoom().getScaleCmToPx()), (int) (width*roomView.getRoom().getScaleCmToPx()), (int) (height*roomView.getRoom().getScaleCmToPx()));
 
         roomView.getRoom().setSelectRectangle(selectionRectangle);
     }
@@ -61,6 +63,7 @@ public class SelectState implements State {
     public void mousePressed(RoomView roomView,Point p) {
         startPoint = p;
         selectionRectangle = new Rectangle();
+        checkRectangle = new Rectangle();
     }
 
     @Override
@@ -71,19 +74,20 @@ public class SelectState implements State {
             ((RoomElement) dr).setSelected(false);
         }
         for(DraftNode dr: roomView.getRoom().getChildren()){
-            int locx =((RoomElement)dr).getLocationX();
-            int locy =((RoomElement)dr).getLocationY();
-            int dimx =((RoomElement)dr).getDimensionX();
-            int dimy =((RoomElement)dr).getDimensionY();
+            int locx =((RoomElement)dr).getLocationXinCm();
+            int locy =((RoomElement)dr).getLocationYinCm();
+            int dimx =((RoomElement)dr).getDimensionXinCm();
+            int dimy =((RoomElement)dr).getDimensionYinCm();
             Rectangle elementBounds = new Rectangle(locx, locy, dimx, dimy);
 
             // Provera da li pravougaonik selekcije sadrži ili se preklapa sa elementom
-            if (selectionRectangle.intersects(elementBounds)) {
+            if (checkRectangle.intersects(elementBounds)) {
                 ((RoomElement) dr).setSelected(true);
                 roomView.getRoom().getSelectedElements().add((RoomElement) dr);
             }
         }
         selectionRectangle = null;
+        checkRectangle = null;
         roomView.getRoom().setSelectRectangle(selectionRectangle);
         System.out.println(roomView.getRoom().getSelectedElements());
 

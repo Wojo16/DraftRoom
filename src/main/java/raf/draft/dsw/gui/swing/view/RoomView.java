@@ -71,13 +71,14 @@ public class RoomView extends JPanel  implements ISubscriber {
         Graphics2D g2d = (Graphics2D) g;
         AffineTransform predhodna = g2d.getTransform();
         double scaleFactor = room.getScale();
-        int scaleddWidth = (int)(room.getDimX()*scaleFactor);
-        int scaleddHeight = (int)(room.getDimY()*scaleFactor);
+        double pxscale = room.getScaleCmToPx();
+        int scaleddWidth = (int)(room.getDimX()*scaleFactor*pxscale);
+        int scaleddHeight = (int)(room.getDimY()*scaleFactor*pxscale);
         int translateX = (getWidth()-scaleddWidth)/2;
         int translateY = (getHeight() -scaleddHeight)/2;
         g2d.translate(translateX, translateY);
         g2d.scale(scaleFactor, scaleFactor);
-        g2d.drawRect(0, 0, room.getDimX(), room.getDimY());
+        g2d.drawRect(0, 0, (int) (room.getDimX()*pxscale), (int) (room.getDimY()*pxscale));
         if(room.getSelectRectangle()!=null){
             g2d.setColor(new Color(0, 120, 215, 50)); // Svetlo plava boja sa transparentnošću
             g2d.fill(room.getSelectRectangle());
@@ -92,6 +93,7 @@ public class RoomView extends JPanel  implements ISubscriber {
     @Override
     public void update(Object value) {
      refreshlist();
+     repaint();
     }
 
 

@@ -16,8 +16,6 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Flow;
 
 @Getter
 @Setter
@@ -29,6 +27,7 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private double scale = 1.0;
     private double initialScale = 1.0;
     private boolean roomsetted = false;
+    private double scaleCmToPx;
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     private ArrayList<RoomElement> selectedElements = new ArrayList<>();
     private Rectangle selectRectangle = new Rectangle();
@@ -61,9 +60,10 @@ public class Room extends DraftNodeComposite implements IPublisher {
     public void setDimensions(int width, int height, int panelwidth1, int panelheight1) {
         this.dimX = width;
         this.dimY = height;
-        this.scale = calculateScale(panelwidth1,panelheight1);
+        this.scale = 1;
         this.initialScale = scale;
         this.roomsetted = true;
+        this.scaleCmToPx = calculateScale(panelwidth1,panelheight1);
         notifySubscribers(new EventModel(EventType.DIMENSIONSET, null));
 
     }

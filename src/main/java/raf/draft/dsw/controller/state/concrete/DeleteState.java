@@ -17,10 +17,12 @@ public class DeleteState implements State {
     public void onMouseClick(Point p, RoomView roomView) {
 
         for(DraftNode dr: roomView.getRoom().getChildren()){
-            int locx =((RoomElement)dr).getLocationX();
-            int locy =((RoomElement)dr).getLocationY();
-            int dimx =((RoomElement)dr).getDimensionX();
-            int dimy =((RoomElement)dr).getDimensionY();
+            int locx =((RoomElement)dr).getLocationXinCm();
+            int locy =((RoomElement)dr).getLocationYinCm();
+            int dimx =((RoomElement)dr).getDimensionXinCm();
+            int dimy =((RoomElement)dr).getDimensionYinCm();
+
+
             if (p.getX() >= locx && p.getX() <= locx + dimx &&
                     p.getY() >= locy && p.getY() <= locy + dimy) {
                 System.out.println(dr);

@@ -29,8 +29,8 @@ public class ResizeState implements State {
             int deltaX = point.x - initialMousePoint.x;
             int deltaY = point.y - initialMousePoint.y;
 
-            resizingElement.setDimensionX(Math.max(10, resizingElement.getDimensionX() + deltaX));
-            resizingElement.setDimensionY(Math.max(10, resizingElement.getDimensionY() + deltaY));
+            resizingElement.setDimensionX(Math.max(10, resizingElement.getDimensionXinCm() + deltaX));
+            resizingElement.setDimensionY(Math.max(10, resizingElement.getDimensionYinCm() + deltaY));
 
             roomView.repaint();
 
@@ -54,8 +54,8 @@ public class ResizeState implements State {
 
     private boolean isInResizeZone(RoomElement element, Point p) {
         int resizeMargin = 20; // Veličina resize zone
-        int x = element.getLocationX() + element.getDimensionX() - resizeMargin;
-        int y = element.getLocationY() + element.getDimensionY() - resizeMargin;
+        int x = element.getLocationXinCm() + element.getDimensionXinCm() - resizeMargin;
+        int y = element.getLocationYinCm() + element.getDimensionYinCm() - resizeMargin;
 
         return (p.x >= x && p.x <= x + resizeMargin) &&
                 (p.y >= y && p.y <= y + resizeMargin);

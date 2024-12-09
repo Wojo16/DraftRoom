@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.Leaf;
+import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -15,6 +16,8 @@ public abstract class RoomElement extends Leaf implements Prototype {
     private static int counter =0;
     private int rotation; //0 to 3
     private int locationX,locationY;
+    private int locationXinCm, locationYinCm;
+    private int dimensionXinCm, dimensionYinCm;
     private int dimensionX, dimensionY;
     private List<Prototype> items = new ArrayList<>();
     private boolean selected = false;
@@ -38,10 +41,10 @@ public abstract class RoomElement extends Leaf implements Prototype {
     public RoomElement(RoomElement source) {
         super(source.getIme(),source.getParent());
         this.rotation = source.getRotation();
-        this.locationX = source.getLocationX();
-        this.locationY = source.getLocationY();
-        this.dimensionX = source.getDimensionX();
-        this.dimensionY = source.getDimensionY();
+        this.locationX = source.getLocationXinCm();
+        this.locationY = source.getLocationYinCm();
+        this.dimensionX = source.getDimensionXinCm();
+        this.dimensionY = source.getDimensionYinCm();
     }
 
     /*
@@ -67,4 +70,35 @@ public abstract class RoomElement extends Leaf implements Prototype {
     }
     public abstract Prototype clone();
 
+    public int getLocationX() {
+        return (int)(this.locationX*((Room)getParent()).getScaleCmToPx());
+    }
+
+    public int getLocationY() {
+        return (int)(this.locationY*((Room)getParent()).getScaleCmToPx());
+    }
+
+    public int getDimensionX() {
+        return (int)(this.dimensionX*((Room)getParent()).getScaleCmToPx());
+    }
+
+    public int getDimensionY() {
+        return (int)(this.dimensionY*((Room)getParent()).getScaleCmToPx());
+    }
+
+    public int getLocationXinCm() {
+        return locationX;
+    }
+
+    public int getLocationYinCm() {
+        return locationY;
+    }
+
+    public int getDimensionXinCm() {
+        return dimensionX;
+    }
+
+    public int getDimensionYinCm() {
+        return dimensionY;
+    }
 }

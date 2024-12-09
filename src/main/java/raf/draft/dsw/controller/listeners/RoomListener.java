@@ -18,18 +18,32 @@ public class RoomListener extends MouseAdapter  {
         this.roomView = roomView;
     }
     public Point calcuateScaledCord(Point p){
+
+//        Room room = roomView.getRoom();
+//        double scalepx =roomView.getRoom().getScaleCmToPx();
+//        double scaleFactor = room.getScale();
+//        int scaledWidth = (int) (room.getDimX() * scaleFactor*scalepx);
+//        int scaledHeight = (int) (room.getDimY() * scaleFactor*scalepx);
+//        int translateX = (roomView.getWidth() - scaledWidth) / 2;
+//        int translateY = (roomView.getHeight() - scaledHeight) / 2;
+//        int adjustedX = (int) p.getX() - translateX;
+//        int adjustedY = (int) p.getY() - translateY;
+//
+//        int logicalX = (int) (adjustedX / scaleFactor/scalepx);
+//        int logicalY = (int) (adjustedY / scaleFactor/scalepx);
+//        return new Point(logicalX, logicalY);
         Room room = roomView.getRoom();
         double scaleFactor = room.getScale();
-        int scaledWidth = (int) (room.getDimX() * scaleFactor);
-        int scaledHeight = (int) (room.getDimY() * scaleFactor);
-        int translateX = (roomView.getWidth() - scaledWidth) / 2;
-        int translateY = (roomView.getHeight() - scaledHeight) / 2;
-        int adjustedX = (int) p.getX() - translateX;
-        int adjustedY = (int) p.getY() - translateY;
+        double pxRatio = room.getScaleCmToPx();
 
-        int logicalX = (int) (adjustedX / scaleFactor);
-        int logicalY = (int) (adjustedY / scaleFactor);
-        return new Point(logicalX, logicalY);
+        // translation to center
+        int translateX = (roomView.getWidth() - (int) (room.getDimX() * pxRatio * scaleFactor)) / 2;
+        int translateY = (roomView.getHeight() - (int) (room.getDimY() * pxRatio * scaleFactor)) / 2;
+
+        // scaling and translation
+        int adjustedX = (int) (((p.getX() - translateX) / (scaleFactor)) / room.getScaleCmToPx());
+        int adjustedY = (int) (((p.getY() - translateY) / (scaleFactor)) / room.getScaleCmToPx());
+        return new Point(adjustedX, adjustedY);
     }
     @Override
     public void mouseClicked(MouseEvent e) {

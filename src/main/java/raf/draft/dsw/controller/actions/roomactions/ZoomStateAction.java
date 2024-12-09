@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 public class ZoomStateAction extends AbstractRoomAction {
     public ZoomStateAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/RotateIcon.png"));
+        putValue(SMALL_ICON, loadIcon("/images/ZoomIcon.png"));
         putValue(NAME, "Zoom");
         putValue(SHORT_DESCRIPTION, "Zoom");
     }

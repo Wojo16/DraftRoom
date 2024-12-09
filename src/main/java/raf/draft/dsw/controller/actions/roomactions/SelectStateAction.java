@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 public class SelectStateAction extends AbstractRoomAction {
     public SelectStateAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/RotateIcon.png"));
+        putValue(SMALL_ICON, loadIcon("/images/SelectIcon.png"));
         putValue(NAME, "Select");
         putValue(SHORT_DESCRIPTION, "Select");
     }

@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 public class RotateRightAction extends AbstractRoomAction {
     public RotateRightAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/RotateIcon.png"));
+        putValue(SMALL_ICON, loadIcon("/images/Rotate2Icon.png"));
         putValue(NAME, "Rotate Left");
         putValue(SHORT_DESCRIPTION, "Rotate Left");
     }

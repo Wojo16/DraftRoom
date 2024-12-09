@@ -13,7 +13,6 @@ public class BedPainterElement extends PainterElement {
 
     @Override
     public void paint(Graphics g) {
-
         Graphics2D g2d = (Graphics2D) g;
         AffineTransform original = g2d.getTransform();
         applyTransform(g2d);
@@ -40,6 +39,5 @@ public class BedPainterElement extends PainterElement {
         g2d.setColor(Color.BLACK);
         g2d.setStroke(new BasicStroke(1));
         g2d.setTransform(original);
-
     }
 }

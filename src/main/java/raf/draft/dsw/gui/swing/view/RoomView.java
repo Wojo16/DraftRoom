@@ -5,9 +5,7 @@ import lombok.Setter;
 import raf.draft.dsw.controller.listeners.RoomListener;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
-import raf.draft.dsw.gui.swing.view.painters.BedPainterElement;
-import raf.draft.dsw.gui.swing.view.painters.DoorPainterElement;
-import raf.draft.dsw.gui.swing.view.painters.PainterElement;
+import raf.draft.dsw.gui.swing.view.painters.*;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Room;
@@ -53,20 +51,19 @@ public class RoomView extends JPanel  implements ISubscriber {
             for(DraftNode element: this.room.getChildren()){
                 if(element instanceof Bed bed) painterList.add(new BedPainterElement(bed));
                 if(element instanceof Door door) painterList.add(new DoorPainterElement(door));
-                if(element instanceof Sink sink) painterList.add(new BedPainterElement(sink));
-                if(element instanceof Wardrobe wardrobe) painterList.add(new BedPainterElement(wardrobe));
-                if(element instanceof Table table) painterList.add(new BedPainterElement(table));
-                if(element instanceof Toilet toilet) painterList.add(new BedPainterElement(toilet));
-                if(element instanceof WashingMachine washingMachine) painterList.add(new BedPainterElement(washingMachine));
-                if(element instanceof Bath bath) painterList.add(new BedPainterElement(bath));
-                if(element instanceof Boiler boiler) painterList.add(new BedPainterElement(boiler));
+                if(element instanceof Sink sink) painterList.add(new SinkPainterElement(sink));
+                if(element instanceof Wardrobe wardrobe) painterList.add(new WardrobePainterElement(wardrobe));
+                if(element instanceof Table table) painterList.add(new TablePainterElement(table));
+                if(element instanceof Toilet toilet) painterList.add(new ToiletPainterElement(toilet));
+                if(element instanceof WashingMachine washingMachine) painterList.add(new WashingMachinePainterElement(washingMachine));
+                if(element instanceof Bath bath) painterList.add(new BathPainterElement(bath));
+                if(element instanceof Boiler boiler) painterList.add(new BoilerPainterElement(boiler));
             }
             repaint();
 
     }
     @Override
     protected void paintComponent(Graphics g) {
-
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
         AffineTransform predhodna = g2d.getTransform();

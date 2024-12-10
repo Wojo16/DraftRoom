@@ -191,13 +191,13 @@ public class ProjectView extends JPanel implements ISubscriber {
         if(room.getSelectedElements().isEmpty()){
             stateManager.setCopyPasteState();
         }else{
-        //   room.copySelectedElements();
+             room.copySelectedElements();
         }
 
 
     }
 
     public void startPasteState() {
-        //room.pasteSelectedElements();
+        room.pasteSelectedElements();
     }
 }

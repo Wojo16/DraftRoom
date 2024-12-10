@@ -4,16 +4,15 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Bath extends RoomElement {
     public Bath(Bath source) {
-        super(source.getParent());
+        super(source);
     }
 
     public Bath( DraftNode parent) {
-        super(parent);
+        super("Bath",parent);
     }
 
     @Override
     public Prototype clone() {
         return new Bath(this);
     }
-
 }

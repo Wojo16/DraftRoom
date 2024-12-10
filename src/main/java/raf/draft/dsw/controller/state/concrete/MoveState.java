@@ -121,7 +121,7 @@ public class MoveState implements State {
                 resetSelectedElements(roomView);
                 roomView.repaint();
                 ApplicationFramework.getInstance().getMessageGenerator()
-                        .generateError("Elementi se seku, akcija poništena!");
+                        .generateError("sekuseelementi");
             }
         }
         initialMousePoint = null;

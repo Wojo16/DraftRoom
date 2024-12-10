@@ -29,7 +29,7 @@ public class BoilerPainterElement extends PainterElement {
         g2d.drawLine(xStart, yEnd, xEnd, yStart);
 
         if (roomElement.isSelected()) {
-            g2d.setColor(Color.gray);
+            g2d.setColor(new Color(102, 178, 255));
             float[] dashPattern = {10, 5};
             g2d.setStroke(new BasicStroke(
                     1,

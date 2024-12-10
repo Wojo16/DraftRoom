@@ -37,6 +37,8 @@ public class DoorPainterElement extends PainterElement {
             g2d.drawRect(roomElement.getLocationX() -4, roomElement.getLocationY() -4,
                     roomElement.getDimensionX() + 8, roomElement.getDimensionY() + 8);
         }
+        g2d.setColor(Color.BLACK);
+        g2d.setStroke(new BasicStroke(1));
         g2d.setTransform(original);
 
     }

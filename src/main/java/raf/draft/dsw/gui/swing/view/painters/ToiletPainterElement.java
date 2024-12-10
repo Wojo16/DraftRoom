@@ -32,7 +32,7 @@ public class ToiletPainterElement extends PainterElement {
         int circleY = arcY + arcHeight / 2 - circleDiameter / 2;
         g2d.drawOval(circleX, circleY, circleDiameter, circleDiameter);
         if (roomElement.isSelected()) {
-            g2d.setColor(Color.gray);
+            g2d.setColor(new Color(102, 178, 255));
             float[] dashPattern = {10, 5};
             g2d.setStroke(new BasicStroke(
                     1,

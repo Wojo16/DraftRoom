@@ -11,6 +11,7 @@ import raf.draft.dsw.model.events.EventType;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.nodes.Leaf;
+import raf.draft.dsw.model.structures.roomelements.Prototype;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
@@ -30,9 +31,8 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private double scaleCmToPx;
     private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
     private ArrayList<RoomElement> selectedElements = new ArrayList<>();
+    private ArrayList<RoomElement> copyedElements = new ArrayList<>();
     private Rectangle selectRectangle = new Rectangle();
-    private int offsetX = 0; // Horizontalni pomak sobe
-    private int offsetY = 0; // Vertikalni pomak sobe
 
 
     public Room(String ime,DraftNode parent) {
@@ -126,5 +126,39 @@ public class Room extends DraftNodeComposite implements IPublisher {
 
             notifySubscribers(new EventModel(EventType.ROTATEELEMENTS, null));
         }
+    }
+
+    public void copySelectedElements() {
+        copyedElements.clear();
+        copyedElements.addAll(selectedElements);
+        System.out.println(copyedElements);
+    }
+
+    public void pasteSelectedElements() {
+
+        for(RoomElement element : copyedElements) {
+            Prototype cloned = element.clone();
+            RoomElement clonedElement = (RoomElement) cloned;
+            int offsetX = element.getDimensionXinCm() / 10, offsetY = element.getDimensionYinCm() / 10;
+            if(element.getLocationXinCm() + element.getDimensionXinCm() + offsetX > dimX) {
+                offsetX *= -1;
+                if(element.getLocationXinCm() + offsetX < 0) // try opposite offset or set to x=0
+                    clonedElement.setLocationX(0);
+                else clonedElement.setLocationX(element.getLocationXinCm() + offsetX);
+            }else clonedElement.setLocationX(element.getLocationXinCm() + offsetX);
+            if(element.getLocationYinCm() + element.getDimensionYinCm() + offsetY > dimY) {
+                offsetY *= -1;
+                if(element.getLocationYinCm() + offsetY < 0)
+                    clonedElement.setLocationY(0);
+                else clonedElement.setLocationX(element.getLocationYinCm() + offsetY);
+            }
+
+            clonedElement.setLocationY(element.getLocationYinCm() + offsetY);
+            DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(this);
+            MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, clonedElement);
+
+        }
+        System.out.println(super.getChildren());
+        notifySubscribers(null);
     }
 }

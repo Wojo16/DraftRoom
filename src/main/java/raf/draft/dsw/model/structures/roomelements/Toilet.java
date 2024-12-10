@@ -4,15 +4,15 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Toilet extends RoomElement {
     public Toilet(DraftNode parent) {
-        super( parent);
+        super( "Toilet",parent);
     }
 
     public Toilet(Toilet source) {
-        super(source.getParent());
+        super(source);
     }
 
     @Override
-    public Prototype clone() {
+    public RoomElement clone() {
         return new Toilet(this);
     }
 }

@@ -7,16 +7,16 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
-public class CopyPasteStateAction extends AbstractRoomAction {
-    public CopyPasteStateAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
+public class PasteStateAction extends AbstractRoomAction {
+    public PasteStateAction() {
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/CopyPasteIcon.png"));
-        putValue(NAME, "Copy/Paste");
-        putValue(SHORT_DESCRIPTION, "Copy/Paste");
+        putValue(NAME, "Paste");
+        putValue(SHORT_DESCRIPTION, "Paste");
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        MainFrame.getInstance().getProjectView().startCopyPasteState();
+        MainFrame.getInstance().getProjectView().startPasteState();
     }
 }

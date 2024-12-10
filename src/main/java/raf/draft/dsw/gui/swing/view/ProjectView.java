@@ -155,6 +155,7 @@ public class ProjectView extends JPanel implements ISubscriber {
 
     public void startCopyPasteState() {
         if(!room.isRoomsetted()) return;
+
         this.stateManager.setCopyPasteState();
     }
 
@@ -186,4 +187,17 @@ public class ProjectView extends JPanel implements ISubscriber {
         room.rotateElement(i);
     }
 
+    public void startCopyState() {
+        if(room.getSelectedElements().isEmpty()){
+            stateManager.setCopyPasteState();
+        }else{
+        //   room.copySelectedElements();
+        }
+
+
+    }
+
+    public void startPasteState() {
+        //room.pasteSelectedElements();
+    }
 }

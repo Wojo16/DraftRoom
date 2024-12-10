@@ -23,7 +23,7 @@ public class BedPainterElement extends PainterElement {
         int pillowY = roomElement.getLocationY(); // Jastuk na vrhu kreveta
         g2d.drawRect(pillowX, pillowY, pillowWidth, pillowHeight);
         if(roomElement.isSelected()){
-            g2d.setColor(Color.gray); // Boja selekcije
+            g2d.setColor(Color.blue); // Boja selekcije
             float[] dashPattern = {10, 5}; // 10 piksela crta, 5 piksela razmak
             g2d.setStroke(new BasicStroke(
                     1,                      // Debljina linije

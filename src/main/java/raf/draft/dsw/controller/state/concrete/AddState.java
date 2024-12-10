@@ -30,10 +30,6 @@ public class AddState implements State {
         Room room = roomView.getRoom();
         DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(room);
         element = ElementFactory.getRoomElement(comboBox.getSelectedItem().toString(),room);
-
-
-
-
         element.setLocationX(p.x);
         element.setLocationY(p.y);
         String widths = JOptionPane.showInputDialog("Unesite sirinu elementa");

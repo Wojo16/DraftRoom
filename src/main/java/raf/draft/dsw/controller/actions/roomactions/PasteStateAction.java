@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 public class PasteStateAction extends AbstractRoomAction {
     public PasteStateAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/CopyPasteIcon.png"));
+        putValue(SMALL_ICON, loadIcon("/images/PasteIcon.png"));
         putValue(NAME, "Paste");
         putValue(SHORT_DESCRIPTION, "Paste");
     }

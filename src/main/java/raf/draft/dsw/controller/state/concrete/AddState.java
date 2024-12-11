@@ -41,7 +41,7 @@ public class AddState implements State {
             element.setDimensionY(height);
             MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         }catch (NumberFormatException ex) {
-            ApplicationFramework.getInstance().getMessageGenerator().generateError("wrong");
+            ApplicationFramework.getInstance().getMessageGenerator().generateError("addstategreska");
         }
 
         roomView.refreshlist();

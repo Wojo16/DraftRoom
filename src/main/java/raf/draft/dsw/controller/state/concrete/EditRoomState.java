@@ -22,7 +22,7 @@ public class EditRoomState implements State {
         int width = Integer.parseInt(widths);
         roomView.getRoom().setDimensions(width,height,roomView.getWidth(),roomView.getHeight());
     }catch (NumberFormatException ex) {
-        ApplicationFramework.getInstance().getMessageGenerator().generateError("Err");
+        ApplicationFramework.getInstance().getMessageGenerator().generateError("greskasoba");
     }
     }
 

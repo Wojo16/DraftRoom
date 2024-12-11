@@ -391,3 +391,17 @@ Nepoznata greška.
 Nepoznata greška.
 Nepoznata greška.
 Nepoznata greška.
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Autor moze biti dodat samo za projekat
+Selektujte cvor
+Nepoznata greška.
+Nisu unete dimenzije sobe
+Nisu unete dimenzije sobe
+Nepoznata greška.
+Nisu unete dimenzije elementa

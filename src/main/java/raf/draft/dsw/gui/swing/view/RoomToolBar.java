@@ -14,7 +14,6 @@ public class RoomToolBar extends JToolBar {
         add(actionManager.getCopyStateAction());
         add(actionManager.getPasteStateAction());
         add(actionManager.getDeleteStateAction());
-        add(actionManager.getEditRoomStateAction());
         add(actionManager.getEditStateAction());
         add(actionManager.getMoveStateAction());
         add(actionManager.getResizeStateAction());

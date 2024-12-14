@@ -411,3 +411,8 @@ Selektujte jedan element
 Selektujte jedan element
 Selektujte jedan element
 Nepoznata greška.
+Nisu unete dimenzije sobe
+Selektujte jedan element
+Selektujte jedan element
+Nepoznata greška.
+Nepoznata greška.

@@ -23,6 +23,8 @@ import java.util.ArrayList;
 public class Room extends DraftNodeComposite implements IPublisher {
     Icon icon ;
     Color color;
+    private int locX =0;
+    private int locY =0;
     private int dimX;
     private int dimY;
     private double scale = 1.0;

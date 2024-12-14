@@ -75,7 +75,7 @@ public class RoomView extends JPanel  implements ISubscriber {
         int translateY = (getHeight() -scaleddHeight)/2;
         g2d.translate(translateX, translateY);
         g2d.scale(scaleFactor, scaleFactor);
-        g2d.drawRect(0, 0, (int) (room.getDimX()*pxscale), (int) (room.getDimY()*pxscale));
+        g2d.drawRect((int) (room.getLocX()*pxscale), (int) (room.getLocY()*pxscale), (int) (room.getDimX()*pxscale), (int) (room.getDimY()*pxscale));
         if(room.getSelectRectangle()!=null){
             g2d.setColor(new Color(0, 120, 215, 50)); // Svetlo plava boja sa transparentnošću
             g2d.fill(room.getSelectRectangle());

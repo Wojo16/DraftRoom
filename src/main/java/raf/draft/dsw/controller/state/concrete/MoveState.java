@@ -78,27 +78,13 @@ public class MoveState implements State {
     private void moveRoom(RoomView roomView, Point p) {
         deltaX = p.x - initialMousePoint.x;
         deltaY = p.y - initialMousePoint.y;
-        boolean sticked = false;
-        for (DraftNode el : roomView.getRoom().getChildren()) {
-            RoomElement element = (RoomElement) el;
-            Room room = roomView.getRoom();
-            int roomWidth = room.getDimX();
-            int roomHeight = room.getDimY();
-
+        roomView.getRoom().setLocX((roomView.getRoom().getLocX() + deltaX));
+        roomView.getRoom().setLocY( (roomView.getRoom().getLocY()+ deltaY));
+        for(DraftNode dn : roomView.getRoom().getChildren()) {
+            RoomElement element = (RoomElement) dn;
             element.setLocationX(element.getLocationXinCm() + deltaX);
             element.setLocationY(element.getLocationYinCm() + deltaY);
-            if (element.getLocationX() < 0) {
-                element.setLocationX(0);
-            }
-            if (element.getLocationX() + element.getDimensionX() > roomWidth*room.getScaleCmToPx()) {
-                element.setLocationX((roomWidth - element.getDimensionXinCm()));
-            }
-            if (element.getLocationY() < 0) {
-                element.setLocationY(0);
-            }
-            if (element.getLocationY() + element.getDimensionY() > roomHeight *room.getScaleCmToPx()) {
-                element.setLocationY((roomHeight - element.getDimensionYinCm()));
-            }
+
         }
         initialMousePoint = p;
     }

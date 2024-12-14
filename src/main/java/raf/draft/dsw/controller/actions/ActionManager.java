@@ -20,7 +20,6 @@ public class ActionManager {
     private AddStateAction addStateAction;
     private CopyStateAction copyStateAction;
     private DeleteStateAction deleteStateAction;
-    private EditRoomStateAction editRoomStateAction;
     private EditStateAction editStateAction;
     private MoveStateAction moveStateAction;
     private ResizeStateAction resizeStateAction;
@@ -44,7 +43,6 @@ public class ActionManager {
         selectStateAction = new SelectStateAction();
         copyStateAction = new CopyStateAction();
         deleteStateAction = new DeleteStateAction();
-        editRoomStateAction = new EditRoomStateAction();
         editStateAction = new EditStateAction();
         moveStateAction = new MoveStateAction();
         resizeStateAction = new ResizeStateAction();

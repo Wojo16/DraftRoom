@@ -405,3 +405,9 @@ Nisu unete dimenzije sobe
 Nisu unete dimenzije sobe
 Nepoznata greška.
 Nisu unete dimenzije elementa
+Nepoznata greška.
+Selektujte jedan element
+Selektujte jedan element
+Selektujte jedan element
+Selektujte jedan element
+Nepoznata greška.

@@ -82,6 +82,10 @@ public class MessageGenerator implements IPublisher {
                 content= "Nisu unete dimenzije elementa";
                 type= "GRESKA";
                 break;
+            case "Selectujte jedan element":
+                content= "Selektujte jedan element";
+                type= "GRESKA";
+                break;
             default:
                 content = "Nepoznata greška.";
                 type= "GRESKA";

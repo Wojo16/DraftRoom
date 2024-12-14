@@ -70,6 +70,22 @@ public class MessageGenerator implements IPublisher {
                 content= "Autor moze biti dodat samo za projekat";
                 type= "GRESKA";
                 break;
+            case "sekuseelementi":
+                content= "Ne mozete staviti element na element";
+                type= "GRESKA";
+                break;
+            case "greskasoba":
+                content= "Nisu unete dimenzije sobe";
+                type= "GRESKA";
+                break;
+            case "addstategreska":
+                content= "Nisu unete dimenzije elementa";
+                type= "GRESKA";
+                break;
+            case "Selectujte jedan element":
+                content= "Selektujte jedan element";
+                type= "GRESKA";
+                break;
             default:
                 content = "Nepoznata greška.";
                 type= "GRESKA";

@@ -24,7 +24,6 @@ public class ResizeState implements State {
 
     @Override
     public void handleMouseDrag(RoomView roomView, Point point) {
-        System.out.println("dosloo");
         if (resizingElement != null) {
             int deltaX = point.x - initialMousePoint.x;
             int deltaY = point.y - initialMousePoint.y;

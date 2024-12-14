@@ -15,6 +15,7 @@ import static java.awt.geom.Rectangle2D.intersect;
 
 public class MoveState implements State {
 
+    int deltaY, deltaX;
     private Point initialMousePoint; // Početna tačka miša
     private boolean isDraggingRoom; // Da li korisnik pomera sobu ili elemente
     @Override
@@ -40,48 +41,70 @@ public class MoveState implements State {
     }
 
     private void moveSelectedElements(RoomView roomView, Point p) {
-        int deltaX = p.x - initialMousePoint.x;
-        int deltaY = p.y - initialMousePoint.y;
+        deltaX = p.x - initialMousePoint.x;
+        deltaY = p.y - initialMousePoint.y;
 
         for (RoomElement element : roomView.getRoom().getSelectedElements()) {
-            element.setLocationX(element.getLocationX() + deltaX);
-            element.setLocationY(element.getLocationY() + deltaY);
+            element.setLocationX(element.getLocationXinCm() + deltaX);
+            element.setLocationY(element.getLocationYinCm() + deltaY);
             snapToRoomEdges(element, roomView.getRoom());
         }
 
         initialMousePoint = p;
     }
     private void snapToRoomEdges(RoomElement element, Room room) {
-        int margin = 15; // Margina za lepljenje povecanja na 15px
+        int margin = 10; // Margina za lepljenje
         int roomWidth = room.getDimX();
         int roomHeight = room.getDimY();
         if (element.getLocationX() < margin) {
+            if(deltaX>0) {return;}
             element.setLocationX(0);
         }
-        if (element.getLocationX() + element.getDimensionX() > roomWidth - margin) {
-            element.setLocationX(roomWidth - element.getDimensionX());
+        if (element.getLocationX() + element.getDimensionX() > roomWidth*room.getScaleCmToPx() - margin) {
+            if(deltaX<0) {return;}
+            element.setLocationX((roomWidth - element.getDimensionXinCm()));
         }
         if (element.getLocationY() < margin) {
+            if(deltaY>0){ return ;}
             element.setLocationY(0);
+
         }
-        if (element.getLocationY() + element.getDimensionY() > roomHeight - margin) {
-            element.setLocationY(roomHeight - element.getDimensionY());
+        if (element.getLocationY() + element.getDimensionY() > roomHeight *room.getScaleCmToPx()- margin) {
+            if(deltaY<0){ return;}
+            element.setLocationY((roomHeight - element.getDimensionYinCm()));
         }
     }
 
     private void moveRoom(RoomView roomView, Point p) {
-        int deltaX = p.x - initialMousePoint.x;
-        int deltaY = p.y - initialMousePoint.y;
+        deltaX = p.x - initialMousePoint.x;
+        deltaY = p.y - initialMousePoint.y;
+        boolean sticked = false;
+        for (DraftNode el : roomView.getRoom().getChildren()) {
+            RoomElement element = (RoomElement) el;
+            Room room = roomView.getRoom();
+            int roomWidth = room.getDimX();
+            int roomHeight = room.getDimY();
 
-        roomView.getRoom().setOffsetX(roomView.getRoom().getOffsetX() + deltaX);
-        roomView.getRoom().setOffsetY(roomView.getRoom().getOffsetY() + deltaY);
-
+            element.setLocationX(element.getLocationXinCm() + deltaX);
+            element.setLocationY(element.getLocationYinCm() + deltaY);
+            if (element.getLocationX() < 0) {
+                element.setLocationX(0);
+            }
+            if (element.getLocationX() + element.getDimensionX() > roomWidth*room.getScaleCmToPx()) {
+                element.setLocationX((roomWidth - element.getDimensionXinCm()));
+            }
+            if (element.getLocationY() < 0) {
+                element.setLocationY(0);
+            }
+            if (element.getLocationY() + element.getDimensionY() > roomHeight *room.getScaleCmToPx()) {
+                element.setLocationY((roomHeight - element.getDimensionYinCm()));
+            }
+        }
         initialMousePoint = p;
     }
 
     @Override
     public void mousePressed(RoomView roomView,Point p) {
-        System.out.println("kliknuto");
         isDraggingRoom = roomView.getRoom().getSelectedElements().isEmpty(); // Pomeramo sobu
         initialMousePoint = p; // Postavljamo početnu tačku
         for (RoomElement element : roomView.getRoom().getSelectedElements()) {
@@ -96,8 +119,9 @@ public class MoveState implements State {
             if (hasCollision(roomView)) {
                 // Resetuj na početnu poziciju
                 resetSelectedElements(roomView);
+                roomView.repaint();
                 ApplicationFramework.getInstance().getMessageGenerator()
-                        .generateError("Elementi se seku, akcija poništena!");
+                        .generateError("sekuseelementi");
             }
         }
         initialMousePoint = null;

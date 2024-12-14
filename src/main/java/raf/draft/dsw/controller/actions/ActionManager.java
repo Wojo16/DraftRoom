@@ -18,7 +18,7 @@ public class ActionManager {
     private ChangePath changePathAction;
     private NameAction nameAction;
     private AddStateAction addStateAction;
-    private CopyPasteStateAction copyPasteStateAction;
+    private CopyStateAction copyStateAction;
     private DeleteStateAction deleteStateAction;
     private EditRoomStateAction editRoomStateAction;
     private EditStateAction editStateAction;
@@ -28,6 +28,7 @@ public class ActionManager {
     private RotateRightAction rotateRightStateAction;
     private SelectStateAction  selectStateAction;
     private ZoomStateAction zoomStateAction;
+    private PasteStateAction pasteStateAction;
 
     public ActionManager() {
         exitAction = new ExitAction();
@@ -41,7 +42,7 @@ public class ActionManager {
         nameAction = new NameAction();
         addStateAction = new AddStateAction();
         selectStateAction = new SelectStateAction();
-        copyPasteStateAction = new CopyPasteStateAction();
+        copyStateAction = new CopyStateAction();
         deleteStateAction = new DeleteStateAction();
         editRoomStateAction = new EditRoomStateAction();
         editStateAction = new EditStateAction();
@@ -50,5 +51,7 @@ public class ActionManager {
         rotateLeftStateAction = new RotateLeftAction();
         rotateRightStateAction = new RotateRightAction();
         zoomStateAction = new ZoomStateAction();
+        pasteStateAction= new PasteStateAction();
+
     }
 }

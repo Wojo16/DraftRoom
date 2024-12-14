@@ -4,11 +4,11 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Wardrobe extends RoomElement {
     public Wardrobe( DraftNode parent) {
-        super( parent);
+        super("Wardrobe", parent);
     }
 
     public Wardrobe(Wardrobe source ) {
-        super(source.getParent());
+        super(source);
     }
 
     @Override

@@ -6,7 +6,6 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.Leaf;
 import raf.draft.dsw.model.structures.Room;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +13,7 @@ import java.util.List;
 @Setter
 public abstract class RoomElement extends Leaf implements Prototype {
     private static int counter =0;
+    private  int cloneCounter=0;
     private int rotation; //0 to 3
     private int locationX,locationY;
     private int locationXinCm, locationYinCm;
@@ -24,6 +24,7 @@ public abstract class RoomElement extends Leaf implements Prototype {
     private final int offset = 20;
     private int initialLocationX;
     private int initialLocationY;
+
     public void setInitialPosition() {
         this.initialLocationX = this.locationX;
         this.initialLocationY = this.locationY;
@@ -34,12 +35,13 @@ public abstract class RoomElement extends Leaf implements Prototype {
         this.locationX = this.initialLocationX;
         this.locationY = this.initialLocationY;
     }
-    public RoomElement(DraftNode parent) {
-        super(""+ RoomElement.counter(),parent);
+    public RoomElement(String s,DraftNode parent) {
+        super(s+" "+ RoomElement.counter(),parent);
+
     }
 
     public RoomElement(RoomElement source) {
-        super(source.getIme(),source.getParent());
+        super(source.getIme()+" clone("+source.cloneCount()+")",source.getParent());
         this.rotation = source.getRotation();
         this.locationX = source.getLocationXinCm();
         this.locationY = source.getLocationYinCm();
@@ -47,28 +49,21 @@ public abstract class RoomElement extends Leaf implements Prototype {
         this.dimensionY = source.getDimensionYinCm();
     }
 
-    /*
-    public void copySelectedItems() {
-        List<Prototype> newItems = new ArrayList<>();
-        for (Prototype item : items) {
-            Prototype copiedItem = item.clone();
-            if (copiedItem instanceof Bed) {
-                Bed bed = (Bed) copiedItem;
-                bed.setX(bed.getX() + offset);
-                bed.setY(bed.getY() + offset);
-                newItems.add(bed);
-            } else if (copiedItem instanceof Wardrobe) {
-                //
-            }
-        }
-        items.addAll(newItems); // Dodajemo nove kopije u listu
-        repaint();
-    }*/
 
     public static int counter(){
         return counter++;
     }
-    public abstract Prototype clone();
+    public int cloneCount(){
+        return cloneCounter++;
+    }
+    @Override
+    public Prototype clone() {
+        try {
+            return (RoomElement) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError("Clone not supported"); // Ovo neće biti pozvano
+        }
+    }
 
     public int getLocationX() {
         return (int)(this.locationX*((Room)getParent()).getScaleCmToPx());

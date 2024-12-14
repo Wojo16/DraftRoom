@@ -4,11 +4,11 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Sink extends RoomElement {
     public Sink(Sink source) {
-        super(source.getParent());
+        super(source);
     }
 
     public Sink( DraftNode parent) {
-        super( parent);
+        super("Sink",parent);
     }
 
     @Override

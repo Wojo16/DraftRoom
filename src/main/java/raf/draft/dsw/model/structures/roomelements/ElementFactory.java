@@ -15,7 +15,7 @@ public class ElementFactory {
             case "table" -> new Table(parent);
             case "toilet" -> new Toilet(parent);
             case "wardrobe" -> new Wardrobe(parent);
-            case "washingmachine" -> new WashingMachine(parent);
+            case "washing machine" -> new WashingMachine(parent);
             default -> throw new IllegalArgumentException("Unknown node type: "+type);
         };
     }

@@ -6,13 +6,16 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 @Getter@Setter
 public class Bed extends RoomElement {
+    int cloneCounter;
     public Bed(DraftNode parent) {
-        super(parent);
+        super("Bed",parent);
+        cloneCounter=0;
     }
 
     public Bed(Bed source) {
-        super( source.getParent());
+        super(source);
     }
+
 
     @Override
     public Prototype clone() {

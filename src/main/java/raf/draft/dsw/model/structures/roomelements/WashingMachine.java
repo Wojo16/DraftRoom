@@ -4,11 +4,11 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class WashingMachine extends RoomElement {
     public WashingMachine( DraftNode parent) {
-        super( parent);
+        super("Washing Machine",parent);
     }
 
     public WashingMachine(WashingMachine source) {
-        super(source.getParent());
+        super(source);
     }
 
     @Override

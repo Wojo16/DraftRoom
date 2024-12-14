@@ -24,13 +24,15 @@ public class ToiletPainterElement extends PainterElement {
         int arcY = roomElement.getLocationY() + rectHeight;
         int arcWidth = rectWidth;
         int arcHeight = rectHeight;
-        g2d.drawArc(arcX, arcY, arcWidth, arcHeight, 180, 180);
+        g2d.drawArc(arcX,arcY,arcWidth,arcHeight, 180, 180);
+        g2d.drawLine(roomElement.getLocationX(),roomElement.getLocationY()+ roomElement.getDimensionY()/2,roomElement.getLocationX(),roomElement.getLocationY()+3*rectHeight/2);
+        g2d.drawLine(roomElement.getLocationX()+rectWidth,roomElement.getLocationY()+ roomElement.getDimensionY()/2,roomElement.getLocationX()+rectWidth,roomElement.getLocationY()+3*rectHeight/2);
         int circleDiameter = rectWidth / 3;
         int circleX = centerX - circleDiameter / 2;
         int circleY = arcY + arcHeight / 2 - circleDiameter / 2;
         g2d.drawOval(circleX, circleY, circleDiameter, circleDiameter);
         if (roomElement.isSelected()) {
-            g2d.setColor(Color.gray);
+            g2d.setColor(new Color(102, 178, 255));
             float[] dashPattern = {10, 5};
             g2d.setStroke(new BasicStroke(
                     1,

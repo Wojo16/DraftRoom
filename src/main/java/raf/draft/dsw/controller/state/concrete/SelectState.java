@@ -28,8 +28,6 @@ public class SelectState implements State {
             int dimy =((RoomElement)dr).getDimensionYinCm();
             if (p.getX() >= locx && p.getX() <= locx + dimx &&
                     p.getY() >= locy && p.getY() <= locy + dimy) {
-                System.out.println("Kliknuli ste na element na poziciji: " +
-                        "x=" + locx + ", y=" + locy);
                 ((RoomElement) dr).setSelected(true);
                 roomView.getRoom().getSelectedElements().add((RoomElement) dr);
                 return;

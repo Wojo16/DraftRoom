@@ -4,11 +4,11 @@ import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Table extends RoomElement {
     public Table(DraftNode parent) {
-        super( parent);
+        super("Table", parent);
     }
 
     public Table(Table source) {
-        super(source.getParent());
+        super(source);
     }
 
     @Override

@@ -416,3 +416,30 @@ Selektujte jedan element
 Selektujte jedan element
 Nepoznata greška.
 Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nisu unete dimenzije elementa
+Nepoznata greška.
+Ne mozete dodati sobu u sobu
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element preko elementa
+Ne mozete dodati element preko elementa
+Nisu unete dimenzije elementa
+Ne mozete dodati element van sobe
+Ne mozete dodati element preko elementa
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Ne mozete staviti element na element

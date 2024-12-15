@@ -7,6 +7,7 @@ import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
 import raf.draft.dsw.gui.swing.view.painters.BedPainterElement;
 import raf.draft.dsw.gui.swing.view.painters.PainterElement;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.roomelements.Bath;
 import raf.draft.dsw.model.structures.roomelements.Bed;
@@ -19,14 +20,12 @@ import java.awt.event.MouseEvent;
 
 public class AddState implements State {
     private RoomElement element;
-    private String ime;
     @Override
     public void onMouseClick(Point p, RoomView roomView) {
 
         JComboBox<String> comboBox = new JComboBox<>(new String[]{"Bed","Door" ,"Bath", "Boiler","Sink","Table","Toilet","Wardrobe","Washing Machine"});
         JPanel jpane = new JPanel(new BorderLayout());
-        jpane.add(comboBox);
-        int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        jpane.add(comboBox);int result = JOptionPane.showConfirmDialog(null,jpane, "Element", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
         Room room = roomView.getRoom();
         DraftTreeItem roomTreeItem = MainFrame.getInstance().getDraftTree().getTreeItem(room);
         element = ElementFactory.getRoomElement(comboBox.getSelectedItem().toString(),room);
@@ -39,14 +38,35 @@ public class AddState implements State {
             int width = Integer.parseInt(widths);
             element.setDimensionX(width);
             element.setDimensionY(height);
+            if(!isElementInsideRoom(element,room)){
+                ApplicationFramework.getInstance().getMessageGenerator().generateError("Elementnotinroom");
+                return;
+            }
+            for(DraftNode dn :room.getChildren()){
+                RoomElement elementi = (RoomElement) dn;
+                if(elementsOverlap(element,elementi)){
+                    ApplicationFramework.getInstance().getMessageGenerator().generateError("Elementonelement");
+                    return;
+                }
+            }
             MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         }catch (NumberFormatException ex) {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("addstategreska");
         }
 
-        roomView.refreshlist();
-        roomView.repaint();
+        room.notifySubscribers(null);
 
+    }
+    private boolean elementsOverlap(RoomElement e1, RoomElement e2) {
+        return !(e1.getLocationX() + e1.getDimensionX() <= e2.getLocationX() ||
+                e2.getLocationX() + e2.getDimensionX() <= e1.getLocationX() ||
+                e1.getLocationY() + e1.getDimensionY() <= e2.getLocationY() ||
+                e2.getLocationY() + e2.getDimensionY() <= e1.getLocationY());
+    }private boolean isElementInsideRoom(RoomElement element, Room room) {
+        return element.getLocationXinCm() >= room.getLocX() &&
+                element.getLocationYinCm() >= room.getLocY() &&
+                element.getLocationXinCm() + element.getDimensionXinCm() <= room.getLocX() + room.getDimX() &&
+                element.getLocationYinCm() + element.getDimensionYinCm() <= room.getLocY() + room.getDimY();
     }
 
     @Override

@@ -86,6 +86,14 @@ public class MessageGenerator implements IPublisher {
                 content= "Selektujte jedan element";
                 type= "GRESKA";
                 break;
+            case "Elementonelement":
+                content= "Ne mozete dodati element preko elementa";
+                type= "GRESKA";
+                break;
+            case "Elementnotinroom":
+                content= "Ne mozete dodati element van sobe";
+                type= "GRESKA";
+                break;
             default:
                 content = "Nepoznata greška.";
                 type= "GRESKA";

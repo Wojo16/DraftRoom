@@ -35,9 +35,8 @@ public class MoveState implements State {
             moveRoom(roomView, point);
         } else {
             moveSelectedElements(roomView, point);
-            System.out.println("vuce");
         }
-        roomView.repaint(); // Live iscrtavanje
+        roomView.repaint();
     }
 
     private void moveSelectedElements(RoomView roomView, Point p) {

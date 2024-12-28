@@ -16,11 +16,12 @@ public class ApplicationFramework {
    private static ApplicationFramework instance;
    protected DraftRoomRepository draftRoomRepository;
    protected MessageGenerator messageGenerator;
+   protected GUI gui;
     private  ApplicationFramework(){
 
     }
-    public void initialize(DraftRoomRepository draftRoomRepository){
-        //tabPublisher = new TabPublisher();
+    public void initialize(GUI gui,DraftRoomRepository draftRoomRepository){
+        this.gui = gui;
         messageGenerator = new MessageGenerator();
         Logger consoleLogger = LoggerFactory.createLogger("CONSOLE");
         Logger fileLogger = LoggerFactory.createLogger("FILE");
@@ -32,7 +33,9 @@ public class ApplicationFramework {
 
 
     }
-
+public void run(){
+        gui.start();
+}
     public static ApplicationFramework getInstance() {
         if(instance == null) instance = new ApplicationFramework();
         return instance;

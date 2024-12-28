@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.implementation.ResizeCommand;
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.MainFrame;
@@ -11,6 +12,7 @@ import java.awt.event.MouseEvent;
 
 public class ResizeState implements State {
     private RoomElement resizingElement; private Point initialMousePoint;
+    int orgX,orgY;
 
     @Override
     public void onMouseClick(Point point, RoomView roomView) {
@@ -43,12 +45,16 @@ public class ResizeState implements State {
         ApplicationFramework.getInstance().getMessageGenerator().generateError("Selectujte jedan element");
         return;
     }
+
     resizingElement = roomView.getRoom().getSelectedElements().getFirst();
         if (isInResizeZone(resizingElement, p)) {
             initialMousePoint = p;
         } else {
             resizingElement = null;
+            return;
         }
+        orgX =resizingElement.getDimensionXinCm();
+        orgY = resizingElement.getDimensionYinCm();
     }
 
     private boolean isInResizeZone(RoomElement element, Point p) {
@@ -63,7 +69,9 @@ public class ResizeState implements State {
 
     @Override
     public void mouseReleased(RoomView roomView, Point p) {
-
+        if(resizingElement == null)return;
+        ResizeCommand resizeCommand = new ResizeCommand(resizingElement.getDimensionXinCm(), resizingElement.getDimensionYinCm(),orgX, orgY,resizingElement,roomView );
+        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(resizeCommand);
     }
 
 

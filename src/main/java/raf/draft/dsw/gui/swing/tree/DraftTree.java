@@ -6,6 +6,8 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
+import java.awt.*;
+
 public interface DraftTree {
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     void addChild(DraftTreeItem parent);
@@ -14,4 +16,6 @@ public interface DraftTree {
     void renameNode(DraftTreeItem parent);
     DraftTreeItem getSelectedNode();
     DraftTreeItem getTreeItem(DraftNode draftNode);
+
+    DraftTreeView getTreeView();
 }

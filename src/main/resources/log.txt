@@ -443,3 +443,6 @@ Ne mozete dodati element preko elementa
 Ne mozete staviti element na element
 Ne mozete staviti element na element
 Ne mozete staviti element na element
+Ne mozete dodati projekat u projekat
+Nisu unete dimenzije sobe
+Nisu unete dimenzije sobe

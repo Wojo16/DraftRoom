@@ -8,6 +8,8 @@ import raf.draft.dsw.controller.actions.toolbaractions.*;
 @Setter
 @Getter
 public class ActionManager {
+    private DoAction doAction;
+    private UndoAction undoAction;
     private ExitAction exitAction;
     private AboutUsAction aboutUsAction;
     private NewProjectAction newProjectAction;
@@ -30,6 +32,8 @@ public class ActionManager {
     private PasteStateAction pasteStateAction;
 
     public ActionManager() {
+        undoAction = new UndoAction();
+        doAction = new DoAction();
         exitAction = new ExitAction();
         aboutUsAction = new AboutUsAction();
         newProjectAction = new NewProjectAction();

@@ -128,6 +128,11 @@ public class DraftTreeImplementation implements DraftTree{
         return findTreeItemRecursive(root, draftNode);
     }
 
+    @Override
+    public DraftTreeView getTreeView() {
+        return this.treeView;
+    }
+
     private DraftTreeItem findTreeItemRecursive(TreeNode currentNode, DraftNode targetNode) {
         if (currentNode instanceof DraftTreeItem treeItem) {
             if (treeItem.getDraftNode().equals(targetNode)) {

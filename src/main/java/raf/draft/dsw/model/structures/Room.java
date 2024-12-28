@@ -17,6 +17,7 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -118,9 +119,9 @@ public class Room extends DraftNodeComposite implements IPublisher {
       }
     }
 
-    public void rotateElement(int i){
-        if(!selectedElements.isEmpty()) {
-            for (RoomElement r :selectedElements) {
+    public void rotateElement(List<RoomElement> elements, int i){
+        if(!elements.isEmpty()) {
+            for (RoomElement r :elements) {
                 if (getChildren().contains(r)) {
                   r.setRotation(r.getRotation()+i);
                 }

@@ -2,8 +2,10 @@ package raf.draft.dsw.gui.swing.view;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.controller.commands.implementation.RotateCommand;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.controller.state.StateManager;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.events.EventModel;
 import raf.draft.dsw.model.events.EventType;
@@ -184,7 +186,8 @@ public class ProjectView extends JPanel implements ISubscriber {
     }
 
     public void startRotateState(int i) {
-        room.rotateElement(i);
+        RotateCommand rotateCommand = new RotateCommand(room,i);
+        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(rotateCommand);
     }
 
     public void startCopyState() {

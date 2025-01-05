@@ -14,6 +14,7 @@ public interface DraftTree {
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     void addChild(DraftTreeItem parent);
     void addChild(DraftTreeItem parent, DraftNode element );
+    DraftNode createChild(DraftNode parent);
     void removeChild(DraftTreeItem parent);
     void renameNode(DraftTreeItem parent);
     DraftTreeItem getSelectedNode();

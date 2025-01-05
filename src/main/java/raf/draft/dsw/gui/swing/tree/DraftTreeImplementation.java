@@ -26,7 +26,7 @@ public class DraftTreeImplementation implements DraftTree{
     private int brProject = 1;
     private int brBuilding = 1;
     private int brRoom = 1;
-    private DraftNode createChild(DraftNode parent){
+    public DraftNode createChild(DraftNode parent){
         String type="";
         String naziv="";
         if(parent == null)return null;
@@ -78,12 +78,21 @@ public class DraftTreeImplementation implements DraftTree{
 
     @Override
     public void addChild(DraftTreeItem parent, DraftNode element) {
-
-        parent.add(new DraftTreeItem(element));
-        parent.getDraftNode().addChild(element);
+        addRecursive(parent,element);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
+
+    private void addRecursive(DraftTreeItem parent, DraftNode element) {
+        DraftTreeItem parent1 = new DraftTreeItem(element);
+        parent.add(parent1);
+        if(element instanceof DraftNodeComposite){
+            for(DraftNode child : ((DraftNodeComposite)element).getChildren()){
+                addRecursive(parent1, child);
+            }
+        }
+    }
+
     @Override
     public void loadProject(Project project) {
         DraftTreeItem rootTreeItem = (DraftTreeItem) treeModel.getRoot();

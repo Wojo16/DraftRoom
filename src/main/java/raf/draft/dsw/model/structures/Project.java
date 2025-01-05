@@ -78,8 +78,6 @@ public class Project extends DraftNodeComposite implements IPublisher {
         }
     }
 
-
-
     @Override
     public void registerSubscriber(ISubscriber Isubscriber) {
           subscribers.add(Isubscriber);

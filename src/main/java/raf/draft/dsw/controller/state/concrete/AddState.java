@@ -52,13 +52,9 @@ public class AddState implements State {
             }
             AddCommand addCommand = new AddCommand(room,element);
             ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(addCommand);
-            MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         }catch (NumberFormatException ex) {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("addstategreska");
         }
-
-        room.notifySubscribers(null);
-
     }
     private boolean elementsOverlap(RoomElement e1, RoomElement e2) {
         return !(e1.getLocationX() + e1.getDimensionX() <= e2.getLocationX() ||

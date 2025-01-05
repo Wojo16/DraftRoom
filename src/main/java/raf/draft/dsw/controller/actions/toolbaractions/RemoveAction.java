@@ -1,8 +1,12 @@
 package raf.draft.dsw.controller.actions.toolbaractions;
 
+import raf.draft.dsw.controller.commands.implementation.AddCommand;
+import raf.draft.dsw.controller.commands.implementation.DeleteCommand;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
@@ -26,9 +30,7 @@ public class RemoveAction extends AbstractRoomAction{
         if((selected.getDraftNode() instanceof ProjectExplorer)){
             ApplicationFramework.getInstance().getMessageGenerator().generateError("NODE_CANNOT_BE_DELETED");
         }
-        MainFrame.getInstance().getDraftTree().removeChild(selected);
-        //ApplicationFramework.getInstance().getTabPublisher().notifyObservers("Selected Node",selected.getDraftNode());
-
-
+        DeleteCommand deleteCommand = new DeleteCommand(selected.getDraftNode(), (DraftNodeComposite) selected.getDraftNode().getParent());
+        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(deleteCommand);
     }
 }

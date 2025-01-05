@@ -15,12 +15,6 @@ public class DeleteCommand extends Command {
     private List<DraftNode> children;
     private DraftNodeComposite parent;
 
-    public DeleteCommand(DraftNode child){
-        this.children = new ArrayList<DraftNode>();
-        this.children.add(child);
-        this.parent = (DraftNodeComposite) child.getParent();
-    }
-
     public DeleteCommand(DraftNode child, DraftNodeComposite parent) {
         this.children = new ArrayList<>();
         this.children.add(child);
@@ -37,7 +31,6 @@ public class DeleteCommand extends Command {
         for(DraftNode child : children){
             DraftTreeItem tmp = MainFrame.getInstance().getDraftTree().getTreeItem(child);
             MainFrame.getInstance().getDraftTree().removeChild(tmp);
-            parent.removeChild(child);
         }
     }
     @Override

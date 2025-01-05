@@ -30,9 +30,6 @@ public class DeleteState implements State {
                 System.out.println(dr);
                 DeleteCommand deleteCommand = new DeleteCommand(dr, roomView.getRoom());
                 ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(deleteCommand);
-                DraftTreeItem treeItem = MainFrame.getInstance().getDraftTree().getTreeItem(dr);
-                MainFrame.getInstance().getDraftTree().removeChild(treeItem);
-                roomView.getPainterList().remove(dr);
                 return;
             }
         }

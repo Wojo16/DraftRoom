@@ -145,7 +145,7 @@ public class Room extends DraftNodeComposite implements IPublisher {
     public void copySelectedElements() {
         copyedElements.clear();
         copyedElements.addAll(selectedElements);
-        System.out.println(copyedElements);
+        //System.out.println(copyedElements);
     }
 
     public void pasteSelectedElements() {

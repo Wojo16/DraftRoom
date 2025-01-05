@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.implementation.AddCommand;
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
@@ -49,6 +50,8 @@ public class AddState implements State {
                     return;
                 }
             }
+            AddCommand addCommand = new AddCommand(room,element);
+            ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(addCommand);
             MainFrame.getInstance().getDraftTree().addChild(roomTreeItem, element);
         }catch (NumberFormatException ex) {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("addstategreska");

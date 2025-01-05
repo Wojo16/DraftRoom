@@ -1,6 +1,8 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.implementation.DeleteCommand;
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
@@ -26,6 +28,8 @@ public class DeleteState implements State {
             if (p.getX() >= locx && p.getX() <= locx + dimx &&
                     p.getY() >= locy && p.getY() <= locy + dimy) {
                 System.out.println(dr);
+                DeleteCommand deleteCommand = new DeleteCommand(dr, roomView.getRoom());
+                ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(deleteCommand);
                 DraftTreeItem treeItem = MainFrame.getInstance().getDraftTree().getTreeItem(dr);
                 MainFrame.getInstance().getDraftTree().removeChild(treeItem);
                 roomView.getPainterList().remove(dr);

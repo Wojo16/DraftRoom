@@ -77,7 +77,7 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     @Override
-    public void addChild(DraftTreeItem parent, RoomElement element) {
+    public void addChild(DraftTreeItem parent, DraftNode element) {
 
         parent.add(new DraftTreeItem(element));
         parent.getDraftNode().addChild(element);

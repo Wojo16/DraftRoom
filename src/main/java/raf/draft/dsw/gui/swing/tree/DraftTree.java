@@ -13,7 +13,7 @@ import java.awt.*;
 public interface DraftTree {
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
     void addChild(DraftTreeItem parent);
-    void addChild(DraftTreeItem parent, RoomElement element );
+    void addChild(DraftTreeItem parent, DraftNode element );
     void removeChild(DraftTreeItem parent);
     void renameNode(DraftTreeItem parent);
     DraftTreeItem getSelectedNode();

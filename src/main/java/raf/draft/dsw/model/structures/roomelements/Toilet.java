@@ -6,7 +6,9 @@ public class Toilet extends RoomElement {
     public Toilet(DraftNode parent) {
         super( "Toilet",parent);
     }
-
+    public Toilet(){
+        super();
+    }
     public Toilet(Toilet source) {
         super(source);
     }

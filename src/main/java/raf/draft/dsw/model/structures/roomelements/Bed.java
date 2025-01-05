@@ -16,6 +16,9 @@ public class Bed extends RoomElement {
         super(source);
     }
 
+    public Bed() {
+        super();
+    }
 
     @Override
     public Prototype clone() {

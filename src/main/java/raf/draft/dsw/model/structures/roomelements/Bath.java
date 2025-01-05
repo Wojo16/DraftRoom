@@ -6,7 +6,9 @@ public class Bath extends RoomElement {
     public Bath(Bath source) {
         super(source);
     }
-
+    public Bath(){
+        super();
+    }
     public Bath( DraftNode parent) {
         super("Bath",parent);
     }

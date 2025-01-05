@@ -1,5 +1,6 @@
 package raf.draft.dsw.model.structures;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
@@ -12,19 +13,29 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Getter
+@Setter
 public class Project extends DraftNodeComposite implements IPublisher {
     private String ime;
     private String autor;
     private String putanja;
-    private final List<ISubscriber> subscribers = new ArrayList<>();
-
+    @JsonIgnore Boolean projectChanged;
+    @JsonIgnore private final List<ISubscriber> subscribers = new ArrayList<>();
+    public Project() {
+        super(null, null);
+        this.autor = null;
+        this.putanja = null;
+        this.projectChanged = true;
+    }
     public Project(String ime, DraftNode parent) {
         super(ime, parent);
         this.ime = ime;
         this.autor = "/";
         this.putanja = "/";
-
+        this.projectChanged = true;
+    }
+    public void appliedChange(){
+        this.projectChanged = true;
     }
     public void setIme(String newName){
         this.ime = newName;
@@ -34,11 +45,8 @@ public class Project extends DraftNodeComposite implements IPublisher {
         this.autor = author;
         notifySubscribers(new EventModel(EventType.PROJECT_AUTHOR, author));
     }
-    public Project(String ime, DraftNode parent, List<DraftNode> children) {
 
-        super(ime, parent, children);
-    }
-
+@JsonIgnore
     public ArrayList<Room> getAllRooms() {
         ArrayList<Room> rooms = new ArrayList<>();
         for (DraftNode node : getChildren()) {

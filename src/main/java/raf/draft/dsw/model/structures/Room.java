@@ -1,9 +1,12 @@
 package raf.draft.dsw.model.structures;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.model.events.EventModel;
@@ -16,13 +19,17 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
+@JsonTypeName("Room")
 public class Room extends DraftNodeComposite implements IPublisher {
+    @JsonIgnore
     Icon icon ;
+    @JsonIgnore
     Color color;
     private int locX =0;
     private int locY =0;
@@ -31,14 +38,18 @@ public class Room extends DraftNodeComposite implements IPublisher {
     private double scale = 1.0;
     private double initialScale = 1.0;
     private boolean roomsetted = false;
+    private boolean initialized = false;
     private double scaleCmToPx;
-    private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
-    private ArrayList<RoomElement> selectedElements = new ArrayList<>();
-    private ArrayList<RoomElement> copyedElements = new ArrayList<>();
-    private Rectangle selectRectangle = new Rectangle();
+    @JsonIgnore private final ArrayList<ISubscriber> subscribers = new ArrayList<>();
+    @JsonIgnore private ArrayList<RoomElement> selectedElements = new ArrayList<>();
+    @JsonIgnore private ArrayList<RoomElement> copyedElements = new ArrayList<>();
+    @JsonIgnore Rectangle selectRectangle = new Rectangle();
 
+    public Room() {
+        super(null,null);
+    }
 
-    public Room(String ime,DraftNode parent) {
+    public Room(String ime, DraftNode parent) {
         super(ime,parent);
         this.dimX =0;
         this.dimY =0;
@@ -163,5 +174,29 @@ public class Room extends DraftNodeComposite implements IPublisher {
         }
         System.out.println(super.getChildren());
         notifySubscribers(null);
+    }
+    @JsonIgnore
+    public List<RoomElement> getElements() {
+        List<RoomElement> elements = new ArrayList<>();
+        for(DraftNode node : super.getChildren())
+            elements.add((RoomElement) node);
+        return elements;
+    }
+    public void initialize() {
+        if(initialized)return;
+        initialized =true;
+    }
+
+    public boolean loadTemplate(File selectedFile) {
+        Room room = ApplicationFramework.getInstance().getSerializer().loadPattern(selectedFile);
+        if(room == null) return false;
+
+        this.dimX = room.getDimX();
+        this.dimY = room.getDimY();
+        this.scaleCmToPx = room.getScaleCmToPx();
+        this.roomsetted = room.isRoomsetted();
+        super.setChildren(room.getChildren());
+        notifySubscribers(null);
+        return true;
     }
 }

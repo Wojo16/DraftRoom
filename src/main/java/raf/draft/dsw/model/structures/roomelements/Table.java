@@ -6,7 +6,9 @@ public class Table extends RoomElement {
     public Table(DraftNode parent) {
         super("Table", parent);
     }
-
+    public Table(){
+        super();
+    }
     public Table(Table source) {
         super(source);
     }

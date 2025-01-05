@@ -6,7 +6,9 @@ public class Sink extends RoomElement {
     public Sink(Sink source) {
         super(source);
     }
-
+    public Sink(){
+        super();
+    }
     public Sink( DraftNode parent) {
         super("Sink",parent);
     }

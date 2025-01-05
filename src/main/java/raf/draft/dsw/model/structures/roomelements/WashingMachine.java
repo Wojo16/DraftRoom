@@ -6,7 +6,9 @@ public class WashingMachine extends RoomElement {
     public WashingMachine( DraftNode parent) {
         super("Washing Machine",parent);
     }
-
+    public WashingMachine(){
+        super();
+    }
     public WashingMachine(WashingMachine source) {
         super(source);
     }

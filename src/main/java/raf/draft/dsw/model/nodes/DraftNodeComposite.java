@@ -3,6 +3,7 @@ package raf.draft.dsw.model.nodes;
 import lombok.Getter;
 import lombok.Setter;
 import org.w3c.dom.Node;
+import raf.draft.dsw.model.structures.Room;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -31,5 +32,13 @@ public abstract class DraftNodeComposite extends DraftNode{
  public List<DraftNode> getChildren() {
   return children;
  }
+ public void setChildren(List<DraftNode> children) {
+  this.children = new ArrayList<>();
+  for (DraftNode child : children){
+   this.children.add(child);
+   child.setParent(this);
 
+
+  }
+ }
 }

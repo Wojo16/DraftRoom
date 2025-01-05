@@ -10,7 +10,9 @@ public class Boiler extends RoomElement {
     public Boiler(Boiler source) {
         super(source);
     }
-
+    public Boiler(){
+        super();
+    }
     @Override
     public Prototype clone() {
         return new Boiler(this);

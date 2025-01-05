@@ -1,5 +1,6 @@
 package raf.draft.dsw.core;
 
+import com.sun.source.doctree.SerialTree;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.messagegenerator.Logger;
@@ -17,12 +18,14 @@ public class ApplicationFramework {
    protected DraftRoomRepository draftRoomRepository;
    protected MessageGenerator messageGenerator;
    protected GUI gui;
+   protected Serializer serializer;
     private  ApplicationFramework(){
 
     }
-    public void initialize(GUI gui,DraftRoomRepository draftRoomRepository){
+    public void initialize(GUI gui,DraftRoomRepository draftRoomRepository,Serializer serializer){
         this.gui = gui;
         messageGenerator = new MessageGenerator();
+        this.serializer = serializer;
         Logger consoleLogger = LoggerFactory.createLogger("CONSOLE");
         Logger fileLogger = LoggerFactory.createLogger("FILE");
         messageGenerator.registerSubscriber(consoleLogger);

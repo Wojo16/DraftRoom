@@ -23,13 +23,11 @@ public class MoveCommand extends Command {
         this.newPoints = new HashMap<>(newPoints);
     }
 
-
     @Override
     public void doCommand() {
         for(RoomElement roomElement : roomElements) {
-            Point newPoint = newPoints.get(roomElement);
-            roomElement.setLocationX(newPoint.x);
-            roomElement.setLocationY(newPoint.y);
+            roomElement.setLocationX(newPoints.get(roomElement).x);
+            roomElement.setLocationY(newPoints.get(roomElement).y);
         }
         roomView.repaint();
     }
@@ -37,9 +35,8 @@ public class MoveCommand extends Command {
     @Override
     public void undoCommand() {
         for(RoomElement roomElement : roomElements) {
-            Point oldPoint = oldPoints.get(roomElement);
-            roomElement.setLocationX(oldPoint.x);
-            roomElement.setLocationY(oldPoint.y);
+            roomElement.setLocationX(oldPoints.get(roomElement).x);
+            roomElement.setLocationY(oldPoints.get(roomElement).y);
         }
         roomView.repaint();
     }

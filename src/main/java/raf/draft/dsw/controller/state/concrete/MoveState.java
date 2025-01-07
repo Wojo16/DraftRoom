@@ -10,6 +10,10 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static java.awt.geom.Path2D.intersects;
 import static java.awt.geom.Rectangle2D.intersect;
@@ -19,6 +23,8 @@ public class MoveState implements State {
     int deltaY, deltaX;
     private Point initialMousePoint; // Početna tačka miša
     private boolean isDraggingRoom; // Da li korisnik pomera sobu ili elemente
+    private Map<RoomElement,Point> oldPoints = new HashMap<>();
+    private Map<RoomElement,Point> newPoints = new HashMap<>();
     @Override
     public void onMouseClick(Point point, RoomView roomView) {
 
@@ -84,17 +90,20 @@ public class MoveState implements State {
             RoomElement element = (RoomElement) dn;
             element.setLocationX(element.getLocationXinCm() + deltaX);
             element.setLocationY(element.getLocationYinCm() + deltaY);
-
+            //newPoints.put(element,new Point(element.getLocationXinCm(), element.getLocationYinCm()));
         }
         initialMousePoint = p;
     }
 
     @Override
     public void mousePressed(RoomView roomView,Point p) {
+        //oldPoint = new Point(((RoomElement)dr).getLocationXinCm(), ((RoomElement)dr).getLocationYinCm());
         isDraggingRoom = roomView.getRoom().getSelectedElements().isEmpty(); // Pomeramo sobu
         initialMousePoint = p; // Postavljamo početnu tačku
         for (RoomElement element : roomView.getRoom().getSelectedElements()) {
             element.setInitialPosition();
+            oldPoints.put(element,new Point(element.getLocationXinCm(), element.getLocationYinCm()));
+            System.out.println("Press: " + oldPoints.get(element));
         }
     }
 
@@ -110,6 +119,15 @@ public class MoveState implements State {
                         .generateError("sekuseelementi");
             }
         }
+        for (RoomElement element : roomView.getRoom().getSelectedElements()) {
+            newPoints.put(element,new Point(element.getLocationXinCm(), element.getLocationYinCm()));
+            System.out.println("Release: " + newPoints.get(element));
+            System.out.println("--------------------------------");
+        }
+        MoveCommand moveCommand = new MoveCommand(roomView,roomView.getRoom().getSelectedElements(),oldPoints,newPoints);
+        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(moveCommand);
+        oldPoints.clear();
+        newPoints.clear();
         initialMousePoint = null;
         isDraggingRoom = false;
     }

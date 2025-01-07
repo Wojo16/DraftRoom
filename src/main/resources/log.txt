@@ -566,3 +566,14 @@ Nepoznata greška.
 Nisu unete dimenzije elementa
 Nisu unete dimenzije elementa
 ProjectExplorer ne može biti obrisan.
+Nepoznata greška.
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Ne mozete staviti element na element
+Selektujte cvor
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Project Explorer ne moze da ima Building ili Room

@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 public class DoAction extends AbstractRoomAction {
     public DoAction() { putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(
             KeyEvent.VK_Y, ActionEvent.CTRL_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/redo.png"));
+        putValue(SMALL_ICON, loadIcon("/images/RedoIcon.png"));
         putValue(NAME, "Do");
         putValue(SHORT_DESCRIPTION, "Do");
     }

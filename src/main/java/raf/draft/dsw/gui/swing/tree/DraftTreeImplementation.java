@@ -84,6 +84,12 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     private void addRecursive(DraftTreeItem parent, DraftNode element) {
+        if(element instanceof Room room){
+            Project activeProject = MainFrame.getInstance().getTabPaneModel().getProject();
+            if((parent.getDraftNode() instanceof Project project && project.equals(activeProject)) || parent.getParentProject().equals(activeProject)){
+                MainFrame.getInstance().getTabPaneModel().addTab(room);
+            }
+        }
         DraftTreeItem parent1 = new DraftTreeItem(element);
         parent.add(parent1);
         if(element instanceof DraftNodeComposite){

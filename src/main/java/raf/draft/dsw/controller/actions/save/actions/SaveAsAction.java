@@ -43,7 +43,7 @@ public class SaveAsAction extends AbstractRoomAction {
                 String path = file.getCanonicalPath();
                 project.setPutanja(path);
                 ApplicationFramework.getInstance().getSerializer().saveProject(project);
-                ApplicationFramework.getInstance().getMessageGenerator().generateError("Project is saved successfully.");
+                //ApplicationFramework.getInstance().getMessageGenerator().generateError("Project is saved successfully.");
                 project.setProjectChanged(false);
             } catch (IOException ex) {
                 ApplicationFramework.getInstance().getMessageGenerator().generateError("Error saving project file.");

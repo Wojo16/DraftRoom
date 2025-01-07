@@ -43,7 +43,7 @@ public class SaveAction extends AbstractRoomAction {
                     path = new File(dir, project.getIme()+ ".json").getCanonicalPath();
                     project.setPutanja(path);
                 } catch (IOException ex) {
-                    ApplicationFramework.getInstance().getMessageGenerator().generateError("Error choosing project directory.");
+                    //ApplicationFramework.getInstance().getMessageGenerator().generateError("Error choosing project directory.");
                     return;
                 }
             }

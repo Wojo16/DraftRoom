@@ -566,3 +566,14 @@ Nepoznata greška.
 Nisu unete dimenzije elementa
 Nisu unete dimenzije elementa
 ProjectExplorer ne može biti obrisan.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nisu unete dimenzije sobe
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Selektujte sobu koju zelite sacuvati kao sablon

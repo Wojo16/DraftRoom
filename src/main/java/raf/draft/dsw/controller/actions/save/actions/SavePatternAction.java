@@ -23,14 +23,16 @@ public class SavePatternAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if(selected == null) return;
+
+        if(selected == null) {
+
+            return;}
         if (selected.getDraftNode() instanceof Room room) {
             URL templatesUrl = getClass().getClassLoader().getResource("/templates/");
             File dir = null;
             if (templatesUrl == null) {
                 URL resourceUrl = getClass().getClassLoader().getResource("");
                 if(resourceUrl == null) {return;}
-
                 File redir = new File(resourceUrl.getFile());
                 dir = new File(redir, "templates/");
             }else{
@@ -45,6 +47,6 @@ public class SavePatternAction extends AbstractRoomAction {
 
             File templateFile = new File(dir, fileName + ".json");
             ApplicationFramework.getInstance().getSerializer().savePattern(room, templateFile.getPath());
-    }
+    }else   ApplicationFramework.getInstance().getMessageGenerator().generateError("select node");
     }
 }

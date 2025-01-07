@@ -45,7 +45,7 @@ public class JacksonSerializer implements Serializer {
         try (FileReader fileReader = new FileReader(file)) {
             return objectMapper.readValue(fileReader, Room.class);
         } catch (IOException e) {
-            ApplicationFramework.getInstance().getMessageGenerator().generateError("Error loading project.");
+           ApplicationFramework.getInstance().getMessageGenerator().generateError("Error loading project.");
             return null;
         }
     }

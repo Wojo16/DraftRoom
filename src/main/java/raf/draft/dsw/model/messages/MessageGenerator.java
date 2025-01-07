@@ -20,6 +20,9 @@ public class MessageGenerator implements IPublisher {
             case "NODE_CANNOT_BE_DELETED":
                 content = "ProjectExplorer ne može biti obrisan.";
                 type= "GRESKA";
+                break;case "select node":
+                content = "Selektujte sobu koju zelite sacuvati kao sablon";
+                type= "GRESKA";
                 break;
             case "NAME_CANNOT_BE_EMPTY":
                 content = "Ime ne može biti prazno.";

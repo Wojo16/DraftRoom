@@ -18,6 +18,7 @@ import raf.draft.dsw.model.structures.roomelements.RoomElement;
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
+import javax.swing.tree.TreePath;
 
 public class DraftTreeImplementation implements DraftTree{
     private DraftTreeView treeView;
@@ -25,7 +26,7 @@ public class DraftTreeImplementation implements DraftTree{
     private int brProject = 1;
     private int brBuilding = 1;
     private int brRoom = 1;
-    private DraftNode createChild(DraftNode parent){
+    public DraftNode createChild(DraftNode parent){
         String type="";
         String naziv="";
         if(parent == null)return null;
@@ -76,17 +77,45 @@ public class DraftTreeImplementation implements DraftTree{
     }
 
     @Override
-    public void addChild(DraftTreeItem parent, RoomElement element) {
-
-        parent.add(new DraftTreeItem(element));
-        parent.getDraftNode().addChild(element);
+    public void addChild(DraftTreeItem parent, DraftNode element) {
+        addRecursive(parent,element);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
 
+    private void addRecursive(DraftTreeItem parent, DraftNode element) {
+        if(element instanceof Room room){
+            Project activeProject = MainFrame.getInstance().getTabPaneModel().getProject();
+            if((parent.getDraftNode() instanceof Project project && project.equals(activeProject)) || parent.getParentProject().equals(activeProject)){
+                MainFrame.getInstance().getTabPaneModel().addTab(room);
+            }
+        }
+        DraftTreeItem parent1 = new DraftTreeItem(element);
+        parent.add(parent1);
+        if(element instanceof DraftNodeComposite){
+            for(DraftNode child : ((DraftNodeComposite)element).getChildren()){
+                addRecursive(parent1, child);
+            }
+        }
+    }
+
+    @Override
+    public void loadProject(Project project) {
+        DraftTreeItem rootTreeItem = (DraftTreeItem) treeModel.getRoot();
+        DraftTreeItem projectTreeItem = addChildrenRecursive(project, rootTreeItem);
+        treeView.expandPath(new TreePath(projectTreeItem.getPath()));
+        SwingUtilities.updateComponentTreeUI(treeView);
+    }
+    private DraftTreeItem addChildrenRecursive(DraftNode node, DraftTreeItem parent){
+        DraftTreeItem childTreeItem = new DraftTreeItem(node);
+        parent.add(childTreeItem);
+        if(node instanceof DraftNodeComposite composite)
+            for(DraftNode child : composite.getChildren())
+                addChildrenRecursive(child, childTreeItem);
+        return childTreeItem;
+    }
     @Override
     public void removeChild(DraftTreeItem item) {
-
         if(item.getDraftNode() instanceof Room room) {
             room.getParent().removeChild(room);
             MainFrame.getInstance().getTabPaneModel().removeTabByRoom(room);
@@ -103,19 +132,23 @@ public class DraftTreeImplementation implements DraftTree{
                 project.getParent().removeChild(project);
             }
         }else item.getDraftNode().getParent().removeChild(item.getDraftNode());
-
         item.removeFromParent();
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
-
+    @Override
+    public void loadRoomPattern(Room room) {
+        DraftTreeItem roomTreeItem = findTreeItem(room);
+        for(DraftNode element : room.getElements()){
+            DraftTreeItem childTreeItem = new DraftTreeItem(element);
+            roomTreeItem.add(childTreeItem);
+        }
+        treeView.expandPath(new TreePath(roomTreeItem.getPath()));
+        SwingUtilities.updateComponentTreeUI(treeView);
+    }
     @Override
     public void renameNode(DraftTreeItem parent) {
-
     }
-
-
-
     @Override
     public DraftTreeItem getSelectedNode() {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
@@ -132,14 +165,16 @@ public class DraftTreeImplementation implements DraftTree{
     public DraftTreeView getTreeView() {
         return this.treeView;
     }
-
+    public DraftTreeItem findTreeItem(DraftNode node) {
+        TreeNode root = (TreeNode) treeModel.getRoot();
+        return findTreeItemRecursive(root, node);
+    }
     private DraftTreeItem findTreeItemRecursive(TreeNode currentNode, DraftNode targetNode) {
         if (currentNode instanceof DraftTreeItem treeItem) {
             if (treeItem.getDraftNode().equals(targetNode)) {
                 return treeItem;
             }
         }
-
         // Iterate over the children and perform the search recursively
         for (int i = 0; i < currentNode.getChildCount(); i++) {
             TreeNode childNode = currentNode.getChildAt(i);
@@ -150,7 +185,6 @@ public class DraftTreeImplementation implements DraftTree{
                 return result;
             }
         }
-
         // Return null if the node is not found in this branch
         return null;
     }

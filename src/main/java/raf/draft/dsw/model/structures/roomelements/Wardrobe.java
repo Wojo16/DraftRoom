@@ -6,7 +6,9 @@ public class Wardrobe extends RoomElement {
     public Wardrobe( DraftNode parent) {
         super("Wardrobe", parent);
     }
-
+    public Wardrobe(){
+        super();
+    }
     public Wardrobe(Wardrobe source ) {
         super(source);
     }

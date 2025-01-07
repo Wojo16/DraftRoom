@@ -11,7 +11,9 @@ public class Door extends RoomElement {
     public Door(Door source) {
         super(source);
     }
-
+    public Door(){
+        super();
+    }
     @Override
     public Prototype clone() {
         return new Door(this);

@@ -3,11 +3,18 @@ package raf.draft.dsw.controller.actions;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.roomactions.*;
+import raf.draft.dsw.controller.actions.save.actions.OpenAction;
+import raf.draft.dsw.controller.actions.save.actions.SaveAction;
+import raf.draft.dsw.controller.actions.save.actions.SaveAsAction;
+import raf.draft.dsw.controller.actions.save.actions.SavePatternAction;
 import raf.draft.dsw.controller.actions.toolbaractions.*;
 
 @Setter
 @Getter
 public class ActionManager {
+    private SaveAction saveAction;
+    private SaveAsAction saveAsAction;
+    private SavePatternAction savePatternAction;
     private DoAction doAction;
     private UndoAction undoAction;
     private ExitAction exitAction;
@@ -30,11 +37,12 @@ public class ActionManager {
     private SelectStateAction  selectStateAction;
     private ZoomStateAction zoomStateAction;
     private PasteStateAction pasteStateAction;
-
+    private OpenAction openAction;
     public ActionManager() {
         undoAction = new UndoAction();
         doAction = new DoAction();
         exitAction = new ExitAction();
+        openAction = new OpenAction();
         aboutUsAction = new AboutUsAction();
         newProjectAction = new NewProjectAction();
         newBuildingAction = new NewBuildingAction();
@@ -54,6 +62,9 @@ public class ActionManager {
         rotateRightStateAction = new RotateRightAction();
         zoomStateAction = new ZoomStateAction();
         pasteStateAction= new PasteStateAction();
+        saveAction = new SaveAction();
+        saveAsAction = new SaveAsAction();
+        savePatternAction = new SavePatternAction();
 
     }
 }

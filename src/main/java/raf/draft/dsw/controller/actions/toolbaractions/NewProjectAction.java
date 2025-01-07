@@ -1,8 +1,11 @@
 package raf.draft.dsw.controller.actions.toolbaractions;
 
+import raf.draft.dsw.controller.commands.implementation.AddCommand;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.gui.swing.view.MainFrame;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
@@ -39,7 +42,10 @@ public class NewProjectAction extends AbstractRoomAction {
             ApplicationFramework.getInstance().getMessageGenerator().generateError("BUILDING_WRONG_ADD");
         }
         setAsLastExecuted();
-        MainFrame.getInstance().getDraftTree().addChild(selected);
+        DraftNode child = MainFrame.getInstance().getDraftTree().createChild(selected.getDraftNode());
+        if(child == null) return;
+        AddCommand addCommand = new AddCommand((DraftNodeComposite)selected.getDraftNode(),child);
+        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(addCommand);
 
     }
 }

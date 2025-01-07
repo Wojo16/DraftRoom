@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.implementation.MoveCommand;
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.RoomView;

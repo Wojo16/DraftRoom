@@ -1,6 +1,8 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.implementation.EditCommand;
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.view.MainFrame;
 import raf.draft.dsw.gui.swing.view.RoomView;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -53,6 +55,9 @@ public class EditState implements State {
                         ((RoomElement)dr).setRotation(newRotation);
 
                         roomView.repaint();
+
+                        EditCommand editCommand = new EditCommand(roomView, (RoomElement) dr,locx,locy,dimx,dimy,rotation);
+                        ApplicationFramework.getInstance().getGui().getCommandManager().addCommand(editCommand);
                     } catch (NumberFormatException ex) {
                         JOptionPane.showMessageDialog(null, "Please enter valid numbers.",
                                 "Invalid Input", JOptionPane.ERROR_MESSAGE);

@@ -17,6 +17,5 @@ public class AddStateAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         MainFrame.getInstance().getProjectView().startAddElementState();
-
     }
 }

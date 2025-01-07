@@ -446,3 +446,123 @@ Ne mozete staviti element na element
 Ne mozete dodati projekat u projekat
 Nisu unete dimenzije sobe
 Nisu unete dimenzije sobe
+Nisu unete dimenzije sobe
+Nisu unete dimenzije sobe
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Room ne moze imati decu
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Building ne moze da ima Projekat
+Nepoznata greška.
+Nepoznata greška.
+Building ne moze da ima Projekat
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati projekat u projekat
+Nisu unete dimenzije sobe
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Nisu unete dimenzije elementa
+Nisu unete dimenzije sobe
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Selektujte cvor
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Nisu unete dimenzije sobe
+Ne mozete dodati sobu u sobu
+Nisu unete dimenzije elementa
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati sobu u sobu
+Ne mozete dodati sobu u sobu
+Ne mozete dodati projekat u projekat
+Ne mozete dodati projekat u projekat
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Ne mozete dodati element van sobe
+Ne mozete dodati element van sobe
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nepoznata greška.
+Nisu unete dimenzije elementa
+Nepoznata greška.
+Nepoznata greška.
+Nisu unete dimenzije elementa
+Nepoznata greška.
+Project Explorer ne moze da ima Building ili Room
+Ne mozete dodati element preko elementa
+Ne mozete dodati element preko elementa
+Ne mozete dodati element van sobe
+Nepoznata greška.
+Nisu unete dimenzije elementa
+Nisu unete dimenzije elementa
+ProjectExplorer ne može biti obrisan.

@@ -1,5 +1,7 @@
 package raf.draft.dsw.model.structures;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
@@ -14,18 +16,22 @@ import java.util.Random;
 
 @Getter
 @Setter
+@JsonTypeName("Building")
 public class Building extends DraftNodeComposite implements IPublisher {
     private String ime;
     private String putanja;
     private Color color;
-    private List<ISubscriber> subscribers;
+    @JsonIgnore private List<ISubscriber> subscribers;
 
     public Building(String ime, DraftNode parent) {
         super(ime, parent);
         this.ime = ime;
         Random rand = new Random();
         color = new Color(rand.nextInt(256), rand.nextInt(256), rand.nextInt(256));
-        //ApplicationFramework.getInstance().getTabPublisher().addObserver(this);
+    }
+
+    public Building() {
+        super(null,null);
     }
 
     public Building(String ime, DraftNode parent, List<DraftNode> children) {
